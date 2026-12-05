@@ -14,12 +14,12 @@ use Illuminate\Support\Arr;
 class ThemeManifest
 {
     private const DEFAULTS = [
-        'id' => 'pterotheme',
-        'name' => 'PteroTheme',
+        'id' => 'zerosix',
+        'name' => 'ZeroSix',
         'version' => '1.0.0',
         'author' => '',
         'brand' => [
-            'name' => 'PteroTheme',
+            'name' => 'ZeroSix',
             'url' => '/',
             'since' => 2026,
         ],
@@ -29,26 +29,26 @@ class ThemeManifest
         ],
         'colors' => [
             'primary' => [
-                '50' => '#eef2ff',
-                '100' => '#e0e7ff',
-                '200' => '#c7d2fe',
-                '300' => '#a5b4fc',
-                '400' => '#818cf8',
-                '500' => '#6366f1',
-                '600' => '#4f46e5',
-                '700' => '#4338ca',
-                '800' => '#3730a3',
-                '900' => '#312e81',
+                '50' => '#ecfeff',
+                '100' => '#cffafe',
+                '200' => '#a5f3fc',
+                '300' => '#67e8f9',
+                '400' => '#22d3ee',
+                '500' => '#06b6d4',
+                '600' => '#0891b2',
+                '700' => '#0e7490',
+                '800' => '#155e75',
+                '900' => '#164e63',
             ],
-            'black' => '#0f1117',
+            'black' => '#0a0d11',
             'surface' => [
-                '700' => '#171a22',
-                '800' => '#1d202a',
-                '900' => '#101218',
+                '700' => '#101418',
+                '800' => '#151a20',
+                '900' => '#0a0d11',
             ],
             'text' => [
-                'main' => '#f4f4f5',
-                'muted' => '#a1a1aa',
+                'main' => '#e8f0f5',
+                'muted' => '#94a3b8',
             ],
         ],
         'sidebar' => [

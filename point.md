@@ -23,3 +23,14 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
    (tetap jadi fallback default).
 7. **Langkah setelah mengubah identitas**: edit `theme.json`, lalu `yarn build`
    untuk aset frontend dan `php artisan config:clear` jika config di-cache.
+
+## 2026-12-05 (lanjutan)
+
+8. **Keputusan branding**: nama theme `ZeroSix`, id `zerosix`, brand `ZeroSix`.
+   Palet: aksen cyan (600 `#0891b2`), surface near-black slate
+   (`#101418`, `#151a20`, `#0a0d11`), teks `#e8f0f5` / muted `#94a3b8`.
+   Nilai default di `ThemeManifest` ikut disamakan.
+9. **Verifikasi build**: `node_modules` lama dibuang, `yarn install` bersih
+   berhasil, `yarn build:production` berhasil dan bundle memuat `ZeroSix` serta
+   hex surface baru. `yarn tsc` masih 21 error `TS2307` `./style.module.css`
+   yang sudah ada sebelumnya (perlu deklarasi module CSS kalau mau dibereskan).
