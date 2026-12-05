@@ -38,7 +38,12 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
    `theme/defaults.ts` (nilai non-theme NookTheme). Penjaganya:
    `tailwind.config.js` melempar error saat build kalau palet tidak lengkap, dan
    `tests/Unit/Extensions/Themes/ThemeManifestTest.php` memeriksa manifest di CI.
-11. **Verifikasi build**: `node_modules` lama dibuang, `yarn install` bersih
+11. **Aset rilis**: unggah lewat integrasi GitHub diblokir (butuh file yang sudah
+   di-stage di storage sesi, sedangkan file kita ada di workspace). Jalannya:
+   `.github/workflows/release.yaml` membangun arsip di runner lalu melampirkannya
+   dengan `gh release upload`. Packager-nya `scripts/packaging/package.py` supaya
+   hasil lokal dan hasil CI sama, dan bisa diuji lokal.
+12. **Verifikasi build**: `node_modules` lama dibuang, `yarn install` bersih
    berhasil, `yarn build:production` berhasil dan bundle memuat `ZeroSix` serta
    hex surface baru. `yarn tsc` masih 21 error `TS2307` `./style.module.css`
    yang sudah ada sebelumnya (perlu deklarasi module CSS kalau mau dibereskan).
