@@ -3,6 +3,7 @@ import ContentContainer from '@/components/elements/ContentContainer';
 import { CSSTransition } from 'react-transition-group';
 import tw from 'twin.macro';
 import FlashMessageRender from '@/components/FlashMessageRender';
+import { themeManifest } from '@/theme';
 
 export interface PageContentBlockProps {
     title?: string;
@@ -28,13 +29,13 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                     <p css={tw`text-center text-neutral-500 text-xs`}>
                         <a
                             rel={'noopener nofollow noreferrer'}
-                            href={'https://nookure.com'}
-                            target={'_blank'}
+                            href={themeManifest.brand.url}
+                            target={themeManifest.brand.url.startsWith('http') ? '_blank' : undefined}
                             css={tw`no-underline text-neutral-500 hover:text-neutral-300`}
                         >
-                            Nookure&reg;
+                            {themeManifest.brand.name}
                         </a>
-                        &nbsp;&copy; 2022 - {new Date().getFullYear()}
+                        &nbsp;&copy; {themeManifest.brand.since} - {new Date().getFullYear()}
                     </p>
                 </ContentContainer>
             </>

@@ -14,7 +14,7 @@ import AuthenticatedRoute from '@/components/elements/AuthenticatedRoute';
 import { ServerContext } from '@/state/server';
 import '@/assets/tailwind.css';
 import Spinner from '@/components/elements/Spinner';
-import { NookThemeProvider } from '@/theme';
+import { customTheme, NookThemeProvider } from '@/theme';
 
 const DashboardRouter = lazy(() => import(/* webpackChunkName: "dashboard" */ '@/routers/DashboardRouter'));
 const ServerRouter = lazy(() => import(/* webpackChunkName: "server" */ '@/routers/ServerRouter'));
@@ -61,7 +61,7 @@ const App = () => {
         <>
             <GlobalStylesheet />
             <StoreProvider store={store}>
-                <NookThemeProvider>
+                <NookThemeProvider theme={customTheme}>
                     <ProgressBar />
                     <div css={tw`mx-auto w-auto`} className='nook-container'>
                         <Router history={history}>

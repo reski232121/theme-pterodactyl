@@ -1,6 +1,8 @@
 const colors = require('tailwindcss/colors');
+const theme = require('./theme.json');
 
-const gray = {
+// Dark surfaces come from theme.json; the softer shades keep the Tailwind defaults.
+const neutral = {
     50: colors.neutral[50],
     100: colors.neutral[100],
     200: colors.neutral[200],
@@ -8,9 +10,9 @@ const gray = {
     400: colors.neutral[400],
     500: colors.neutral[500],
     600: colors.neutral[600],
-    700: colors.neutral[700],
-    800: colors.neutral[800],
-    900: colors.neutral[900],
+    700: theme.colors.surface[700],
+    800: theme.colors.surface[800],
+    900: theme.colors.surface[900],
 };
 
 module.exports = {
@@ -20,29 +22,17 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                header: ['"IBM Plex Sans"', '"Roboto"', 'system-ui', 'sans-serif'],
+                header: theme.fonts.header,
             },
             colors: {
-                black: '#131a20',
+                black: theme.colors.black,
                 // "primary" and "neutral" are deprecated, prefer the use of "blue" and "gray"
                 // in new code.
-                primary: colors.blue,
+                primary: theme.colors.primary,
                 orange: colors.orange,
-                gray: gray,
-                neutral: gray,
+                gray: neutral,
+                neutral: neutral,
                 cyan: colors.cyan,
-                neutral: {
-                    50: colors.neutral[50],
-                    100: colors.neutral[100],
-                    200: colors.neutral[200],
-                    300: colors.neutral[300],
-                    400: colors.neutral[400],
-                    500: colors.neutral[500],
-                    600: colors.neutral[600],
-                    700: '#17171B',
-                    800: '#212121',
-                    900: '#121212',
-                }
             },
             fontSize: {
                 '2xs': '0.625rem',
@@ -50,7 +40,7 @@ module.exports = {
             transitionDuration: {
                 250: '250ms',
             },
-            borderColor: theme => ({
+            borderColor: (theme) => ({
                 default: theme('colors.neutral.400', 'currentColor'),
             }),
         },
@@ -60,5 +50,5 @@ module.exports = {
         require('@tailwindcss/forms')({
             strategy: 'class',
         }),
-    ]
+    ],
 };

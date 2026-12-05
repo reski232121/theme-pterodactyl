@@ -1,0 +1,25 @@
+# Point Diskusi
+
+Catatan poin diskusi dan keputusan, dari yang paling awal.
+
+## 2026-12-05
+
+1. **Permintaan**: membuat theme Pterodactyl memakai base NookTheme.
+2. **Temuan**: repo ini sendiri adalah NookTheme 1.4.0 di atas Pterodactyl 1.15.2.
+   Tema sisi panel (React) memakai `NookThemeProvider` + `resources/scripts/theme/*`,
+   sedangkan halaman admin masih AdminLTE, dan CSS variable lama ada di
+   `resources/scripts/assets/css/sidebar.css`.
+3. **Keputusan**: membuat lapisan theme sendiri di atas base tersebut, bukan mengubah
+   struktur bawaan. Semua identitas theme (nama, brand, palet, font, lebar sidebar)
+   ditaruh di satu file `theme.json`.
+4. **Asumsi yang diambil**: nama theme `PteroTheme` dan aksen indigo, karena nama serta
+   warna brand belum ditentukan. Ubah `theme.json` untuk menggantinya.
+5. **Bagaimana warna dipakai**:
+   - PHP/Blade lewat `config('theme.*')` dan `ThemeManifest`.
+   - CSS variable lewat `ThemeCssVariables` yang dirender `layouts/theme.blade.php`.
+   - React lewat `customTheme` yang digabung ke `NookThemeProvider`.
+   - Tailwind lewat `tailwind.config.js` saat build.
+6. **Yang tidak diubah**: struktur folder, sistem admin (AdminLTE), dan `sidebar.css`
+   (tetap jadi fallback default).
+7. **Langkah setelah mengubah identitas**: edit `theme.json`, lalu `yarn build`
+   untuk aset frontend dan `php artisan config:clear` jika config di-cache.
