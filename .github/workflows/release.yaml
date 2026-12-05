@@ -26,6 +26,13 @@ jobs:
               with:
                   ref: ${{ inputs.tag || github.ref_name }}
 
+            # The packager lives on the default branch, so tags that predate it can
+            # still be packaged. The panel itself is always built from the tag.
+            - name: Take the packaging tooling from the default branch
+              run: |
+                  git fetch --no-tags --depth=1 origin main
+                  git show FETCH_HEAD:scripts/packaging/package.py > "$RUNNER_TEMP/package.py"
+
             - uses: actions/setup-node@v4
               with:
                   node-version: 22
@@ -45,7 +52,7 @@ jobs:
             - name: Create the release archives
               run: |
                   # The archives ship the compiled frontend assets, so the server needs no Node toolchain.
-                  python3 scripts/packaging/package.py
+                  python3 "$RUNNER_TEMP/package.py"
 
             - name: Attach the archives to the release
               env:
