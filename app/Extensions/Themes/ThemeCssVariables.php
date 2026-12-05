@@ -5,56 +5,81 @@ namespace Pterodactyl\Extensions\Themes;
 /**
  * Render the theme palette as CSS custom properties.
  *
- * These variables back the legacy stylesheets (resources/scripts/assets/css/sidebar.css),
- * which declare the same properties as fallback defaults. The rendered block is
- * emitted with a "html:root" selector so the manifest always wins over those defaults.
+ * Values come straight from the theme configuration, which is read from theme.json.
+ * Nothing here repeats a colour: a variable whose value is missing is skipped, so the
+ * fallback defaults declared in resources/scripts/assets/css/sidebar.css take over.
+ * The rendered block is emitted with a "html:root" selector, which outranks those
+ * "plain :root" fallbacks whenever theme.json does define the value.
  */
 final class ThemeCssVariables
 {
+    /**
+     * CSS custom property => dot path inside the theme configuration.
+     */
+    private const VARIABLES = [
+        '--color-primary' => 'colors.surface.800',
+        '--color-secondary' => 'colors.surface.700',
+        '--color-tertiary' => 'colors.surface.900',
+        '--color-quaternary' => 'colors.text.muted',
+        '--color-quinary' => 'colors.text.muted',
+        '--button-color' => 'colors.surface.800',
+        '--button-color-hover' => 'colors.surface.700',
+        '--button-color-active' => 'colors.primary.600',
+        '--button-color-disabled' => 'colors.text.muted',
+        '--button-color-text' => 'colors.text.muted',
+        '--text-main' => 'colors.text.main',
+        '--text-secondary' => 'colors.text.main',
+        '--text-tertiary' => 'colors.text.main',
+        '--background-color' => 'colors.surface.800',
+        '--sidebar-button-color' => 'colors.text.main',
+        '--sidebar-button-color-hover' => 'colors.primary.700',
+        '--card-bg' => 'colors.surface.700',
+        '--sidebar-size' => 'sidebar.width',
+    ];
+
+    /**
+     * Properties that are not part of the theme palette.
+     */
+    private const CONSTANTS = [
+        '--invert' => '1000',
+    ];
+
     /**
      * Build the "--name: value;" lines for the given theme configuration.
      */
     public static function render(array $theme): string
     {
-        $read = static function (string $path, string $default) use ($theme): string {
-            $value = data_get($theme, $path);
-
-            return is_scalar($value) ? (string) $value : $default;
-        };
-
-        $surface = static fn (string $shade, string $default) => $read("colors.surface.{$shade}", $default);
-        $primary = static fn (string $shade, string $default) => $read("colors.primary.{$shade}", $default);
-        $text = static fn (string $shade, string $default) => $read("colors.text.{$shade}", $default);
-
-        $variables = [
-            '--color-primary' => $surface('800', '#1d202a'),
-            '--color-secondary' => $surface('700', '#171a22'),
-            '--color-tertiary' => $surface('900', '#101218'),
-            '--color-quaternary' => $text('muted', '#a1a1aa'),
-            '--color-quinary' => $text('muted', '#a1a1aa'),
-            '--button-color' => $surface('800', '#1d202a'),
-            '--button-color-hover' => $surface('700', '#171a22'),
-            '--button-color-active' => $primary('600', '#4f46e5'),
-            '--button-color-disabled' => $text('muted', '#a1a1aa'),
-            '--button-color-text' => $text('muted', '#a1a1aa'),
-            '--text-main' => $text('main', '#f4f4f5'),
-            '--text-secondary' => $text('main', '#f4f4f5'),
-            '--text-tertiary' => $text('main', '#f4f4f5'),
-            '--background-color' => $surface('800', '#1d202a'),
-            '--invert' => '1000',
-            '--sidebar-button-color' => $text('main', '#f4f4f5'),
-            '--sidebar-button-color-hover' => $primary('700', '#4338ca'),
-            '--card-bg' => $surface('700', '#171a22'),
-            '--sidebar-size' => $read('sidebar.width', '220px'),
-        ];
-
         $lines = [];
 
-        foreach ($variables as $name => $value) {
-            $lines[] = sprintf('    %s: %s;', $name, self::sanitize($value));
+        foreach (self::VARIABLES as $name => $path) {
+            $value = self::read($theme, $path);
+
+            if (!is_null($value)) {
+                $lines[] = sprintf('    %s: %s;', $name, $value);
+            }
+        }
+
+        foreach (self::CONSTANTS as $name => $value) {
+            $lines[] = sprintf('    %s: %s;', $name, $value);
         }
 
         return implode(PHP_EOL, $lines);
+    }
+
+    /**
+     * Read a scalar value from the theme configuration, sanitized for CSS.
+     */
+    private static function read(array $theme, string $path): ?string
+    {
+        $value = data_get($theme, $path);
+
+        if (!is_scalar($value)) {
+            return null;
+        }
+
+        $value = self::sanitize((string) $value);
+
+        return $value === '' ? null : $value;
     }
 
     /**

@@ -7,64 +7,23 @@ use Illuminate\Support\Arr;
 /**
  * Read access to the panel theme manifest (theme.json).
  *
- * The manifest is the single source of truth for the theme name, brand, palette
- * and layout values. It is read once per request and merged over the defaults
- * below, so a missing or partial theme.json never breaks the panel.
+ * The manifest in the project root is the single source of every theme value;
+ * nothing is copied or defaulted here, so the palette can never drift from it.
+ * When the file is missing or unreadable this returns an empty array and the
+ * consumers fall back to their own defaults (the stylesheets in
+ * resources/scripts/assets/css and config('app.name') for the brand).
  */
 class ThemeManifest
 {
-    private const DEFAULTS = [
-        'id' => 'zerosix',
-        'name' => 'ZeroSix',
-        'version' => '1.0.0',
-        'author' => '',
-        'brand' => [
-            'name' => 'ZeroSix',
-            'url' => '/',
-            'since' => 2026,
-        ],
-        'fonts' => [
-            'sans' => '"IBM Plex Sans", "Roboto", system-ui, sans-serif',
-            'header' => '"IBM Plex Sans", "Roboto", system-ui, sans-serif',
-        ],
-        'colors' => [
-            'primary' => [
-                '50' => '#ecfeff',
-                '100' => '#cffafe',
-                '200' => '#a5f3fc',
-                '300' => '#67e8f9',
-                '400' => '#22d3ee',
-                '500' => '#06b6d4',
-                '600' => '#0891b2',
-                '700' => '#0e7490',
-                '800' => '#155e75',
-                '900' => '#164e63',
-            ],
-            'black' => '#0a0d11',
-            'surface' => [
-                '700' => '#101418',
-                '800' => '#151a20',
-                '900' => '#0a0d11',
-            ],
-            'text' => [
-                'main' => '#e8f0f5',
-                'muted' => '#94a3b8',
-            ],
-        ],
-        'sidebar' => [
-            'width' => '220px',
-        ],
-    ];
-
     private static ?array $manifest = null;
 
     /**
-     * Return the full manifest with defaults applied.
+     * Return the full manifest.
      */
     public static function all(): array
     {
         if (is_null(self::$manifest)) {
-            self::$manifest = array_replace_recursive(self::DEFAULTS, self::read());
+            self::$manifest = self::read();
         }
 
         return self::$manifest;

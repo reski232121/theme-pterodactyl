@@ -1,6 +1,22 @@
 const colors = require('tailwindcss/colors');
 const theme = require('./theme.json');
 
+const PRIMARY_SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'];
+const SURFACE_SHADES = ['700', '800', '900'];
+
+// theme.json is the only source of the palette, so a build fails loudly here when it
+// is incomplete instead of silently shipping a half themed panel.
+const missing = [
+    ...PRIMARY_SHADES.filter((shade) => !theme.colors?.primary?.[shade]).map((shade) => `colors.primary.${shade}`),
+    ...SURFACE_SHADES.filter((shade) => !theme.colors?.surface?.[shade]).map((shade) => `colors.surface.${shade}`),
+    ...(theme.colors?.black ? [] : ['colors.black']),
+    ...(theme.fonts?.header ? [] : ['fonts.header']),
+];
+
+if (missing.length > 0) {
+    throw new Error(`theme.json is missing required theme values: ${missing.join(', ')}`);
+}
+
 // Dark surfaces come from theme.json; the softer shades keep the Tailwind defaults.
 const neutral = {
     50: colors.neutral[50],

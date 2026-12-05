@@ -27,7 +27,7 @@
             </div>
             <div class="box-body">
                 @if ($version->isLatestPanel())
-                    You are running {{ config('theme.name', 'PteroTheme') }} <code>{{ config('app.fork-version') }}</code> based on Pterodactyl Panel version <code>{{ config('app.version') }}</code>. Your panel is up-to-date!
+                    You are running {{ config('theme.name') ?: config('app.name') }} <code>{{ config('app.fork-version') }}</code> based on Pterodactyl Panel version <code>{{ config('app.version') }}</code>. Your panel is up-to-date!
                 @else
                     Your panel is <strong>not up-to-date!</strong> The latest version is <a href="https://github.com/Pterodactyl/Panel/releases/v{{ $version->getPanel() }}" target="_blank"><code>{{ $version->getPanel() }}</code></a> and you are currently running version <code>{{ config('app.version') }}</code>. You can find instructions on how to update your panel <a href="https://github.com/Nookure/NookTheme">here</a>.
                 @endif
