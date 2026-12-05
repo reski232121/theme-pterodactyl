@@ -30,12 +30,15 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
    Palet: aksen cyan (600 `#0891b2`), surface near-black slate
    (`#101418`, `#151a20`, `#0a0d11`), teks `#e8f0f5` / muted `#94a3b8`.
    Nilai default di `ThemeManifest` ikut disamakan.
-9. **Satu sumber nilai**: `ThemeManifest::DEFAULTS` dihapus supaya palet tidak punya
+9. **Rilis**: tag dan release memakai versi theme (`theme.json` → `version`), bukan
+   versi Pterodactyl. Release pertama: tag `1.0.0` / "ZeroSix 1.0.0". Versi panel
+   cukup disebut sebagai kompatibilitas di isi release.
+10. **Satu sumber nilai**: `ThemeManifest::DEFAULTS` dihapus supaya palet tidak punya
    salinan di PHP. Fallback yang sah tinggal dua: `sidebar.css` (`:root` CSS) dan
    `theme/defaults.ts` (nilai non-theme NookTheme). Penjaganya:
    `tailwind.config.js` melempar error saat build kalau palet tidak lengkap, dan
    `tests/Unit/Extensions/Themes/ThemeManifestTest.php` memeriksa manifest di CI.
-10. **Verifikasi build**: `node_modules` lama dibuang, `yarn install` bersih
+11. **Verifikasi build**: `node_modules` lama dibuang, `yarn install` bersih
    berhasil, `yarn build:production` berhasil dan bundle memuat `ZeroSix` serta
    hex surface baru. `yarn tsc` masih 21 error `TS2307` `./style.module.css`
    yang sudah ada sebelumnya (perlu deklarasi module CSS kalau mau dibereskan).
