@@ -45,7 +45,7 @@ jobs:
             - name: Create the release archives
               run: |
                   # The archives ship the compiled frontend assets, so the server needs no Node toolchain.
-                  python3 scripts/release/package.py
+                  python3 scripts/packaging/package.py
 
             - name: Attach the archives to the release
               env:
