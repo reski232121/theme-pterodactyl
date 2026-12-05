@@ -45,26 +45,16 @@ jobs:
             - name: Create the release archives
               run: |
                   # The archives ship the compiled frontend assets, so the server needs no Node toolchain.
-                  rm -rf node_modules tests
-                  zip -qr panel.zip . -x '.git/*' -x 'panel.zip' -x 'panel.tar.gz'
-                  tar -czf panel.tar.gz --exclude=./.git --exclude=./panel.zip --exclude=./panel.tar.gz .
-
-            - name: Check the archives carry the theme and the compiled assets
-              run: |
-                  tar -tzf panel.tar.gz | grep -qx './theme.json'
-                  tar -tzf panel.tar.gz | grep -qx './public/assets/manifest.json'
-                  unzip -l panel.zip | grep -q 'theme.json'
-                  unzip -l panel.zip | grep -q 'public/assets/manifest.json'
-                  ls -lh panel.tar.gz panel.zip
+                  python3 scripts/release/package.py
 
             - name: Attach the archives to the release
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
                   if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-                      gh release upload "$RELEASE_TAG" panel.tar.gz panel.zip --clobber
+                      gh release upload "$RELEASE_TAG" release/panel.tar.gz release/panel.zip --clobber
                   else
-                      gh release create "$RELEASE_TAG" panel.tar.gz panel.zip \
+                      gh release create "$RELEASE_TAG" release/panel.tar.gz release/panel.zip \
                           --title "ZeroSix $RELEASE_TAG" \
                           --generate-notes
                   fi
