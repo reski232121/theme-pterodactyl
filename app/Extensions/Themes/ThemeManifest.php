@@ -31,10 +31,6 @@ class ThemeManifest
 
     /**
      * Read a manifest value using dot notation, e.g. "colors.primary.600".
-     *
-     * @param mixed $default
-     *
-     * @return mixed
      */
     public static function get(string $key, $default = null)
     {

@@ -2,8 +2,8 @@
 
 namespace Pterodactyl\Tests\Unit\Extensions\Themes;
 
-use Pterodactyl\Extensions\Themes\ThemeManifest;
 use Pterodactyl\Tests\TestCase;
+use Pterodactyl\Extensions\Themes\ThemeManifest;
 
 class ThemeManifestTest extends TestCase
 {
