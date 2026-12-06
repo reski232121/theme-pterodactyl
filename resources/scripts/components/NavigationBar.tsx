@@ -67,7 +67,6 @@ export default () => {
         <div className={'bg-neutral-700 shadow-md overflow-x-auto topbar'}>
             <SpinnerOverlay visible={isLoggingOut} />
             <div className={'mx-auto w-full flex items-center h-[3.5rem] max-w-[1200px] min-w-0'}>
-
                 {showSidebar && (
                     <FontAwesomeIcon
                         icon={faBars}
@@ -77,7 +76,6 @@ export default () => {
                 )}
 
                 <div id={'logo'} className={'flex-1 min-w-0'}>
-
                     <Link
                         to={'/'}
                         className={
