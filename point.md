@@ -187,3 +187,6 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 41. **Fix binding announcement**: log produksi menunjukkan query `where uuid = 1`
     karena base model panel default-nya UUID. `Announcement::getRouteKeyName()`
     sekarang `id`, ditambah test regresi.
+42. **Rilis 1.1.1**: versi theme.json dinaikkan, README diarahkan ke 1.1.1, tag
+    `1.1.1` dibuat dari commit yang memuat fix binding announcement, dan workflow
+    Release membangun arsip panel.

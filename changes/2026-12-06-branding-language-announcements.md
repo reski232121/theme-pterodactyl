@@ -101,3 +101,11 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
 - Perbaikan: `Announcement::getRouteKeyName()` mengembalikan `id`; view dan
   controller memang sudah mengirim `$announcement->id`. Test baru memastikan
   route key-nya `id` dan route tidak memakai `{announcement:uuid}`.
+
+## Rilis 1.1.1
+
+- Versi tema dinaikkan ke `1.1.1` (panel base tetap `1.15.3`) agar perbaikan
+  binding announcement ikut terpaket di `panel.tar.gz`/`panel.zip`.
+- README: baris kompatibilitas `1.1.1` dan tautan unduhan/clone diarahkan ke
+  rilis 1.1.1.
+- Tidak ada perubahan database; cukup ekstrak arsip lalu reload PHP-FPM.
