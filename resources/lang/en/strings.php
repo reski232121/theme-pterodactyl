@@ -92,4 +92,74 @@ return [
     'disable' => 'Disable',
     'save' => 'Save',
     'copyright' => '&copy; 2015 - :year Pterodactyl Software',
+
+    /*
+     * Interface strings rendered by the React client. They are served to the
+     * panel through /locales/locale.json under the "strings" namespace, so a
+     * language change on the account applies to the client chrome as well.
+     */
+    'client' => [
+        'sign_out' => 'Sign Out',
+        'nav' => [
+            'dashboard' => 'Dashboard',
+            'admin' => 'Admin',
+            'account_settings' => 'Account Settings',
+            'console' => 'Console',
+            'files' => 'Files',
+            'databases' => 'Databases',
+            'schedules' => 'Schedules',
+            'users' => 'Users',
+            'backups' => 'Backups',
+            'network' => 'Network',
+            'startup' => 'Startup',
+            'settings' => 'Settings',
+            'activity' => 'Activity',
+            'account' => 'Account',
+            'api_credentials' => 'API Credentials',
+            'ssh_keys' => 'SSH Keys',
+        ],
+        'dashboard' => [
+            'title' => 'Dashboard',
+            'showing_your_servers' => 'Showing your servers',
+            'showing_others_servers' => "Showing others' servers",
+            'no_servers' => 'There are no servers associated with your account.',
+            'no_other_servers' => 'There are no other servers to display.',
+        ],
+        'summary' => [
+            'overview' => 'Server overview',
+            'running' => '{{online}} of {{sampled}} visible running',
+            'visible' => 'Visible',
+            'cpu' => 'CPU',
+            'memory' => 'Memory',
+            'disk' => 'Disk',
+        ],
+        'account' => [
+            'title' => 'Account Overview',
+            'two_factor_required_title' => '2-Factor Required',
+            'two_factor_required' => 'Your account must have two-factor authentication enabled in order to continue.',
+            'update_password' => 'Update Password',
+            'update_email' => 'Update Email Address',
+            'email_updated' => 'Your primary email has been updated.',
+            'two_step' => 'Two-Step Verification',
+            'two_step_enabled' => 'Two-step verification is currently enabled on your account.',
+            'two_step_disabled' => 'You do not currently have two-step verification enabled on your account. Click the button below to begin configuring it.',
+            'enable_two_step' => 'Enable Two-Step',
+            'disable_two_step' => 'Disable Two-Step',
+            'language' => 'Language',
+            'interface_language' => 'Interface language',
+            'update_language' => 'Update Language',
+            'language_updated' => 'Your language has been updated.',
+        ],
+        'forms' => [
+            'current_password' => 'Current Password',
+            'new_password' => 'New Password',
+            'new_password_hint' => 'Your new password should be at least 8 characters in length and unique to this website.',
+            'confirm_new_password' => 'Confirm New Password',
+            'email' => 'Email',
+            'confirm_password' => 'Confirm Password',
+        ],
+        'common' => [
+            'saving' => 'Saving...',
+        ],
+    ],
 ];

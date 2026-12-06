@@ -92,4 +92,74 @@ return [
     'disable' => 'Nonaktifkan',
     'save' => 'Simpan',
     'copyright' => '&copy; 2015 - :year Pterodactyl Software',
+
+    /*
+     * String antarmuka yang dirender oleh client React. Dikirim ke panel lewat
+     * /locales/locale.json pada namespace "strings", sehingga bahasa akun juga
+     * berlaku untuk shell client, bukan hanya halaman Blade.
+     */
+    'client' => [
+        'sign_out' => 'Keluar',
+        'nav' => [
+            'dashboard' => 'Dasbor',
+            'admin' => 'Admin',
+            'account_settings' => 'Pengaturan Akun',
+            'console' => 'Konsol',
+            'files' => 'Berkas',
+            'databases' => 'Basis Data',
+            'schedules' => 'Jadwal',
+            'users' => 'Pengguna',
+            'backups' => 'Cadangan',
+            'network' => 'Jaringan',
+            'startup' => 'Startup',
+            'settings' => 'Pengaturan',
+            'activity' => 'Aktivitas',
+            'account' => 'Akun',
+            'api_credentials' => 'Kredensial API',
+            'ssh_keys' => 'Kunci SSH',
+        ],
+        'dashboard' => [
+            'title' => 'Dasbor',
+            'showing_your_servers' => 'Menampilkan server Anda',
+            'showing_others_servers' => 'Menampilkan server pengguna lain',
+            'no_servers' => 'Tidak ada server yang terhubung dengan akun Anda.',
+            'no_other_servers' => 'Tidak ada server lain untuk ditampilkan.',
+        ],
+        'summary' => [
+            'overview' => 'Ringkasan server',
+            'running' => '{{online}} dari {{sampled}} server terlihat berjalan',
+            'visible' => 'Terlihat',
+            'cpu' => 'CPU',
+            'memory' => 'Memori',
+            'disk' => 'Disk',
+        ],
+        'account' => [
+            'title' => 'Ringkasan Akun',
+            'two_factor_required_title' => 'Autentikasi Dua Faktor Wajib',
+            'two_factor_required' => 'Akun Anda harus mengaktifkan autentikasi dua faktor untuk melanjutkan.',
+            'update_password' => 'Perbarui Kata Sandi',
+            'update_email' => 'Perbarui Alamat Email',
+            'email_updated' => 'Email utama Anda telah diperbarui.',
+            'two_step' => 'Verifikasi Dua Langkah',
+            'two_step_enabled' => 'Verifikasi dua langkah sedang aktif di akun Anda.',
+            'two_step_disabled' => 'Verifikasi dua langkah belum aktif di akun Anda. Klik tombol di bawah untuk mulai mengaturnya.',
+            'enable_two_step' => 'Aktifkan Verifikasi Dua Langkah',
+            'disable_two_step' => 'Nonaktifkan Verifikasi Dua Langkah',
+            'language' => 'Bahasa',
+            'interface_language' => 'Bahasa antarmuka',
+            'update_language' => 'Perbarui Bahasa',
+            'language_updated' => 'Bahasa Anda telah diperbarui.',
+        ],
+        'forms' => [
+            'current_password' => 'Kata Sandi Saat Ini',
+            'new_password' => 'Kata Sandi Baru',
+            'new_password_hint' => 'Kata sandi baru minimal 8 karakter dan unik untuk situs ini.',
+            'confirm_new_password' => 'Konfirmasi Kata Sandi Baru',
+            'email' => 'Email',
+            'confirm_password' => 'Konfirmasi Kata Sandi',
+        ],
+        'common' => [
+            'saving' => 'Menyimpan...',
+        ],
+    ],
 ];

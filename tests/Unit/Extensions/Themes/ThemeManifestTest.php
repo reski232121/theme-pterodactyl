@@ -45,6 +45,19 @@ class ThemeManifestTest extends TestCase
         $this->assertHex('colors.text.main');
         $this->assertHex('colors.text.muted');
 
+        // Tokens introduced for the 1.2.1 shell: the sidebar uses the sunken
+        // surface and border, while status badges use the semantic state colours.
+        $this->assertHex('colors.surface.950');
+        foreach (['success', 'warning', 'danger', 'info'] as $state) {
+            $this->assertHex("colors.state.{$state}");
+        }
+
+        $this->assertMatchesRegularExpression(
+            '/^rgba\(255, 255, 255, 0\.06\)$/',
+            (string) ThemeManifest::get('colors.border'),
+            'colors.border must stay a translucent hairline that works on every surface.'
+        );
+
         $this->assertNotEmpty(ThemeManifest::get('name'), 'theme.json must name the theme.');
         $this->assertNotEmpty(ThemeManifest::get('brand.name'), 'theme.json must name the brand.');
         $this->assertNotEmpty(ThemeManifest::get('fonts.header'), 'theme.json must set the header font.');

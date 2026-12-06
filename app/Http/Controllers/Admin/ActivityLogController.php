@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Pterodactyl\Models\User;
 use Pterodactyl\Models\ActivityLog;
 use Pterodactyl\Http\Controllers\Controller;
+use Pterodactyl\Extensions\ActivityLog\ActivityDescription;
 
 class ActivityLogController extends Controller
 {
@@ -38,9 +39,17 @@ class ActivityLogController extends Controller
             $query->where('actor_type', (new User())->getMorphClass())->whereIn('actor_id', $actors);
         }
 
+        $logs = $query->paginate(50)->withQueryString();
+
+        // Resolve the description on the server so the table never shows a raw
+        // event key such as "auth:success" when a translation exists.
+        $descriptions = $logs->getCollection()
+            ->mapWithKeys(fn (ActivityLog $log) => [$log->id => ActivityDescription::forLog($log)]);
+
         return view('admin.activity.index', [
-            'logs' => $query->paginate(50)->withQueryString(),
+            'logs' => $logs,
             'filters' => $filters,
+            'descriptions' => $descriptions,
         ]);
     }
 }

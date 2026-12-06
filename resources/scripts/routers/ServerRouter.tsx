@@ -21,12 +21,15 @@ import PermissionRoute from '@/components/elements/PermissionRoute';
 import routes from '@/routers/routes';
 import Sidebar from '@/components/Sidebar';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useTranslation } from 'react-i18next';
+import { navigationLabelKey } from '@/lib/navigationLabels';
 
 export default () => {
     const match = useRouteMatch<{ id: string }>();
     const location = useLocation();
 
     const rootAdmin = useStoreState((state) => state.user.data!.rootAdmin);
+    const { t } = useTranslation('strings');
     const [error, setError] = useState('');
 
     const id = ServerContext.useStoreState((state) => state.server.data?.id);
@@ -78,14 +81,17 @@ export default () => {
                         <Sidebar>
                             {routes.server
                                 .filter((route) => !!route.name)
-                                .map((route) =>
-                                    route.permission ? (
+                                .map((route) => {
+                                    const key = navigationLabelKey(route.name);
+                                    const label = key ? t(`client.nav.${key}`) : route.name;
+
+                                    return route.permission ? (
                                         <Can key={route.path} action={route.permission} matchAny>
                                             <NavLink to={to(route.path, true)} exact={route.exact}>
                                                 <div className='icon'>
                                                     <FontAwesomeIcon icon={route.iconProp as IconProp} />
                                                 </div>
-                                                {route.name}
+                                                {label}
                                             </NavLink>
                                         </Can>
                                     ) : (
@@ -93,17 +99,17 @@ export default () => {
                                             <div className='icon'>
                                                 <FontAwesomeIcon icon={route.iconProp as IconProp} />
                                             </div>
-                                            {route.name}{' '}
+                                            {label}{' '}
                                         </NavLink>
-                                    )
-                                )}
+                                    );
+                                })}
                             {rootAdmin && (
                                 // eslint-disable-next-line react/jsx-no-target-blank
                                 <a href={`/admin/servers/view/${serverId}`} target={'_blank'}>
                                     <div className='icon'>
                                         <FontAwesomeIcon icon={faExternalLinkAlt} />
                                     </div>
-                                    Admin
+                                    {t('client.nav.admin')}
                                 </a>
                             )}
                         </Sidebar>

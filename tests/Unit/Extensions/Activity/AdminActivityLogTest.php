@@ -29,9 +29,15 @@ class AdminActivityLogTest extends TestCase
     {
         $view = $this->contents('resources/views/admin/activity/index.blade.php');
 
-        $this->assertStringContainsString("Lang::has('activity.'", $view);
-        $this->assertStringContainsString("__('activity.'", $view);
+        $this->assertStringContainsString('$descriptions[$log->id]', $view);
+        $this->assertStringNotContainsString("Lang::has('activity.'", $view);
         $this->assertStringContainsString('$log->actor->email', $view);
+
+        // The description is resolved by the helper, which rewrites the colon in
+        // an event name to the dot notation the translation files use.
+        $controller = $this->contents('app/Http/Controllers/Admin/ActivityLogController.php');
+        $this->assertStringContainsString('ActivityDescription::forLog($log)', $controller);
+        $this->assertFileExists(base_path('app/Extensions/ActivityLog/ActivityDescription.php'));
     }
 
     private function contents(string $path): string

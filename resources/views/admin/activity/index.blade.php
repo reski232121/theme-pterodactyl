@@ -58,13 +58,7 @@
                                     @endif
                                 </td>
                                 <td><code>{{ $log->event }}</code></td>
-                                <td>
-                                    @if(\Illuminate\Support\Facades\Lang::has('activity.' . $log->event))
-                                        {{ __('activity.' . $log->event, $log->properties?->toArray() ?? []) }}
-                                    @else
-                                        <span class="text-muted">{{ $log->event }}</span>
-                                    @endif
-                                </td>
+                                <td>{{ $descriptions[$log->id] ?? $log->event }}</td>
                                 <td><code>{{ $log->ip }}</code></td>
                             </tr>
                         @empty

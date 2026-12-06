@@ -9,7 +9,9 @@ namespace Pterodactyl\Extensions\Themes;
  * Nothing here repeats a colour: a variable whose value is missing is skipped, so the
  * fallback defaults declared in resources/scripts/assets/css/sidebar.css take over.
  * The rendered block is emitted with a "html:root" selector, which outranks those
- * "plain :root" fallbacks whenever theme.json does define the value.
+ * "plain :root" fallbacks whenever theme.json does define the value. The accent,
+ * border, sunken surface and state colours are new in 1.2.1 so the shell can use
+ * semantic tokens instead of hardcoded colours.
  */
 final class ThemeCssVariables
 {
@@ -18,6 +20,13 @@ final class ThemeCssVariables
      */
     private const VARIABLES = [
         '--color-primary' => 'colors.surface.800',
+        '--color-accent' => 'colors.primary.500',
+        '--color-border' => 'colors.border',
+        '--color-surface-sunken' => 'colors.surface.950',
+        '--state-success' => 'colors.state.success',
+        '--state-warning' => 'colors.state.warning',
+        '--state-danger' => 'colors.state.danger',
+        '--state-info' => 'colors.state.info',
         '--color-secondary' => 'colors.surface.700',
         '--color-tertiary' => 'colors.surface.900',
         '--color-quaternary' => 'colors.text.muted',
@@ -33,6 +42,7 @@ final class ThemeCssVariables
         '--background-color' => 'colors.surface.800',
         '--sidebar-button-color' => 'colors.text.main',
         '--sidebar-button-color-hover' => 'colors.primary.700',
+        '--sidebar-bg' => 'colors.surface.950',
         '--card-bg' => 'colors.surface.700',
         '--sidebar-size' => 'sidebar.width',
     ];

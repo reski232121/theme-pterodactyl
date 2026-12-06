@@ -41,6 +41,29 @@ class IndonesianLocaleTest extends TestCase
     }
 
     /**
+     * The client shell reads its labels from the "strings" namespace, so every
+     * navigation entry and top-level page needs a key in both locales.
+     */
+    public function testClientShellHasTranslatedNavigationAndPages()
+    {
+        $english = $this->load('en', 'strings')['client'];
+        $indonesian = $this->load('id', 'strings')['client'];
+
+        foreach (['dashboard', 'admin', 'account_settings', 'console', 'files', 'databases', 'schedules', 'users', 'backups', 'network', 'startup', 'settings', 'activity', 'account', 'api_credentials', 'ssh_keys'] as $nav) {
+            $this->assertArrayHasKey($nav, $english['nav']);
+            $this->assertArrayHasKey($nav, $indonesian['nav']);
+        }
+
+        foreach (['dashboard', 'summary', 'account', 'forms'] as $group) {
+            $this->assertSame(
+                $this->flatten($english[$group]),
+                $this->flatten($indonesian[$group]),
+                "resources/lang/id/strings.php client.{$group} must translate every client string."
+            );
+        }
+    }
+
+    /**
      * The account language change is a new activity event, so the log needs a label.
      */
     public function testLanguageChangeEventIsTranslated()

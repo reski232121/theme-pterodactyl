@@ -10,9 +10,12 @@ import routes from '@/routers/routes';
 import Sidebar from '@/components/Sidebar';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useTranslation } from 'react-i18next';
+import { navigationLabelKey } from '@/lib/navigationLabels';
 
 export default () => {
     const location = useLocation();
+    const { t } = useTranslation('strings');
 
     return (
         <>
@@ -21,14 +24,18 @@ export default () => {
                 <Sidebar>
                     {routes.account
                         .filter((route) => !!route.name)
-                        .map(({ path, name, exact = false, iconProp }) => (
-                            <NavLink key={path} to={`/account/${path}`.replace('//', '/')} exact={exact}>
-                                <div className='icon'>
-                                    <FontAwesomeIcon icon={iconProp as IconProp} />
-                                </div>
-                                {name}
-                            </NavLink>
-                        ))}
+                        .map(({ path, name, exact = false, iconProp }) => {
+                            const key = navigationLabelKey(name);
+
+                            return (
+                                <NavLink key={path} to={`/account/${path}`.replace('//', '/')} exact={exact}>
+                                    <div className='icon'>
+                                        <FontAwesomeIcon icon={iconProp as IconProp} />
+                                    </div>
+                                    {key ? t(`client.nav.${key}`) : name}
+                                </NavLink>
+                            );
+                        })}
                 </Sidebar>
             )}
 

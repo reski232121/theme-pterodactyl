@@ -190,3 +190,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 42. **Rilis 1.1.1**: versi theme.json dinaikkan, README diarahkan ke 1.1.1, tag
     `1.1.1` dibuat dari commit yang memuat fix binding announcement, dan workflow
     Release membangun arsip panel.
+43. **1.2.1 tahap 1**: token warna semantik (border, surface 950, state) masuk
+    `theme.json` + CSS variables + Tailwind; sidebar client dirapikan (ikon 20px,
+    bar cyan aktif); label client dan halaman akun diterjemahkan lewat namespace
+    `strings`; activity log memakai `ActivityDescription` sehingga tidak lagi
+    menampilkan key mentah.

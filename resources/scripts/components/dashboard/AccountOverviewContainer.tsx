@@ -10,6 +10,7 @@ import { breakpoint } from '@/theme';
 import styled from 'styled-components/macro';
 import MessageBox from '@/components/MessageBox';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Container = styled.div`
     ${tw`flex flex-wrap`};
@@ -28,29 +29,34 @@ const Container = styled.div`
 `;
 
 export default () => {
+    const { t } = useTranslation('strings');
     const { state } = useLocation<undefined | { twoFactorRedirect?: boolean }>();
 
     return (
-        <PageContentBlock title={'Account Overview'}>
+        <PageContentBlock title={t('client.account.title')}>
             {state?.twoFactorRedirect && (
-                <MessageBox title={'2-Factor Required'} type={'error'}>
-                    Your account must have two-factor authentication enabled in order to continue.
+                <MessageBox title={t('client.account.two_factor_required_title')} type={'error'}>
+                    {t('client.account.two_factor_required')}
                 </MessageBox>
             )}
 
             <Container css={[tw`lg:grid lg:grid-cols-3 mb-10`, state?.twoFactorRedirect ? tw`mt-4` : tw`mt-10`]}>
-                <ContentBox title={'Update Password'} showFlashes={'account:password'}>
+                <ContentBox title={t('client.account.update_password')} showFlashes={'account:password'}>
                     <UpdatePasswordForm />
                 </ContentBox>
-                <ContentBox css={tw`mt-8 sm:mt-0 sm:ml-8`} title={'Update Email Address'} showFlashes={'account:email'}>
+                <ContentBox
+                    css={tw`mt-8 sm:mt-0 sm:ml-8`}
+                    title={t('client.account.update_email')}
+                    showFlashes={'account:email'}
+                >
                     <UpdateEmailAddressForm />
                 </ContentBox>
-                <ContentBox css={tw`md:ml-8 mt-8 md:mt-0`} title={'Two-Step Verification'}>
+                <ContentBox css={tw`md:ml-8 mt-8 md:mt-0`} title={t('client.account.two_step')}>
                     <ConfigureTwoFactorForm />
                 </ContentBox>
             </Container>
             <Container css={[tw`lg:grid lg:grid-cols-3 mb-10`]}>
-                <ContentBox title={'Language'} showFlashes={'account:language'}>
+                <ContentBox title={t('client.account.language')} showFlashes={'account:language'}>
                     <UpdateLanguageForm />
                 </ContentBox>
             </Container>

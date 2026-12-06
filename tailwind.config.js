@@ -2,7 +2,7 @@ const colors = require('tailwindcss/colors');
 const theme = require('./theme.json');
 
 const PRIMARY_SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'];
-const SURFACE_SHADES = ['700', '800', '900'];
+const SURFACE_SHADES = ['700', '800', '900', '950'];
 
 // theme.json is the only source of the palette, so a build fails loudly here when it
 // is incomplete instead of silently shipping a half themed panel.
@@ -10,6 +10,10 @@ const missing = [
     ...PRIMARY_SHADES.filter((shade) => !theme.colors?.primary?.[shade]).map((shade) => `colors.primary.${shade}`),
     ...SURFACE_SHADES.filter((shade) => !theme.colors?.surface?.[shade]).map((shade) => `colors.surface.${shade}`),
     ...(theme.colors?.black ? [] : ['colors.black']),
+    ...(theme.colors?.border ? [] : ['colors.border']),
+    ...['success', 'warning', 'danger', 'info']
+        .filter((state) => !theme.colors?.state?.[state])
+        .map((state) => `colors.state.${state}`),
     ...(theme.fonts?.header ? [] : ['fonts.header']),
 ];
 
@@ -29,12 +33,11 @@ const neutral = {
     700: theme.colors.surface[700],
     800: theme.colors.surface[800],
     900: theme.colors.surface[900],
+    950: theme.colors.surface[950],
 };
 
 module.exports = {
-    content: [
-        './resources/scripts/**/*.{js,ts,tsx}',
-    ],
+    content: ['./resources/scripts/**/*.{js,ts,tsx}'],
     theme: {
         extend: {
             fontFamily: {
@@ -42,6 +45,8 @@ module.exports = {
             },
             colors: {
                 black: theme.colors.black,
+                state: theme.colors.state,
+                border: theme.colors.border,
                 // "primary" and "neutral" are deprecated, prefer the use of "blue" and "gray"
                 // in new code.
                 primary: theme.colors.primary,
@@ -57,7 +62,7 @@ module.exports = {
                 250: '250ms',
             },
             borderColor: (theme) => ({
-                default: theme('colors.neutral.400', 'currentColor'),
+                default: theme('colors.border', theme('colors.neutral.400', 'currentColor')),
             }),
         },
     },

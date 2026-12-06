@@ -5,6 +5,7 @@ import { ApplicationStore } from '@/state';
 import updateAccountLanguage from '@/api/account/updateAccountLanguage';
 import tw from 'twin.macro';
 import { Button } from '@/components/elements/button/index';
+import { useTranslation } from 'react-i18next';
 
 const LANGUAGES = [
     { value: 'en', label: 'English' },
@@ -18,6 +19,7 @@ interface ExtendedWindow extends Window {
 }
 
 export default () => {
+    const { t } = useTranslation('strings');
     const current = (window as ExtendedWindow).PterodactylUser?.language || 'en';
     const [language, setLanguage] = useState(current);
     const [saving, setSaving] = useState(false);
@@ -34,7 +36,7 @@ export default () => {
                 addFlash({
                     type: 'success',
                     key: 'account:language',
-                    message: 'Your language has been updated.',
+                    message: t('client.account.language_updated'),
                 });
 
                 // Reload so the server renders the new locale on the next request.
@@ -55,7 +57,7 @@ export default () => {
     return (
         <form onSubmit={submit} css={tw`m-0`}>
             <label htmlFor={'language'} css={tw`block text-sm text-neutral-300 mb-1`}>
-                Interface language
+                {t('client.account.interface_language')}
             </label>
             <select
                 id={'language'}
@@ -69,7 +71,9 @@ export default () => {
                     </option>
                 ))}
             </select>
-            <Button disabled={saving || language === current}>{saving ? 'Saving...' : 'Update Language'}</Button>
+            <Button disabled={saving || language === current}>
+                {saving ? t('client.common.saving') : t('client.account.update_language')}
+            </Button>
         </form>
     );
 };

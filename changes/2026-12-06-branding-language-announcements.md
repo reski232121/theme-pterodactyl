@@ -109,3 +109,26 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
 - README: baris kompatibilitas `1.1.1` dan tautan unduhan/clone diarahkan ke
   rilis 1.1.1.
 - Tidak ada perubahan database; cukup ekstrak arsip lalu reload PHP-FPM.
+
+## 1.2.1 (tahap 1): token warna, shell sidebar, terjemahan client
+
+- `theme.json` menambah token semantik: `colors.border`, `colors.surface.950`,
+  dan `colors.state.{success,warning,danger,info}`. `ThemeCssVariables` memetakan
+  token itu ke `--color-border`, `--color-surface-sunken`, `--state-*`, dan
+  `--sidebar-bg`, dan `tailwind.config.js` memakai `state` serta border default
+  dari manifest.
+- `sidebar.css` dirombak: sidebar memakai surface paling gelap dengan border
+  kanan tipis, item berupa baris ikon 20px + label, dan halaman aktif ditandai
+  bar cyan 2px di kiri alih-alih blok warna penuh. Topbar memakai surface yang
+  sama dengan border bawah.
+- Label navigasi client diterjemahkan lewat `resources/scripts/lib/navigationLabels.ts`
+  dan namespace `strings` (`client.nav.*`), dipakai `DashboardRouter` dan
+  `ServerRouter`. Tab browser ikut memakai judul terjemahan.
+- Terjemahan client ditambahkan untuk topbar, dashboard (ringkasan, toggle,
+  empty state), halaman akun, form password/email/2FA, dan pemilih bahasa di
+  `resources/lang/{en,id}/strings.php` (`client.*`). Sebelumnya SPA selalu
+  Inggris meski bahasa akun sudah `id`.
+- Activity log: `App\Extensions\ActivityLog\ActivityDescription` mengubah event
+  `auth:success` menjadi key `activity.auth.success` sebelum lookup, dengan
+  fallback nama event yang mudah dibaca. Controller mengirim deskripsi per log
+  dan view tidak lagi menampilkan key mentah.

@@ -4,6 +4,7 @@ import { faHdd, faMemory, faMicrochip, faServer } from '@fortawesome/free-solid-
 import { Server } from '@/api/server/getServer';
 import { ServerStats } from '@/api/server/getServerResourceUsage';
 import { subscribeToActiveServerResources } from '@/lib/serverResourceStore';
+import { useTranslation } from 'react-i18next';
 import { bytesToString, mbToBytes } from '@/lib/formatters';
 import tw from 'twin.macro';
 
@@ -68,6 +69,7 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
  * Resource data comes from the existing client API and is polled lightly.
  */
 export default ({ servers }: { servers: Server[] }) => {
+    const { t } = useTranslation('strings');
     const [stats, setStats] = useState<Record<string, ServerStats>>({});
 
     // Follow exactly the servers the visible rows are polling. The summary never
@@ -100,20 +102,20 @@ export default ({ servers }: { servers: Server[] }) => {
     return (
         <div css={tw`bg-neutral-700 rounded-lg p-4 mb-4`}>
             <div css={tw`flex items-center justify-between mb-4`}>
-                <h3 css={tw`text-sm uppercase text-neutral-400`}>Server overview</h3>
+                <h3 css={tw`text-sm uppercase text-neutral-400`}>{t('client.summary.overview')}</h3>
                 <p css={tw`text-xs text-neutral-500`}>
-                    {summary.online} of {summary.sampled} visible running
+                    {t('client.summary.running', { online: summary.online, sampled: summary.sampled })}
                 </p>
             </div>
             <div css={tw`grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4`}>
-                <Stat icon={faServer} label={'Visible'} value={String(summary.sampled)} />
-                <Stat icon={faMicrochip} label={'CPU'} value={`${summary.cpu.toFixed(1)}%`} />
-                <Stat icon={faMemory} label={'Memory'} value={bytesToString(summary.memoryUsed)} />
-                <Stat icon={faHdd} label={'Disk'} value={bytesToString(summary.diskUsed)} />
+                <Stat icon={faServer} label={t('client.summary.visible')} value={String(summary.sampled)} />
+                <Stat icon={faMicrochip} label={t('client.summary.cpu')} value={`${summary.cpu.toFixed(1)}%`} />
+                <Stat icon={faMemory} label={t('client.summary.memory')} value={bytesToString(summary.memoryUsed)} />
+                <Stat icon={faHdd} label={t('client.summary.disk')} value={bytesToString(summary.diskUsed)} />
             </div>
             <div css={tw`flex flex-col sm:flex-row gap-4`}>
-                <Meter label={'Memory'} used={summary.memoryUsed} limit={summary.memoryLimit} />
-                <Meter label={'Disk'} used={summary.diskUsed} limit={summary.diskLimit} />
+                <Meter label={t('client.summary.memory')} used={summary.memoryUsed} limit={summary.memoryLimit} />
+                <Meter label={t('client.summary.disk')} used={summary.diskUsed} limit={summary.diskLimit} />
             </div>
         </div>
     );
