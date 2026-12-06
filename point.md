@@ -159,3 +159,11 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     setiap selector ter-scope `body.skin-blue`, tidak ada selector dobel, hanya
     skin `skin-blue` yang dipakai (palette maupun layout admin), dan palette
     tidak mengulang variabel `:root` milik `layouts/theme.blade.php`.
+37. **Tag 1.0.0 digeser**: tag dipindah dari `026399c7b` ke `8164e58a5` (lokal
+    dan ref remote) supaya rilis memuat palette admin yang sudah dirapikan dan
+    unit test scope baru. Workflow `Release` jalan dari tag push dan satu
+    `workflow_dispatch` (`tag=1.0.0`); keduanya sukses dan menaruh ulang
+    `panel.tar.gz`/`panel.zip`. Isi arsip dicek ulang: aturan surface
+    `.content-wrapper` sudah satu blok, tanpa selector `html` mentah. Halaman
+    repo masih menampilkan 118 contributor (cache GitHub), sementara API, graph,
+    dan data graph hanya berisi `reski232121` dengan 26 commit.
