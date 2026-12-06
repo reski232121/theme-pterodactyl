@@ -1,13 +1,16 @@
 {
     "id": "zerosix",
     "name": "ZeroSix",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "pterodactyl": "1.15.3",
     "author": "reski232121",
     "brand": {
         "name": "ZeroSix",
         "url": "/",
-        "since": 2026
+        "since": 2026,
+        "logo": "/assets/svgs/zerosix-logo.svg",
+        "favicon": null,
+        "login_background": null
     },
     "fonts": {
         "sans": "\"IBM Plex Sans\", \"Roboto\", system-ui, sans-serif",

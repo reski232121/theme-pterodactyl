@@ -16,9 +16,38 @@ interface Values {
     password: string;
 }
 
+interface ExtendedWindow extends Window {
+    ZeroSixBranding?: {
+        loginBackground?: string | null;
+    };
+}
+
+/**
+ * Applies the optional login background from theme.json behind the panel while
+ * this page is mounted, and restores the previous body background on unmount.
+ */
+const useLoginBackground = () => {
+    useEffect(() => {
+        const background = (window as ExtendedWindow).ZeroSixBranding?.loginBackground;
+        if (!background) return;
+
+        const { body } = document;
+        const previous = body.style.backgroundImage;
+        body.style.backgroundImage = `linear-gradient(rgba(10, 13, 17, 0.85), rgba(10, 13, 17, 0.95)), url(${background})`;
+        body.style.backgroundSize = 'cover';
+        body.style.backgroundPosition = 'center';
+
+        return () => {
+            body.style.backgroundImage = previous;
+        };
+    }, []);
+};
+
 const LoginContainer = ({ history }: RouteComponentProps) => {
     const ref = useRef<Reaptcha>(null);
     const [token, setToken] = useState('');
+
+    useLoginBackground();
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { enabled: recaptchaEnabled, siteKey } = useStoreState((state) => state.settings.data!.recaptcha);

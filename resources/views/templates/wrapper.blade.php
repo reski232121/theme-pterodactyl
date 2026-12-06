@@ -16,6 +16,9 @@
             <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
             <link rel="shortcut icon" href="/favicons/favicon.ico">
             <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+            @if(config('theme.brand.favicon'))
+                <link rel="icon" href="{{ config('theme.brand.favicon') }}">
+            @endif
             @if(config('theme.colors.surface.900'))
                 <meta name="theme-color" content="{{ config('theme.colors.surface.900') }}">
             @endif
@@ -32,6 +35,14 @@
             @if(!empty($siteConfiguration))
                 <script>
                     window.SiteConfiguration = {!! json_encode($siteConfiguration) !!};
+                </script>
+            @endif
+            @if(config('theme.brand.logo') || config('theme.brand.login_background'))
+                <script>
+                    window.ZeroSixBranding = @json([
+                        'logo' => config('theme.brand.logo'),
+                        'loginBackground' => config('theme.brand.login_background'),
+                    ]);
                 </script>
             @endif
         @show

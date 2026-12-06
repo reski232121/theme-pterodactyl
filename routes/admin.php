@@ -58,6 +58,33 @@ Route::group(['prefix' => 'databases'], function () {
 
 /*
 |--------------------------------------------------------------------------
+| Announcement Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/announcements
+|
+*/
+Route::group(['prefix' => 'announcements'], function () {
+    Route::get('/', [Admin\AnnouncementController::class, 'index'])->name('admin.announcements');
+    Route::get('/view/{announcement}', [Admin\AnnouncementController::class, 'view'])->name('admin.announcements.view');
+
+    Route::post('/', [Admin\AnnouncementController::class, 'store']);
+    Route::patch('/view/{announcement}', [Admin\AnnouncementController::class, 'update'])->name('admin.announcements.update');
+    Route::delete('/view/{announcement}', [Admin\AnnouncementController::class, 'delete'])->name('admin.announcements.delete');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Activity Log Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/activity
+|
+*/
+Route::get('/activity', [Admin\ActivityLogController::class, 'index'])->name('admin.activity');
+
+/*
+|--------------------------------------------------------------------------
 | Settings Controller Routes
 |--------------------------------------------------------------------------
 |

@@ -1,0 +1,66 @@
+# Fitur 1.1.0: branding, maintenance, bahasa, announcement, widget, audit
+
+Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
+
+## 2. Branding lengkap
+
+- `theme.json` → `brand.logo`, `brand.favicon`, `brand.login_background`
+  (default logo `/assets/svgs/zerosix-logo.svg`, dua lainnya `null`).
+- `resources/views/layouts/admin.blade.php`: favicon dan logo header dari manifest.
+- `resources/views/templates/wrapper.blade.php`: favicon dan `window.ZeroSixBranding`.
+- `LoginFormContainer.tsx` memakai `brand.logo`; `LoginContainer.tsx` memasang
+  `brand.login_background` selama halaman login terbuka lalu memulihkannya.
+- Aset baru: `public/assets/svgs/zerosix-logo.svg`.
+
+## 3. Halaman maintenance bertema
+
+- `resources/views/errors/503.blade.php` memakai `layouts.theme` (variabel palette
+  dari `theme.json`), nama brand dan logo. Otomatis dipakai `php artisan down`.
+
+## 4. Bahasa Indonesia
+
+- `resources/lang/id/`: activity, auth, strings, validation, passwords,
+  pagination, exceptions, dashboard/index, dashboard/account, server/users.
+  Namespace admin tetap Inggris lewat fallback.
+- `users.language` sudah ada; `LanguageMiddleware` sudah memakainya.
+- Endpoint baru `PUT /api/client/account/language` +
+  `UpdateLanguageRequest` (`in:en,id`), event aktivitas
+  `user:account.language-changed`.
+- `AccountOverviewContainer` mendapat kartu Language (`UpdateLanguageForm.tsx`,
+  `updateAccountLanguage.ts`); `resources/scripts/i18n.ts` memakai bahasa akun.
+- `resources/lang/en/activity.php` mendapat label `language-changed`.
+
+## 5. Announcement banner
+
+- Migrasi `announcements`, model `Announcement` dengan scope `visible()`
+  (aktif + dalam jendela waktu).
+- Admin: `/admin/announcements` (list + form buat), `/admin/announcements/view/{id}`
+  (edit + hapus), menu sidebar baru.
+- Banner `partials/announcements/banner.blade.php` tampil di semua halaman panel
+  termasuk login, dengan tombol tutup per browser (localStorage
+  `zerosix:announcements:dismissed`). Query dibungkus `try/catch` supaya panel
+  tidak rusak sebelum migrasi dijalankan.
+
+## 6. Widget ringkasan server di dashboard
+
+- `ServerResourceSummary.tsx` mengambil resource maksimal 6 server pertama lewat
+  endpoint client yang sudah ada, polling 15 detik, dan menampilkan jumlah
+  server, CPU total, memori dan disk (dengan meter terhadap limit).
+- Dipasang di `DashboardContainer.tsx` di atas daftar server.
+
+## 9. Audit log admin
+
+- `/admin/activity` (`ActivityLogController`), read-only, 50 baris per halaman,
+  filter awalan event dan email/nama pengguna.
+- Deskripsi event memakai terjemahan `activity.*` (ikut bahasa pengguna), jadi
+  page ini juga menampilkan versi Indonesia.
+
+## Versi dan verifikasi
+
+- `theme.json` naik ke `1.1.0`; README diperbarui (kompatibilitas, branding,
+  announcements/activity, bahasa).
+- Unit test baru: `BrandingAndMaintenanceTest`, `IndonesianLocaleTest` (paritas
+  kunci en/id), `AnnouncementFeatureTest`, `DashboardSummaryTest`,
+  `AdminActivityLogTest`.
+- Dicek: `phpunit --testsuite Unit`, `yarn tsc --noEmit`, `yarn lint`,
+  `yarn build:production`, `php artisan view:cache`, `php-cs-fixer` (dry-run).

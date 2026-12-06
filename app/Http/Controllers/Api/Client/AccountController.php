@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Pterodactyl\Services\Users\UserUpdateService;
 use Pterodactyl\Transformers\Api\Client\AccountTransformer;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
+use Pterodactyl\Http\Requests\Api\Client\Account\UpdateLanguageRequest;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
@@ -57,6 +58,26 @@ class AccountController extends ClientApiController
 
             Activity::event('user:account.email-changed')
                 ->property(['old' => $original, 'new' => $request->validated('email')])
+                ->log();
+        }
+
+        return new JsonResponse([], Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Update the interface language stored on the account. The panel front end
+     * reloads after this so every page picks up the new locale.
+     */
+    public function updateLanguage(UpdateLanguageRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        $language = $request->validated('language');
+
+        if ($user->language !== $language) {
+            $user->forceFill(['language' => $language])->save();
+
+            Activity::event('user:account.language-changed')
+                ->property(['language' => $language])
                 ->log();
         }
 

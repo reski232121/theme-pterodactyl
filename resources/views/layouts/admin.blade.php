@@ -14,6 +14,9 @@
         <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
         <link rel="shortcut icon" href="/favicons/favicon.ico">
         <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+        @if(config('theme.brand.favicon'))
+            <link rel="icon" href="{{ config('theme.brand.favicon') }}">
+        @endif
         @if(config('theme.colors.surface.900'))
             <meta name="theme-color" content="{{ config('theme.colors.surface.900') }}">
         @endif
@@ -44,7 +47,11 @@
         <div class="wrapper">
             <header class="main-header">
                 <a href="{{ route('index') }}" class="logo">
-                    <span>{{ config('app.name', 'Pterodactyl') }}</span>
+                    @if(config('theme.brand.logo'))
+                        <img src="{{ config('theme.brand.logo') }}" alt="{{ config('theme.brand.name', config('app.name', 'Pterodactyl')) }}" style="max-height: 32px; width: auto; margin-top: 9px;">
+                    @else
+                        <span>{{ config('app.name', 'Pterodactyl') }}</span>
+                    @endif
                 </a>
                 <nav class="navbar navbar-static-top">
                     <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
@@ -116,6 +123,11 @@
                                 <i class="fa fa-users"></i> <span>Users</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.announcements') ?: 'active' }}">
+                            <a href="{{ route('admin.announcements') }}">
+                                <i class="fa fa-bullhorn"></i> <span>Announcements</span>
+                            </a>
+                        </li>
                         <li class="header">SERVICE MANAGEMENT</li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.mounts') ?: 'active' }}">
                             <a href="{{ route('admin.mounts') }}">
@@ -125,6 +137,11 @@
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
                             <a href="{{ route('admin.nests') }}">
                                 <i class="fa fa-th-large"></i> <span>Nests</span>
+                            </a>
+                        </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.activity') ?: 'active' }}">
+                            <a href="{{ route('admin.activity') }}">
+                                <i class="fa fa-history"></i> <span>Activity Log</span>
                             </a>
                         </li>
                     </ul>

@@ -16,6 +16,7 @@ ZeroSix is a free and open source [Pterodactyl theme](https://pterodactyl.io) bu
 
 | ZeroSix | Pterodactyl Panel | PHP |
 | --- | --- | --- |
+| `1.1.0` | `1.15.3` | `8.2+` |
 | `1.0.0` | `1.15.3` | `8.2+` |
 
 The Git tag follows the theme version, not the Pterodactyl version. The panel
@@ -132,6 +133,34 @@ The palette is consumed by PHP/Blade (`config('theme.*')`), CSS custom propertie
 The panel name itself comes from `APP_NAME` in `.env` (it falls back to
 `Pterodactyl`), so set `APP_NAME=ZeroSix` there to rebrand the page title, the
 admin header and the emails as well.
+
+`brand.logo`, `brand.favicon` and `brand.login_background` in `theme.json` brand
+the front end without touching a view: the logo replaces the header and login
+mark, the favicon replaces the stock panel icons, and the login background is
+layered behind the sign-in card. Point them at files under `public/`, e.g.
+`/assets/svgs/zerosix-logo.svg`. Leave any of them `null` to keep the stock
+image. The panel's 503 maintenance page uses the same values, so `php artisan
+down` shows a branded page.
+
+## Announcements and activity
+
+Administrators can write announcements under **Admin → Announcements**. Each one
+has a title, a message, a level (info, success, warning or danger) and an
+optional display window. Active announcements appear at the top of every panel
+page, including the login page, and each user can dismiss them in their browser.
+
+**Admin → Activity Log** lists the newest activity across the panel with the
+actor, event key and translated description, and can be filtered by event prefix
+or user email. The page is read-only.
+
+## Language
+
+Every account can pick **English** or **Bahasa Indonesia** under **Account →
+Language**. The choice is stored on the account (`users.language`) and applied by
+`LanguageMiddleware`, so activity logs, validation messages and panel strings are
+served in that language. Indonesian translations live in `resources/lang/id`;
+admin-only namespaces fall back to English. Run `php artisan migrate` after
+upgrading: announcements need their own table.
 
 ## Upstream Sync
 

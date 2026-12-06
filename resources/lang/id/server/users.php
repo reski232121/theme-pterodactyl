@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'permissions' => [
+        'websocket_*' => 'Mengizinkan akses websocket untuk server ini.',
+        'control_console' => 'Mengizinkan pengguna mengirim data ke konsol server.',
+        'control_start' => 'Mengizinkan pengguna menyalakan server.',
+        'control_stop' => 'Mengizinkan pengguna mematikan server.',
+        'control_restart' => 'Mengizinkan pengguna memulai ulang server.',
+        'control_kill' => 'Mengizinkan pengguna menghentikan paksa server.',
+        'user_create' => 'Mengizinkan pengguna membuat akun pengguna baru untuk server.',
+        'user_read' => 'Mengizinkan pengguna melihat pengguna yang terkait dengan server ini.',
+        'user_update' => 'Mengizinkan pengguna mengubah pengguna lain yang terkait dengan server ini.',
+        'user_delete' => 'Mengizinkan pengguna menghapus pengguna lain yang terkait dengan server ini.',
+        'file_create' => 'Mengizinkan pengguna membuat file dan direktori baru.',
+        'file_read' => 'Mengizinkan pengguna melihat file dan folder server beserta isinya.',
+        'file_update' => 'Mengizinkan pengguna memperbarui file dan folder server.',
+        'file_delete' => 'Mengizinkan pengguna menghapus file dan direktori.',
+        'file_archive' => 'Mengizinkan pengguna membuat arsip dan mengekstrak arsip yang ada.',
+        'file_sftp' => 'Mengizinkan pengguna melakukan aksi file di atas melalui klien SFTP.',
+        'allocation_read' => 'Mengizinkan akses ke halaman pengelolaan alokasi server.',
+        'allocation_update' => 'Mengizinkan pengguna mengubah alokasi server.',
+        'database_create' => 'Mengizinkan pengguna membuat basis data baru untuk server.',
+        'database_read' => 'Mengizinkan pengguna melihat basis data server.',
+        'database_update' => 'Mengizinkan pengguna mengubah basis data. Tanpa izin "Lihat Kata Sandi" pengguna tidak dapat mengubah kata sandi.',
+        'database_delete' => 'Mengizinkan pengguna menghapus basis data.',
+        'database_view_password' => 'Mengizinkan pengguna melihat kata sandi basis data di sistem.',
+        'schedule_create' => 'Mengizinkan pengguna membuat jadwal baru untuk server.',
+        'schedule_read' => 'Mengizinkan pengguna melihat jadwal server.',
+        'schedule_update' => 'Mengizinkan pengguna mengubah jadwal server yang ada.',
+        'schedule_delete' => 'Mengizinkan pengguna menghapus jadwal server.',
+    ],
+];

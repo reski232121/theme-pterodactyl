@@ -8,11 +8,21 @@ import I18NextMultiloadBackendAdapter from 'i18next-multiload-backend-adapter';
 // the URL to allow cache busting to occur whenever the front-end is rebuilt.
 const hash = module.hot ? Date.now().toString(16) : process.env.WEBPACK_BUILD_HASH;
 
+interface ExtendedWindow extends Window {
+    PterodactylUser?: {
+        language?: string;
+    };
+}
+
+// The account language is the single source for the interface locale, so a
+// preference saved on the account is used by the React panel as well.
+const language = (window as ExtendedWindow).PterodactylUser?.language || 'en';
+
 i18n.use(I18NextMultiloadBackendAdapter)
     .use(initReactI18next)
     .init({
         debug: process.env.DEBUG === 'true',
-        lng: 'en',
+        lng: language,
         fallbackLng: 'en',
         keySeparator: '.',
         backend: {

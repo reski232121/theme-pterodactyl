@@ -167,3 +167,11 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     `.content-wrapper` sudah satu blok, tanpa selector `html` mentah. Halaman
     repo masih menampilkan 118 contributor (cache GitHub), sementara API, graph,
     dan data graph hanya berisi `reski232121` dengan 26 commit.
+38. **Fitur 1.1.0 (acc 2,3,4,5,6,9)**: branding dari `theme.json`
+    (`brand.logo/favicon/login_background`) dipakai header admin, login, favicon,
+    dan halaman 503 baru; bahasa Indonesia di `resources/lang/id` dengan pemilih
+    bahasa di akun (`PUT /api/client/account/language`, `i18n.ts` mengikuti
+    bahasa akun); announcement banner dengan tabel `announcements`, CRUD admin,
+    dan tombol tutup per browser; widget ringkasan resource di dashboard; halaman
+    audit `/admin/activity` read-only dengan deskripsi aktivitas yang mengikuti
+    bahasa. Semua tanpa Blueprint. Versi tema naik ke `1.1.0`.

@@ -2,6 +2,7 @@ import * as React from 'react';
 import ContentBox from '@/components/elements/ContentBox';
 import UpdatePasswordForm from '@/components/dashboard/forms/UpdatePasswordForm';
 import UpdateEmailAddressForm from '@/components/dashboard/forms/UpdateEmailAddressForm';
+import UpdateLanguageForm from '@/components/dashboard/forms/UpdateLanguageForm';
 import ConfigureTwoFactorForm from '@/components/dashboard/forms/ConfigureTwoFactorForm';
 import PageContentBlock from '@/components/elements/PageContentBlock';
 import tw from 'twin.macro';
@@ -46,6 +47,11 @@ export default () => {
                 </ContentBox>
                 <ContentBox css={tw`md:ml-8 mt-8 md:mt-0`} title={'Two-Step Verification'}>
                     <ConfigureTwoFactorForm />
+                </ContentBox>
+            </Container>
+            <Container css={[tw`lg:grid lg:grid-cols-3 mb-10`]}>
+                <ContentBox title={'Language'} showFlashes={'account:language'}>
+                    <UpdateLanguageForm />
                 </ContentBox>
             </Container>
         </PageContentBlock>
