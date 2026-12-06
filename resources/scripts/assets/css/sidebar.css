@@ -60,6 +60,19 @@ You should have received a copy of the GNU General Public License along with Noo
     display: none;
 }
 
+/* Keep a long panel name on one line so it cannot wrap into the topbar and
+   get clipped, and let the navigation icons shrink with it. */
+#logo {
+    min-width: 0;
+}
+
+#logo a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* Sidebar links */
 .sidebar a {
     display: block;
