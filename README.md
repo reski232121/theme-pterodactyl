@@ -143,9 +143,12 @@ scripts/upstream/sync.sh
 ```
 
 The script fetches the upstream tags and prints only the changes in files the
-theme does not own. Merge those (`git merge release/vX.Y.Z`), then bump
-`config/app.php` and `theme.json` (`pterodactyl`) together and rebuild the
-frontend. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
+theme does not own. The panel history is linear, so an upstream release is
+applied as a patch (`scripts/upstream/sync.sh --patch /tmp/upstream.patch` then
+`git apply --3way /tmp/upstream.patch`) instead of a merge, which would reattach
+the upstream commits and their authors. Then bump `config/app.php` and
+`theme.json` (`pterodactyl`) together and rebuild the frontend. See
+[CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
 
 ## Documentation
 

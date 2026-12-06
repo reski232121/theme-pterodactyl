@@ -130,3 +130,12 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     wajib ikut saat kode MIT didistribusikan; README dan NOTICE tetap menunjuk
     ke file itu. Daftar contributor di halaman GitHub tidak bisa diubah dari
     repo karena dihitung dari author commit.
+33. **118 contributor**: angkanya berasal dari 4.774 commit upstream
+    Pterodactyl yang dulu dijadikan leluhur `main` oleh merge `-s ours`.
+    Keputusan: riwayat `main` ditulis ulang linear di atas commit pra-merge
+    (20 commit, satu author `reski232121`, tree tetap sama persis; cadangan di
+    branch lokal `backup-before-rewrite`). Konsekuensinya merge upstream tidak
+    bisa lagi normal: rilis upstream diterapkan sebagai patch
+    (`sync.sh --patch` + `git apply --3way`), karena merge akan membawa lagi
+    commit/author upstream dan jumlah contributor naik lagi. `main`
+    di-force-update dan tag `1.0.0` digeser ke commit baru.

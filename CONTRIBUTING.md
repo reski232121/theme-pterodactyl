@@ -29,9 +29,15 @@ AI and LLMs are awesome, they can truly 10x your productivity, help explore a la
 ZeroSix is a theme on top of the panel, so a new Pterodactyl release is merged
 into the panel base instead of copied over the theme files.
 
+The panel history is linear and does not share ancestry with
+`pterodactyl/panel`, so an upstream release is applied as a patch. A merge would
+reattach the upstream commits and their authors to the default branch, which is
+what the linear history keeps out.
+
 1. Run `scripts/upstream/sync.sh` and read the diff it prints. It only shows the
    files the theme does not own, so a theme-only change needs no sync.
-2. Merge the new base: `git merge release/vX.Y.Z`.
+2. Apply the new base: `scripts/upstream/sync.sh --patch /tmp/upstream.patch`
+   and then `git apply --3way /tmp/upstream.patch`.
 3. Bump `config/app.php` and `theme.json` (`"pterodactyl"`) together, then keep
    `scripts/upstream/last-sync` in step with `scripts/upstream/sync.sh --update`.
 4. Rebuild the frontend with `yarn build:production`, then run `yarn tsc` and
