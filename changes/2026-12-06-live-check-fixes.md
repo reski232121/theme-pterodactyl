@@ -26,3 +26,10 @@ only themed its header, sidebar and footer while the content stayed light.
   cyan `Create New` button cyan on cyan. Verified by loading the template's CSS
   over the live admin pages (overview, settings, users): body, wrapper and box
   background are the palette surfaces and no content text is dark on dark.
+- The selectors are limited to the AdminLTE parts the admin area renders: the
+  main header, the flat sidebar menu, the footer, the content header, boxes and
+  AdminLTE tables, forms, tabs, buttons, modals, pagination and progress bars.
+  Unused skins (treeview menus, user panels, wells, callouts, select2), the
+  headings and legends inside a box body, and the redundant box/box-primary and
+  box-header.with-border overrides were dropped. The client palette file only
+  renders `html:root` custom properties, so the two files share no selectors.

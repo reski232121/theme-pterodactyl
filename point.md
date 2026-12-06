@@ -144,3 +144,10 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     punya remote upstream) tag `pterodactyl/*` jadi leluhur. Job `History` di
     `ci.yaml` memeriksa seluruh riwayat (`fetch-depth: 0`). Patch upstream
     tetap lolos karena commit hasil patch berauthor sini dan hanya satu parent.
+35. **Rapikan admin theme**: selector dibatasi ke komponen AdminLTE yang
+    memang dipakai admin (header, sidebar flat, footer, content header, box dan
+    tabel, form, tab, tombol, modal, pagination, progress); treeview, user panel,
+    well/callout, select2, heading/legend di box body, serta override
+    `.box.box-primary` dan `.box-header.with-border` yang duplikat dibuang.
+    `layouts/theme.blade.php` hanya merender properti `html:root`, jadi tidak ada
+    selector yang tumpang tindih. Contributor tetap 1 (`reski232121`).

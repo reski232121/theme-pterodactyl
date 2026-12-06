@@ -1,4 +1,4 @@
-{{-- Admin palette rendered from theme.json; the client panel palette lives in layouts/theme.blade.php. --}}
+{{-- Admin palette rendered from theme.json; the client palette is only CSS variables in layouts/theme.blade.php. --}}
 @php
     $colors = config('theme.colors', []);
 
@@ -10,19 +10,24 @@
     };
 @endphp
 <style id="admin-theme">
-    /* AdminLTE's skin-blue rules are more specific than the plain classes, so every
-       rule below is scoped to the body class the admin layout always carries. */
+    /* AdminLTE's skin-blue rules outrank the plain classes, so every rule below is
+       scoped to the body class the admin layout always carries. */
     html,
-    body,
     body.skin-blue {
         background-color: {{ $color('surface.900', '#0a0d11') }};
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .wrapper {
+    body.skin-blue .wrapper,
+    body.skin-blue .main-sidebar,
+    body.skin-blue .main-sidebar .sidebar,
+    body.skin-blue .sidebar-menu > li.header,
+    body.skin-blue .content-wrapper,
+    body.skin-blue .content-wrapper .content {
         background-color: {{ $color('surface.900', '#0a0d11') }};
     }
 
+    /* Header */
     body.skin-blue .main-header .logo,
     body.skin-blue .main-header .navbar {
         background-color: {{ $color('surface.800', '#151a20') }};
@@ -40,19 +45,9 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .main-sidebar,
-    body.skin-blue .main-sidebar .sidebar {
-        background-color: {{ $color('surface.900', '#0a0d11') }};
-    }
-
-    body.skin-blue .main-sidebar .user-panel > .info,
-    body.skin-blue .main-sidebar .user-panel > .info > a {
-        color: {{ $color('text.main', '#e8f0f5') }};
-    }
-
+    /* Sidebar */
     body.skin-blue .sidebar-menu > li.header {
         color: {{ $color('text.muted', '#94a3b8') }};
-        background-color: {{ $color('surface.900', '#0a0d11') }};
     }
 
     body.skin-blue .sidebar-menu > li > a {
@@ -60,22 +55,8 @@
     }
 
     body.skin-blue .sidebar-menu > li:hover > a,
-    body.skin-blue .sidebar-menu > li.active > a,
-    body.skin-blue .sidebar-menu > li > a:hover {
+    body.skin-blue .sidebar-menu > li.active > a {
         background-color: {{ $color('surface.700', '#101418') }};
-        color: {{ $color('text.main', '#e8f0f5') }};
-    }
-
-    body.skin-blue .sidebar-menu .treeview-menu {
-        background-color: {{ $color('surface.900', '#0a0d11') }};
-    }
-
-    body.skin-blue .sidebar-menu .treeview-menu > li > a {
-        color: {{ $color('text.muted', '#94a3b8') }};
-    }
-
-    body.skin-blue .sidebar-menu .treeview-menu > li > a:hover,
-    body.skin-blue .sidebar-menu .treeview-menu > li.active > a {
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
@@ -85,9 +66,9 @@
         border-top: 1px solid {{ $color('surface.700', '#101418') }};
     }
 
+    /* Content */
     body.skin-blue .content-wrapper,
     body.skin-blue .content-wrapper .content {
-        background-color: {{ $color('surface.900', '#0a0d11') }};
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
@@ -95,10 +76,6 @@
     body.skin-blue .content-header > h1 > small,
     body.skin-blue .content-header > .breadcrumb > li > a {
         color: {{ $color('text.main', '#e8f0f5') }};
-    }
-
-    body.skin-blue .content-header > .breadcrumb > li > a:hover {
-        color: {{ $color('primary.300', '#67e8f9') }};
     }
 
     body.skin-blue .content-header > .breadcrumb > .active {
@@ -113,6 +90,7 @@
         color: {{ $color('primary.200', '#a5f3fc') }};
     }
 
+    /* Boxes and tables */
     body.skin-blue .box {
         background-color: {{ $color('surface.800', '#151a20') }};
         border-top-color: {{ $color('primary.600', '#0891b2') }};
@@ -120,13 +98,7 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .box.box-primary,
-    body.skin-blue .box.box-info {
-        border-top-color: {{ $color('primary.600', '#0891b2') }};
-    }
-
     body.skin-blue .box-header,
-    body.skin-blue .box-header.with-border,
     body.skin-blue .box-footer {
         background-color: {{ $color('surface.800', '#151a20') }};
         border-color: {{ $color('surface.700', '#101418') }};
@@ -134,30 +106,14 @@
     }
 
     body.skin-blue .box-title,
-    body.skin-blue .box-body,
-    body.skin-blue .box-body h1,
-    body.skin-blue .box-body h2,
-    body.skin-blue .box-body h3,
-    body.skin-blue .box-body h4,
-    body.skin-blue .box-body h5,
-    body.skin-blue .box-body h6,
-    body.skin-blue .box-body label,
-    body.skin-blue .box-body legend {
+    body.skin-blue .box-body {
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .box-body > .text-muted,
+    body.skin-blue .box-body .text-muted,
     body.skin-blue .box-body .help-block,
-    body.skin-blue .box-body small,
-    body.skin-blue .box-body .description {
+    body.skin-blue .box-body small {
         color: {{ $color('text.muted', '#94a3b8') }};
-    }
-
-    body.skin-blue .box-body hr,
-    body.skin-blue .box-body > .nav-tabs-custom,
-    body.skin-blue .box-body table > thead > tr > th,
-    body.skin-blue .box-body table > tbody > tr > td {
-        border-color: {{ $color('surface.700', '#101418') }};
     }
 
     body.skin-blue .table {
@@ -171,15 +127,11 @@
     }
 
     body.skin-blue .table > tbody > tr > td,
-    body.skin-blue .table > tbody > tr > th,
-    body.skin-blue .table > tfoot > tr > td {
+    body.skin-blue .table > tbody > tr > th {
         border-color: {{ $color('surface.700', '#101418') }};
     }
 
-    body.skin-blue .table-striped > tbody > tr:nth-of-type(odd) {
-        background-color: {{ $color('surface.700', '#101418') }};
-    }
-
+    body.skin-blue .table-striped > tbody > tr:nth-of-type(odd),
     body.skin-blue .table-hover > tbody > tr:hover {
         background-color: {{ $color('surface.700', '#101418') }};
     }
@@ -188,6 +140,7 @@
         color: #ffffff;
     }
 
+    /* Forms */
     body.skin-blue .form-control {
         background-color: {{ $color('surface.700', '#101418') }};
         border: 1px solid {{ $color('surface.900', '#0a0d11') }};
@@ -204,15 +157,12 @@
         color: {{ $color('text.muted', '#94a3b8') }};
     }
 
-    body.skin-blue .input-group-addon,
-    body.skin-blue .input-group .select2-container .select2-selection--single {
+    body.skin-blue .input-group-addon {
         background-color: {{ $color('surface.700', '#101418') }};
         border-color: {{ $color('surface.900', '#0a0d11') }};
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .well,
-    body.skin-blue .callout,
     body.skin-blue .nav-tabs-custom,
     body.skin-blue .nav-tabs-custom > .nav-tabs > li > a {
         background-color: {{ $color('surface.800', '#151a20') }};
@@ -220,12 +170,12 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .nav-tabs-custom > .nav-tabs > li.active > a,
-    body.skin-blue .nav-tabs-custom > .nav-tabs > li.active > a:hover {
+    body.skin-blue .nav-tabs-custom > .nav-tabs > li.active > a {
         background-color: {{ $color('surface.700', '#101418') }};
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
+    /* Buttons */
     body.skin-blue .btn-primary {
         background-color: {{ $color('primary.600', '#0891b2') }};
         border-color: {{ $color('primary.700', '#0e7490') }};
@@ -250,13 +200,12 @@
     }
 
     body.skin-blue .btn-default:hover,
-    body.skin-blue .btn-default:focus,
-    body.skin-blue .btn-default:active {
+    body.skin-blue .btn-default:focus {
         background-color: {{ $color('surface.800', '#151a20') }};
-        border-color: {{ $color('surface.900', '#0a0d11') }};
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
+    /* Modals, pagination and progress bars */
     body.skin-blue .modal-content {
         background-color: {{ $color('surface.800', '#151a20') }};
         color: {{ $color('text.main', '#e8f0f5') }};
@@ -278,8 +227,7 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .pagination > .active > a,
-    body.skin-blue .pagination > .active > a:hover {
+    body.skin-blue .pagination > .active > a {
         background-color: {{ $color('primary.600', '#0891b2') }};
         border-color: {{ $color('primary.700', '#0e7490') }};
     }
@@ -291,11 +239,4 @@
     body.skin-blue .progress-bar {
         background-color: {{ $color('primary.600', '#0891b2') }};
     }
-
-    body.skin-blue .label {
-        text-shadow: none;
-    }
-
-    /* The tables and forms keep their contrast against these dark surfaces, so the
-       whole admin area can follow the client palette. */
 </style>
