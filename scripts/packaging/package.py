@@ -7,6 +7,9 @@ way the release workflow and a maintainer's machine agree on:
 * the compiled frontend assets under ``public/assets`` are included, so a server
   needs no Node toolchain;
 * ``.git``, ``node_modules``, ``vendor`` and the output directory are left out;
+* the development notes and tooling are left out as well, so the discussion in
+  ``point.md``, ``changes/``, ``tests/``, ``scripts/`` and ``.github/`` never
+  ships to a server;
 * the archives are checked for the theme files before the script succeeds.
 
 Usage: ``python3 scripts/packaging/package.py [--output-dir release]``
@@ -20,6 +23,16 @@ import os
 import sys
 import tarfile
 import zipfile
+
+# Top level paths that belong to the development of the theme, not to a server.
+DEV_ENTRIES = {
+    ".github",
+    "AGENTS.md",
+    "changes",
+    "point.md",
+    "scripts",
+    "tests",
+}
 
 EXCLUDED_DIRECTORIES = {".git", "node_modules", "vendor", "release"}
 EXCLUDED_FILES = {"panel.tar.gz", "panel.zip"}
@@ -46,7 +59,14 @@ def collect_entries(root: str, output_dir: str) -> list[tuple[str, str]]:
                 continue
 
             path = os.path.join(directory, name)
-            entries.append((path, os.path.relpath(path, root)))
+            relative = os.path.relpath(path, root)
+
+            # Only the top level entry decides: resources/scripts is part of the
+            # panel and must never be mistaken for the build tooling in scripts/.
+            if relative.split(os.sep)[0] in DEV_ENTRIES:
+                continue
+
+            entries.append((path, relative))
 
     return entries
 

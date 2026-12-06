@@ -1,0 +1,11 @@
+# Release archives ship the panel, not the development notes.
+
+# Keep the discussion in point.md, the change notes in changes/, the tests and
+# the packaging tooling out of `git archive`, the same way the packager in
+# scripts/packaging/package.py leaves them out of panel.tar.gz and panel.zip.
+point.md export-ignore
+AGENTS.md export-ignore
+changes/ export-ignore
+tests/ export-ignore
+scripts/ export-ignore
+.github/ export-ignore

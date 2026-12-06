@@ -23,3 +23,18 @@ AI and LLMs are awesome, they can truly 10x your productivity, help explore a la
 - Keep ownership of the of all decisions made, you have to understand every change, and you must verify the behavior with appropriate test coverage at the bare minimum, your code should reflect the style of the codebase.
 - Do not copy paste LLM output verbatim into the codebase and expect a contribution, you will treat generated output as a draft, and you, the human, are expected to check it's claims, adapt it to the repository, and remove anything that you yourself cannot justify. Issues that are entirely unreviewed LLM output will be closed without review.
 - AI-assisted contributions follow the same standards for quality, correctness, testing, etc as any other contribution.
+
+## Keeping up with Pterodactyl
+
+ZeroSix is a theme on top of the panel, so a new Pterodactyl release is merged
+into the panel base instead of copied over the theme files.
+
+1. Run `scripts/upstream/sync.sh` and read the diff it prints. It only shows the
+   files the theme does not own, so a theme-only change needs no sync.
+2. Merge the new base: `git merge release/vX.Y.Z`.
+3. Bump `config/app.php` and `theme.json` (`"pterodactyl"`) together, then keep
+   `scripts/upstream/last-sync` in step with `scripts/upstream/sync.sh --update`.
+4. Rebuild the frontend with `yarn build:production`, then run `yarn tsc` and
+   `vendor/bin/phpunit tests/Unit`.
+5. Bump the theme version in `theme.json` (a Git tag follows the theme version),
+   add a note in `changes/`, and push the tag to publish the release.

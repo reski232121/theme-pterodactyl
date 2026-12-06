@@ -1,9 +1,17 @@
 name: Tests
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
-      - "1.0-develop"
+      - main
+
+# A second push does not need to cancel the first run; it only wastes a slot.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   tests:
@@ -49,6 +57,15 @@ jobs:
           coverage: none
       - run: cp .env.ci .env
       - run: composer install --no-interaction --no-progress --no-suggest --prefer-dist
+      - name: Lint the PHP sources
+        run: |
+          set -euo pipefail
+          if ! find app config database routes tests -name '*.php' -print0 \
+              | xargs -0 -n1 -P "$(nproc)" php -l > /tmp/php-lint.log; then
+              cat /tmp/php-lint.log
+              exit 1
+          fi
+          tail -n 1 /tmp/php-lint.log
       - run: vendor/bin/php-cs-fixer fix --dry-run --diff
       - run: vendor/bin/phpunit --bootstrap vendor/autoload.php tests/Unit
         env:

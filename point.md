@@ -73,3 +73,42 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     `git merge -s ours --allow-unrelated-histories pterodactyl/release/v1.15.3`.
     Tree hasil merge tetap sama dengan tree kita (theme tetap utuh), tapi merge
     commit-nya menyatukan riwayat; tag/release berikutnya bisa di-merge normal.
+
+## 2026-12-06 (lanjutan)
+
+19. **Permintaan**: kerjakan seluruh daftar follow-up pasca sinkronisasi base
+    panel dan rilis 1.0.0.
+20. **Rilis diperkuat**: `scripts/packaging/verify.py` memeriksa isi arsip
+    (versi theme = tag, versi panel di `config/app.php` = `theme.json`
+    `pterodactyl`, tidak ada `fork-version`, tidak ada catatan pengembangan,
+    file runtime lengkap). Workflow rilis menjalankannya sebelum unggah,
+    menyerialkan run per rilis (`concurrency`), dan hanya mengunggah kalau
+    digest aset berbeda, jadi perpindahan tag tidak lagi saling menimpa.
+21. **CI akhirnya jalan**: `ci.yaml` dan `build.yaml` hanya memicu PR ke
+    `1.0-develop` yang tidak ada di fork ini, jadi selama ini tidak pernah
+    jalan. Sekarang memicu `main`; job test menambahkan `php -l` untuk seluruh
+    file PHP sebelum phpunit. `yarn tsc` juga sudah 0 error (21 error `TS2307`
+    berasal dari `globals.d.ts` yang modul, sehingga deklarasi wildcard-nya tidak
+    berlaku; deklarasi aset dipindah ke `resources/scripts/assets.d.ts`).
+22. **Arsip ramping**: packager tidak lagi membawa `point.md`, `AGENTS.md`,
+    `changes/`, `tests/`, `scripts/`, `.github/`; `.gitattributes` menyamakan
+    perilaku `git archive`.
+23. **Metadata kompatibilitas**: `theme.json` menyimpan `"pterodactyl": "1.15.3"`,
+    dibaca `config('theme.pterodactyl')` dan `themeManifest.pterodactyl`,
+    diperiksa `ThemeManifestTest` terhadap `config('app.version')`. README kini
+    memakai tabel kompatibilitas.
+24. **Kontras palet**: `ThemePaletteContrastTest` memeriksa pasangan warna yang
+    dipakai panel terhadap WCAG AA (4.5:1). Palet sekarang lolos; paling rendah
+    `primary.600` di `black` = 5.29:1.
+25. **Lisensi**: `NOTICE.md` menyatakan file mana MIT (panel Pterodactyl) dan
+    mana GPLv3 (lapisan theme), ditautkan dari README.
+26. **Admin**: `layouts/admin/theme.blade.php` mewarnai header/sidebar/footer
+    AdminLTE dari `theme.json`; area konten sengaja tetap terang agar tabel dan
+    form AdminLTE tetap terbaca. Halaman login belum di-theme.
+27. **Sinkronisasi upstream**: `scripts/upstream/sync.sh` + `last-sync`
+    (base `release/v1.15.3`) membandingkan dengan tag upstream terbaru dan hanya
+    menampilkan file yang bukan milik theme; langkahnya didokumentasikan di
+    CONTRIBUTING.md dan README.
+28. **Catatan**: tidak ada binary PHP di workspace, jadi lint/phpunit dijalankan
+    CI (belum terverifikasi lokal). Verifikasi lokal: `yarn tsc`,
+    `yarn build:production`, packager + verify.

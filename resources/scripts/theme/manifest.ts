@@ -10,6 +10,8 @@ export interface ThemeManifest {
     id: string;
     name: string;
     version: string;
+    /** The Pterodactyl panel version this theme release is built on. */
+    pterodactyl: string;
     author: string;
     brand: ThemeBrand;
     fonts: {

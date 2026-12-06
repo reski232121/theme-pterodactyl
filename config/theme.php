@@ -20,6 +20,7 @@ return [
     'id' => ThemeManifest::get('id'),
     'name' => ThemeManifest::get('name'),
     'version' => ThemeManifest::get('version'),
+    'pterodactyl' => ThemeManifest::get('pterodactyl'),
     'author' => ThemeManifest::get('author'),
     'brand' => ThemeManifest::get('brand', []),
     'colors' => ThemeManifest::get('colors', []),

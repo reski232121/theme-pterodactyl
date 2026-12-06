@@ -2,6 +2,7 @@
     "id": "zerosix",
     "name": "ZeroSix",
     "version": "1.0.0",
+    "pterodactyl": "1.15.3",
     "author": "reski232121",
     "brand": {
         "name": "ZeroSix",

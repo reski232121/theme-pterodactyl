@@ -51,6 +51,28 @@ class ThemeManifestTest extends TestCase
         $this->assertNotEmpty(ThemeManifest::get('sidebar.width'), 'theme.json must set the sidebar width.');
     }
 
+    /**
+     * A theme tag must pair with the panel base it was built on, so the version
+     * it is compatible with is part of the manifest instead of the release text.
+     */
+    public function testManifestDeclaresThePanelVersionItIsBuiltOn()
+    {
+        $declared = ThemeManifest::get('pterodactyl');
+
+        $this->assertIsString($declared, 'theme.json must declare the Pterodactyl version it is built on.');
+        $this->assertMatchesRegularExpression(
+            '/^\\d+\\.\\d+\\.\\d+$/',
+            $declared,
+            "theme.json must declare a Pterodactyl version such as 1.15.3, got '{$declared}'."
+        );
+
+        $this->assertSame(
+            (string) config('app.version'),
+            $declared,
+            'theme.json must be built on the panel version it is compatible with.'
+        );
+    }
+
     private function assertHex(string $key): void
     {
         $value = ThemeManifest::get($key);

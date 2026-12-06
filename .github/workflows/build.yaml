@@ -1,9 +1,17 @@
 name: Build
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
-      - "1.0-develop"
+      - main
+
+# A second push does not need to cancel the first run; it only wastes a slot.
+concurrency:
+  group: ui-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   ui:

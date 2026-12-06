@@ -15,9 +15,15 @@ on:
 permissions:
     contents: write
 
+# Moving a tag starts a second run while the first one is still uploading. Runs
+# are serialized per release so the archives never race and clobber each other.
+concurrency:
+    group: release-${{ inputs.tag || github.ref_name }}
+    cancel-in-progress: false
+
 jobs:
     release:
-        name: Package panel.tar.gz and panel.zip
+        name: Package and verify panel.tar.gz and panel.zip
         runs-on: ubuntu-latest
         env:
             RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
@@ -26,12 +32,13 @@ jobs:
               with:
                   ref: ${{ inputs.tag || github.ref_name }}
 
-            # The packager lives on the default branch, so tags that predate it can
-            # still be packaged. The panel itself is always built from the tag.
+            # The packagers live on the default branch, so tags that predate them
+            # can still be packaged. The panel itself is always built from the tag.
             - name: Take the packaging tooling from the default branch
               run: |
                   git fetch --no-tags --depth=1 origin main
                   git show FETCH_HEAD:scripts/packaging/package.py > "$RUNNER_TEMP/package.py"
+                  git show FETCH_HEAD:scripts/packaging/verify.py > "$RUNNER_TEMP/verify.py"
 
             - uses: actions/setup-node@v4
               with:
@@ -54,10 +61,40 @@ jobs:
                   # The archives ship the compiled frontend assets, so the server needs no Node toolchain.
                   python3 "$RUNNER_TEMP/package.py"
 
+            - name: Verify the release archives
+              run: |
+                  # Fails when the archives hold a development note, a stale manifest or a version mismatch.
+                  python3 "$RUNNER_TEMP/verify.py" --tag "$RELEASE_TAG"
+
             - name: Attach the archives to the release
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
+                  set -euo pipefail
+
+                  remote_digest() {
+                      gh release view "$RELEASE_TAG" --json assets \
+                          --jq ".assets[] | select(.name == \"$1\") | .digest" 2>/dev/null \
+                          | sed 's/^sha256://' || true
+                  }
+
+                  changed=0
+
+                  for asset in panel.tar.gz panel.zip; do
+                      local=$(sha256sum "release/$asset" | cut -d' ' -f1)
+
+                      if [ "$(remote_digest "$asset")" = "$local" ]; then
+                          echo "$asset is already attached with the same contents"
+                      else
+                          changed=1
+                      fi
+                  done
+
+                  if [ "$changed" -eq 0 ]; then
+                      echo "The release already holds these archives, nothing to upload"
+                      exit 0
+                  fi
+
                   if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
                       gh release upload "$RELEASE_TAG" release/panel.tar.gz release/panel.zip --clobber
                   else

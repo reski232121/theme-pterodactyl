@@ -14,9 +14,15 @@ ZeroSix is a free and open source [Pterodactyl theme](https://pterodactyl.io) bu
 
 ## Compatibility
 
-- Pterodactyl Panel `1.15.3`
-- PHP `8.2+`
-- Theme version `1.0.0` (the Git tag follows the theme version, not the Pterodactyl version)
+| ZeroSix | Pterodactyl Panel | PHP |
+| --- | --- | --- |
+| `1.0.0` | `1.15.3` | `8.2+` |
+
+The Git tag follows the theme version, not the Pterodactyl version. The panel
+version a theme release is built on is declared in `theme.json`
+(`"pterodactyl": "1.15.3"`) and checked by
+`tests/Unit/Extensions/Themes/ThemeManifestTest.php`, so a theme tag cannot be
+paired with the wrong panel base by accident.
 
 ## Installation
 
@@ -121,7 +127,25 @@ yarn build:production
 php artisan config:clear
 ```
 
-The palette is consumed by PHP/Blade (`config('theme.*')`), CSS custom properties (`resources/views/layouts/theme.blade.php`), the React panel (`resources/scripts/theme/custom.ts`) and the Tailwind build, so there is only one place to change it. The Tailwind build stops with the list of missing keys if `theme.json` is incomplete, and `tests/Unit/Extensions/Themes/ThemeManifestTest.php` checks the manifest in CI.
+The palette is consumed by PHP/Blade (`config('theme.*')`), CSS custom properties (`resources/views/layouts/theme.blade.php`), the React panel (`resources/scripts/theme/custom.ts`), the admin area (`resources/views/layouts/admin/theme.blade.php`) and the Tailwind build, so there is only one place to change it. The Tailwind build stops with the list of missing keys if `theme.json` is incomplete, and `tests/Unit/Extensions/Themes/ThemeManifestTest.php` checks the manifest in CI.
+
+The panel name itself comes from `APP_NAME` in `.env` (it falls back to
+`Pterodactyl`), so set `APP_NAME=ZeroSix` there to rebrand the page title, the
+admin header and the emails as well.
+
+## Upstream Sync
+
+The panel base follows `pterodactyl/panel`, the theme layer does not. The synced
+base is recorded in `scripts/upstream/last-sync`; check it with:
+
+```bash
+scripts/upstream/sync.sh
+```
+
+The script fetches the upstream tags and prints only the changes in files the
+theme does not own. Merge those (`git merge release/vX.Y.Z`), then bump
+`config/app.php` and `theme.json` (`pterodactyl`) together and rebuild the
+frontend. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
 
 ## Documentation
 
@@ -135,3 +159,6 @@ Pterodactyl® Copyright © 2015 - 2023 Dane Everitt and contributors.
 Pterodactyl code released under the [MIT License](./LICENSE.md).
 
 ZeroSix theme edits released under the [GNU GPLv3 License](./NookLicense.md).
+
+An installation combines both, so [NOTICE.md](./NOTICE.md) lists which files are
+under which license.
