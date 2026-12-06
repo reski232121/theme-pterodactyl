@@ -9,3 +9,7 @@
   panel) and which are GPLv3 (the ZeroSix theme layer), and the README links it.
 - `README.md` now has a compatibility table with the panel version in
   `theme.json`, the `APP_NAME` rebranding step, and the upstream sync steps.
+- The contributor credits name only reski232121: `composer.json` declares one
+  author and the README, `NOTICE.md` and the release body credit the maintainer
+  instead of listing the upstream developers. `LICENSE.md` still carries the
+  Pterodactyl copyright notice, so the MIT terms keep applying.

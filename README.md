@@ -154,9 +154,10 @@ frontend. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
 
 ## License
 
-Pterodactyl® Copyright © 2015 - 2023 Dane Everitt and contributors.
+ZeroSix is maintained by [reski232121](https://github.com/reski232121).
 
-Pterodactyl code released under the [MIT License](./LICENSE.md).
+The Pterodactyl copyright notice and the full MIT license text ship unchanged in
+[LICENSE.md](./LICENSE.md).
 
 ZeroSix theme edits released under the [GNU GPLv3 License](./NookLicense.md).
 

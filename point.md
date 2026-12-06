@@ -124,3 +124,9 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     Body diperbarui agar sama dengan README: tabel kompatibilitas dari
     `theme.json`, langkah instal `panel.tar.gz`/`panel.zip`, from source,
     rebranding `APP_NAME`, sinkronisasi upstream, dan tautan `NOTICE.md`.
+32. **Kredit**: semua kredit contributor diganti `reski232121`: `composer.json`
+    hanya punya satu author, README/NOTICE/release body menyebut pemelihara
+    `reski232121`. `LICENSE.md` tidak diubah karena teks copyright Pterodactyl
+    wajib ikut saat kode MIT didistribusikan; README dan NOTICE tetap menunjuk
+    ke file itu. Daftar contributor di halaman GitHub tidak bisa diubah dari
+    repo karena dihitung dari author commit.

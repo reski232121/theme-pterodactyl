@@ -9,7 +9,10 @@ An installation (and every release archive) combines two kinds of files:
 | The Pterodactyl panel, including `app/`, `config/`, `database/`, `routes/`, `resources/views/` and `public/` as shipped upstream | [MIT](./LICENSE.md) |
 | The ZeroSix theme layer: `theme.json`, `config/theme.php`, `app/Extensions/Themes/`, `resources/scripts/theme/`, `resources/scripts/assets/`, `resources/views/layouts/theme.blade.php`, `resources/views/layouts/admin/theme.blade.php`, and the theme changes in `resources/scripts/components/` | [GNU GPLv3](./NookLicense.md) |
 
-Pterodactyl® Copyright © 2015 - 2023 Dane Everitt and contributors.
+ZeroSix is maintained by [reski232121](https://github.com/reski232121).
+
+The Pterodactyl copyright notice and the full MIT license text ship unchanged in
+[LICENSE.md](./LICENSE.md).
 
 The MIT license of the panel does not cover the theme layer, and the GPLv3 of the
 theme layer does not relicense the panel. When redistributing an installation or a
