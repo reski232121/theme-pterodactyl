@@ -90,3 +90,14 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   memulai request sendiri. Angka ringkasan mengikuti apa yang tampil di layar.
 - Test: `serverResourceStore.spec.ts` (termasuk langganan dinamis) dan
   `useElementVisibility.spec.ts` (masuk/keluar viewport, cleanup, fallback).
+
+## Fix: route binding announcement memakai id
+
+- Log produksi 1.1.0: `SQLSTATE[42S22] Unknown column 'uuid'` pada
+  `select * from announcements where uuid = 1` saat membuka
+  `/admin/announcements/view/1`.
+- Penyebab: `Pterodactyl\Models\Model::getRouteKeyName()` mengembalikan `uuid`
+  untuk semua model, sedangkan tabel `announcements` hanya punya `id`.
+- Perbaikan: `Announcement::getRouteKeyName()` mengembalikan `id`; view dan
+  controller memang sudah mengirim `$announcement->id`. Test baru memastikan
+  route key-nya `id` dan route tidak memakai `{announcement:uuid}`.

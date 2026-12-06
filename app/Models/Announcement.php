@@ -39,6 +39,16 @@ class Announcement extends Model
     ];
 
     /**
+     * The table uses a numeric primary key, unlike the UUID-keyed panel models
+     * this base model defaults to. Without this, route model binding looks for a
+     * `uuid` column that does not exist and the admin pages fail with a 500.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'id';
+    }
+
+    /**
      * Only active announcements inside their display window are shown.
      */
     public function scopeVisible(Builder $builder): Builder

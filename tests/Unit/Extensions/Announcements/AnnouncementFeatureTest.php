@@ -19,6 +19,17 @@ class AnnouncementFeatureTest extends TestCase
         $this->assertSame('boolean', $model->getCasts()['is_active']);
     }
 
+    public function testRouteModelBindingUsesTheNumericKey()
+    {
+        // The base panel model resolves routes by `uuid`, but this table only has
+        // an auto-incrementing id, so the admin routes must bind on that instead.
+        $this->assertSame('id', (new Announcement())->getRouteKeyName());
+
+        $routes = $this->contents('routes/admin.php');
+        $this->assertStringContainsString('/view/{announcement}', $routes);
+        $this->assertStringNotContainsString('{announcement:uuid}', $routes);
+    }
+
     public function testBannerIsDismissibleAndShownOnEveryPanelPage()
     {
         $banner = $this->contents('resources/views/partials/announcements/banner.blade.php');

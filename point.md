@@ -184,3 +184,6 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     dan hanya berlangganan resource selama terlihat; ringkasan memakai
     langganan dinamis ke server yang sedang di-poll sehingga tidak menambah
     request. Test jest baru mencakup observer dan langganan dinamis.
+41. **Fix binding announcement**: log produksi menunjukkan query `where uuid = 1`
+    karena base model panel default-nya UUID. `Announcement::getRouteKeyName()`
+    sekarang `id`, ditambah test regresi.
