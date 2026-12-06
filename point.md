@@ -64,3 +64,12 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     jadi delta 1.15.3 cuma tiga commit: `DatabaseRepository` (query host yang rapi
     + wildcard `GRANT` yang di-escape), test integrasi barunya, dan link README.
     File frontend yang beda semuanya milik lapisan theme, jadi tidak diubah.
+17. **Permintaan lanjutan**: perbarui deskripsi repo GitHub ke 1.15.3, hapus sisa
+    `fork-version` NookTheme di `config/app.php`, dan siapkan riwayat upstream agar
+    sinkronisasi berikutnya bisa di-merge dengan `git`.
+18. **Keputusan riwayat**: repo ini hasil import NookTheme sebagai satu commit,
+    jadi riwayatnya tidak berhubungan dengan upstream. Solusinya fetch penuh
+    `pterodactyl/panel`, lalu gabung sekali dengan
+    `git merge -s ours --allow-unrelated-histories pterodactyl/release/v1.15.3`.
+    Tree hasil merge tetap sama dengan tree kita (theme tetap utuh), tapi merge
+    commit-nya menyatukan riwayat; tag/release berikutnya bisa di-merge normal.
