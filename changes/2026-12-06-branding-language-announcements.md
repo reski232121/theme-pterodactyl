@@ -64,3 +64,16 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   `AdminActivityLogTest`.
 - Dicek: `phpunit --testsuite Unit`, `yarn tsc --noEmit`, `yarn lint`,
   `yarn build:production`, `php artisan view:cache`, `php-cs-fixer` (dry-run).
+
+## Widget dashboard memakai data baris server
+
+- `resources/scripts/lib/serverResourceStore.ts` menjadi satu-satunya pemilik
+  polling resource: satu timer dan satu request per server, dibagi lewat
+  ref-count `subscribeToServerResources(uuids, listener)`.
+- `ServerRow.tsx` dan `ServerResourceSummary.tsx` berlangganan ke store yang sama,
+  jadi ringkasan dashboard tidak lagi memanggil endpoint resource sendiri.
+  Polling berhenti saat subscriber terakhir lepas, dan server yang ditangguhkan
+  atau berada di node maintenance tidak diminta sama sekali.
+- `resources/scripts/lib/serverResourceStore.spec.ts` menguji dedupe request,
+  timer tetap hidup selama masih ada subscriber, dan snapshot cache untuk
+  subscriber yang datang belakangan.

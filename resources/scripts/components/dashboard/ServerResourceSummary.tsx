@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHdd, faMemory, faMicrochip, faServer } from '@fortawesome/free-solid-svg-icons';
 import { Server } from '@/api/server/getServer';
-import getServerResourceUsage, { ServerStats } from '@/api/server/getServerResourceUsage';
+import { ServerStats } from '@/api/server/getServerResourceUsage';
+import { subscribeToServerResources } from '@/lib/serverResourceStore';
 import { bytesToString, mbToBytes } from '@/lib/formatters';
 import tw from 'twin.macro';
 
-const POLL_INTERVAL = 15000;
 const MAX_SERVERS = 6;
 
 interface Summary {
@@ -70,44 +70,26 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
  * Resource data comes from the existing client API and is polled lightly.
  */
 export default ({ servers }: { servers: Server[] }) => {
-    const sampled = useMemo(() => servers.slice(0, MAX_SERVERS), [servers]);
+    // Read the same servers the rows on this page already poll, and skip the
+    // ones a row would not request (suspended or on a maintenance node).
+    const sampled = useMemo(
+        () =>
+            servers
+                .filter((server) => server.status !== 'suspended' && !server.isNodeUnderMaintenance)
+                .slice(0, MAX_SERVERS),
+        [servers]
+    );
     const [stats, setStats] = useState<Record<string, ServerStats>>({});
 
-    // Poll only when the sampled servers actually change, not on every render.
+    // Subscribe only when the sampled servers change, not on every render.
     const keys = sampled.map((server) => server.uuid).join(',');
 
     useEffect(() => {
-        let active = true;
         const uuids = keys ? keys.split(',') : [];
 
         setStats({});
 
-        const load = () => {
-            Promise.all(
-                uuids.map((uuid) =>
-                    getServerResourceUsage(uuid)
-                        .then((result) => [uuid, result] as const)
-                        .catch(() => null)
-                )
-            ).then((results) => {
-                if (!active) return;
-
-                const next: Record<string, ServerStats> = {};
-                results.forEach((result) => {
-                    if (result) next[result[0]] = result[1];
-                });
-
-                setStats(next);
-            });
-        };
-
-        load();
-        const timer = window.setInterval(load, POLL_INTERVAL);
-
-        return () => {
-            active = false;
-            window.clearInterval(timer);
-        };
+        return subscribeToServerResources(uuids, setStats);
     }, [keys]);
 
     const summary = useMemo<Summary>(() => {

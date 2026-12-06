@@ -175,3 +175,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     dan tombol tutup per browser; widget ringkasan resource di dashboard; halaman
     audit `/admin/activity` read-only dengan deskripsi aktivitas yang mengikuti
     bahasa. Semua tanpa Blueprint. Versi tema naik ke `1.1.0`.
+39. **Hemat request dashboard**: `serverResourceStore` membagi satu polling per
+    server ke semua komponen (`ServerRow` + ringkasan dashboard) dengan
+    ref-count. Sebelumnya widget memanggil `/resources` sendiri sehingga setiap
+    server di-poll dua kali per interval. Polling berhenti saat subscriber
+    terakhir lepas; test jest baru menjaga dedupe, timer, dan cache.
