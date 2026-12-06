@@ -202,3 +202,7 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     dirapikan (kartu statistik tanpa strip tepi, titik status ber-token state,
     terminal/chart rounded + border token) dan teks konsol/power/chart
     diterjemahkan lewat `client.console.*` dan `client.power.*`.
+46. **1.2.1 tahap 4**: admin dirapikan (kartu border token + radius, sidebar
+    dengan bar aksen aktif, tombol state tint, overview tanpa empat warna),
+    login jadi kartu gelap dengan glow cyan dan input gelap, teks login
+    diterjemahkan lewat `client.auth.*`.

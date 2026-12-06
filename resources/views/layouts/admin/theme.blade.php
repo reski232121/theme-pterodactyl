@@ -8,6 +8,33 @@
 
         return is_string($value) && preg_match('/^#[0-9a-f]{3,8}$/i', $value) ? $value : $fallback;
     };
+
+    // State colours are rendered as translucent button tints, so the hex value
+    // from theme.json is converted here instead of being hardcoded in CSS.
+    $tint = static function (string $hex, float $alpha): string {
+        $hex = ltrim($hex, '#');
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+        if (strlen($hex) !== 6) {
+            return 'transparent';
+        }
+
+        return sprintf(
+            'rgba(%d, %d, %d, %.2f)',
+            hexdec(substr($hex, 0, 2)),
+            hexdec(substr($hex, 2, 2)),
+            hexdec(substr($hex, 4, 2)),
+            $alpha
+        );
+    };
+
+    $state = [
+        'success' => $color('state.success', '#22c55e'),
+        'warning' => $color('state.warning', '#f59e0b'),
+        'danger' => $color('state.danger', '#ef4444'),
+        'info' => $color('state.info', '#22d3ee'),
+    ];
 @endphp
 <style id="admin-theme">
     /* AdminLTE's skin-blue rules outrank the plain classes, so every rule below is
@@ -51,12 +78,17 @@
 
     body.skin-blue .sidebar-menu > li > a {
         color: {{ $color('text.main', '#e8f0f5') }};
+        margin: 2px 8px;
+        padding: 9px 12px;
+        border-radius: 8px;
     }
+
 
     body.skin-blue .sidebar-menu > li:hover > a,
     body.skin-blue .sidebar-menu > li.active > a {
         background-color: {{ $color('surface.700', '#101418') }};
         color: {{ $color('text.main', '#e8f0f5') }};
+        box-shadow: inset 2px 0 var(--color-accent, {{ $color('primary.500', '#06b6d4') }});
     }
 
     body.skin-blue .main-footer {
@@ -87,9 +119,12 @@
     /* Boxes and tables */
     body.skin-blue .box {
         background-color: {{ $color('surface.800', '#151a20') }};
-        border-top-color: {{ $color('primary.600', '#0891b2') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-top-color: var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 12px;
         box-shadow: none;
         color: {{ $color('text.main', '#e8f0f5') }};
+        overflow: hidden;
     }
 
     body.skin-blue .box-header,
@@ -170,6 +205,63 @@
     }
 
     /* Buttons */
+    body.skin-blue .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 8px 14px;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    /* State buttons are translucent tints so the panel keeps one palette instead
+       of four saturated blocks. */
+    body.skin-blue .btn-success {
+        background-color: {{ $tint($state['success'], 0.12) }};
+        border-color: {{ $tint($state['success'], 0.35) }};
+        color: {{ $state['success'] }};
+    }
+
+    body.skin-blue .btn-success:hover,
+    body.skin-blue .btn-success:focus {
+        background-color: {{ $tint($state['success'], 0.2) }};
+        color: {{ $state['success'] }};
+    }
+
+    body.skin-blue .btn-warning {
+        background-color: {{ $tint($state['warning'], 0.12) }};
+        border-color: {{ $tint($state['warning'], 0.35) }};
+        color: {{ $state['warning'] }};
+    }
+
+    body.skin-blue .btn-warning:hover,
+    body.skin-blue .btn-warning:focus {
+        background-color: {{ $tint($state['warning'], 0.2) }};
+        color: {{ $state['warning'] }};
+    }
+
+    body.skin-blue .btn-info {
+        background-color: {{ $tint($state['info'], 0.12) }};
+        border-color: {{ $tint($state['info'], 0.35) }};
+        color: {{ $state['info'] }};
+    }
+
+    body.skin-blue .btn-info:hover,
+    body.skin-blue .btn-info:focus {
+        background-color: {{ $tint($state['info'], 0.2) }};
+        color: {{ $state['info'] }};
+    }
+
+    body.skin-blue .btn-danger {
+        background-color: {{ $tint($state['danger'], 0.12) }};
+        border-color: {{ $tint($state['danger'], 0.35) }};
+        color: {{ $state['danger'] }};
+    }
+
+    body.skin-blue .btn-danger:hover,
+    body.skin-blue .btn-danger:focus {
+        background-color: {{ $tint($state['danger'], 0.2) }};
+        color: {{ $state['danger'] }};
+    }
+
     body.skin-blue .btn-primary {
         background-color: {{ $color('primary.600', '#0891b2') }};
         border-color: {{ $color('primary.700', '#0e7490') }};
@@ -217,7 +309,7 @@
     body.skin-blue .pagination > li > a,
     body.skin-blue .pagination > li > span {
         background-color: {{ $color('surface.800', '#151a20') }};
-        border-color: {{ $color('surface.700', '#101418') }};
+        border-color: var(--color-border, {{ $color('surface.700', '#101418') }});
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 

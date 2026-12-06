@@ -10,6 +10,7 @@ import tw from 'twin.macro';
 import Button from '@/components/elements/Button';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
+import { useTranslation } from 'react-i18next';
 
 interface Values {
     username: string;
@@ -29,21 +30,34 @@ interface ExtendedWindow extends Window {
 const useLoginBackground = () => {
     useEffect(() => {
         const background = (window as ExtendedWindow).ZeroSixBranding?.loginBackground;
-        if (!background) return;
-
         const { body } = document;
-        const previous = body.style.backgroundImage;
-        body.style.backgroundImage = `linear-gradient(rgba(10, 13, 17, 0.85), rgba(10, 13, 17, 0.95)), url(${background})`;
+        const previous = {
+            image: body.style.backgroundImage,
+            size: body.style.backgroundSize,
+            position: body.style.backgroundPosition,
+            repeat: body.style.backgroundRepeat,
+        };
+
+        // Without a custom image the page still gets a soft cyan glow over the
+        // darkest surface, so the dark card never sits on a flat background.
+        body.style.backgroundImage = background
+            ? `linear-gradient(rgba(10, 13, 17, 0.85), rgba(10, 13, 17, 0.95)), url(${background})`
+            : 'radial-gradient(900px 480px at 50% -20%, rgba(6, 182, 212, 0.18), transparent 65%), linear-gradient(180deg, #080b0f 0%, #0a0d11 100%)';
         body.style.backgroundSize = 'cover';
         body.style.backgroundPosition = 'center';
+        body.style.backgroundRepeat = 'no-repeat';
 
         return () => {
-            body.style.backgroundImage = previous;
+            body.style.backgroundImage = previous.image;
+            body.style.backgroundSize = previous.size;
+            body.style.backgroundPosition = previous.position;
+            body.style.backgroundRepeat = previous.repeat;
         };
     }, []);
 };
 
 const LoginContainer = ({ history }: RouteComponentProps) => {
+    const { t } = useTranslation('strings');
     const ref = useRef<Reaptcha>(null);
     const [token, setToken] = useState('');
 
@@ -103,14 +117,24 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
             })}
         >
             {({ isSubmitting, setSubmitting, submitForm }) => (
-                <LoginFormContainer title={'Login to Continue'} css={tw`w-full flex`}>
-                    <Field light type={'text'} label={'Username or Email'} name={'username'} disabled={isSubmitting} />
+                <LoginFormContainer title={t('client.auth.login_title')} css={tw`w-full flex`}>
+                    <Field
+                        type={'text'}
+                        label={t('client.auth.username_or_email')}
+                        name={'username'}
+                        disabled={isSubmitting}
+                    />
                     <div css={tw`mt-6`}>
-                        <Field light type={'password'} label={'Password'} name={'password'} disabled={isSubmitting} />
+                        <Field
+                            type={'password'}
+                            label={t('client.auth.password')}
+                            name={'password'}
+                            disabled={isSubmitting}
+                        />
                     </div>
                     <div css={tw`mt-6`}>
                         <Button type={'submit'} size={'xlarge'} isLoading={isSubmitting} disabled={isSubmitting}>
-                            Login
+                            {t('client.auth.login')}
                         </Button>
                     </div>
                     {recaptchaEnabled && (
@@ -133,7 +157,7 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             to={'/auth/password'}
                             css={tw`text-xs text-neutral-500 tracking-wide no-underline uppercase hover:text-neutral-600`}
                         >
-                            Forgot password?
+                            {t('client.auth.forgot_password')}
                         </Link>
                     </div>
                 </LoginFormContainer>

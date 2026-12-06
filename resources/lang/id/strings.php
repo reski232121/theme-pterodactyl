@@ -147,6 +147,13 @@ return [
             'installing' => 'Memasang',
             'restoring_backup' => 'Memulihkan Cadangan',
         ],
+        'auth' => [
+            'login_title' => 'Masuk untuk Melanjutkan',
+            'username_or_email' => 'Nama pengguna atau Email',
+            'password' => 'Kata Sandi',
+            'login' => 'Masuk',
+            'forgot_password' => 'Lupa kata sandi?',
+        ],
         'console' => [
             'title' => 'Konsol',
             'address' => 'Alamat',

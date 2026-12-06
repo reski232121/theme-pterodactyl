@@ -167,3 +167,21 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
 - `style.module.css`: terminal dan chart memakai sudut `rounded-xl` serta border
   tipis dari token; input command ikut memakai surface `neutral-800` dan border
   yang sama.
+
+## 1.2.1 (tahap 4): admin dan login
+
+- `resources/views/layouts/admin/theme.blade.php`: kartu `.box` tidak lagi
+  memakai garis atas cyan tebal, melainkan border 1px `var(--color-border)`
+  dengan radius 12px. Item sidebar mendapat jarak, radius 8px, dan indikator
+  aktif berupa bar 2px `var(--color-accent)` di kiri. Tombol admin memakai
+  radius 8px dan varian state (success/warning/info/danger) berupa tint
+  transparan; nilainya dihitung dari `colors.state` di `theme.json` lewat helper
+  `$tint()`, bukan hex baru di CSS.
+- `resources/views/admin/index.blade.php`: empat tombol bantuan tidak lagi
+  memakai empat warna berbeda; hanya Documentation yang `btn-primary`, sisanya
+  `btn-default`.
+- Login: kartu putih diganti kartu gelap `var(--color-primary)` dengan border
+  token, radius `2xl`, dan glow cyan halus. Halaman login mendapat gradient
+  radial cyan di atas surface paling gelap saat `brand.login_background` kosong.
+  Input memakai gaya gelap (bukan `light`), dan judul/label/tombol login
+  diterjemahkan lewat `client.auth.*`.

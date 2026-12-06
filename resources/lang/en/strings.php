@@ -147,6 +147,13 @@ return [
             'installing' => 'Installing',
             'restoring_backup' => 'Restoring Backup',
         ],
+        'auth' => [
+            'login_title' => 'Login to Continue',
+            'username_or_email' => 'Username or Email',
+            'password' => 'Password',
+            'login' => 'Login',
+            'forgot_password' => 'Forgot password?',
+        ],
         'console' => [
             'title' => 'Console',
             'address' => 'Address',
