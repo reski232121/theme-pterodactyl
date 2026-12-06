@@ -119,3 +119,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 30. **Rilis ulang 1.0.0**: tag digeser ke commit baru supaya arsip rilis dibuat
     ulang oleh pipeline baru — verifikasi lolos, arsip bersih tanpa catatan
     pengembangan (1.90 MB / 2.43 MB).
+31. **Isi release**: body `1.0.0` masih teks lama (NookTheme 1.4.0, instal lama,
+    tanpa metadata/administrasi/lisensi), padahal arsipnya sudah dibuat ulang.
+    Body diperbarui agar sama dengan README: tabel kompatibilitas dari
+    `theme.json`, langkah instal `panel.tar.gz`/`panel.zip`, from source,
+    rebranding `APP_NAME`, sinkronisasi upstream, dan tautan `NOTICE.md`.

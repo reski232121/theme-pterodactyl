@@ -17,3 +17,8 @@
   rejects, all formatting only: `ThemeManifest`, the theme tests and the
   `AccountControllerTest` synced from 1.15.3. They are fixed, so the style,
   lint, phpunit and integration steps now pass on `main`.
+- The `1.0.0` release body still described NookTheme 1.4.0 and the old install
+  steps. It now matches what the workflow attaches: the `theme.json`
+  compatibility table, the archive install and source steps, the admin area, the
+  rebranding through `theme.json` and `APP_NAME`, the upstream sync and
+  `NOTICE.md`.
