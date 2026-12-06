@@ -132,3 +132,19 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   `auth:success` menjadi key `activity.auth.success` sebelum lookup, dengan
   fallback nama event yang mudah dibaca. Controller mengirim deskripsi per log
   dan view tidak lagi menampilkan key mentah.
+
+## 1.2.1 (tahap 2): kartu metrik dan pill status
+
+- `ServerResourceSummary` sekarang satu baris empat kartu sejajar (2 kolom di
+  mobile, 4 di desktop): label + ikon, angka besar `tabular-nums`, meter tipis
+  1.5px di bawahnya, dan caption limit. Meter memakai `bg-cyan-500` untuk normal,
+  `bg-state-warning` mulai 70%, dan `bg-state-danger` mulai 90%. Tidak ada lagi
+  meter yang menggantung di baris kedua.
+- `ServerRow` tidak lagi memakai bar merah di tepi kanan. Status dirender sebagai
+  pill bulat di samping nama server dengan latar transparan: hijau (`success`)
+  untuk berjalan, kuning (`warning`) untuk starting/stopping/install/maintenance,
+  merah (`danger`) untuk suspended atau connection error, cyan (`info`) untuk
+  transfer, dan abu (`muted`) untuk offline. Semua warna berasal dari token
+  `colors.state`.
+- Label status baru di `client.status.*` (en/id), dan ikon baris memakai kotak
+  44px rounded-lg, bukan lingkaran besar bawaan `GreyRowBox`.

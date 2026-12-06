@@ -27,6 +27,35 @@ class DashboardSummaryTest extends TestCase
         $this->assertStringNotContainsString('getServerResourceUsage(', $row);
     }
 
+    public function testSummaryIsAAlignedMetricCardsWithThinMeters()
+    {
+        $widget = $this->contents('resources/scripts/components/dashboard/ServerResourceSummary.tsx');
+
+        // Four equal cards on one row, each with a large value and a thin meter.
+        $this->assertStringContainsString('grid grid-cols-2 gap-3 lg:grid-cols-4', $widget);
+        $this->assertStringContainsString('h-1.5 w-full overflow-hidden rounded-full', $widget);
+        $this->assertStringContainsString('tabular-nums', $widget);
+
+        // The meter uses the semantic state tokens instead of raw Tailwind reds.
+        $this->assertStringContainsString('bg-state-danger', $widget);
+        $this->assertStringContainsString('bg-state-warning', $widget);
+        $this->assertStringNotContainsString('bg-red-500', $widget);
+    }
+
+    public function testServerRowUsesStatusPillInsteadOfEdgeBar()
+    {
+        $row = $this->contents('resources/scripts/components/dashboard/ServerRow.tsx');
+
+        $this->assertStringContainsString('StatusPill', $row);
+        $this->assertStringContainsString('bg-state-success/10', $row);
+        $this->assertStringContainsString('bg-state-warning/10', $row);
+        $this->assertStringContainsString('bg-state-danger/10', $row);
+        $this->assertStringContainsString('client.status.', $row);
+
+        // The bar that used to hug the right edge is gone.
+        $this->assertStringNotContainsString('status-bar', $row);
+    }
+
     public function testRowsOnlyPollWhileVisibleOnScreen()
     {
         $row = $this->contents('resources/scripts/components/dashboard/ServerRow.tsx');

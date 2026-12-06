@@ -30,39 +30,52 @@ const EMPTY: Summary = {
 
 const percent = (used: number, limit: number) => (limit > 0 ? Math.min(100, (used / limit) * 100) : 0);
 
-const Stat = ({ icon, label, value }: { icon: any; label: string; value: string }) => (
-    <div css={tw`flex items-center`}>
-        <FontAwesomeIcon icon={icon} css={tw`text-neutral-500 mr-3`} fixedWidth />
-        <div>
-            <p css={tw`text-xs uppercase text-neutral-500 leading-none mb-1`}>{label}</p>
-            <p css={tw`text-sm text-neutral-100 leading-none`}>{value}</p>
-        </div>
-    </div>
-);
-
-const Meter = ({ label, used, limit }: { label: string; used: number; limit: number }) => {
-    const value = percent(used, limit);
+/**
+ * A thin bar under each metric. Cyan is the normal level, the warning state
+ * starts at 70% and the danger state at 90%, matching the row alarms.
+ */
+const Meter = ({ value }: { value: number }) => {
+    const width = Math.max(0, Math.min(100, value));
 
     return (
-        <div css={tw`flex-1 min-w-full sm:min-w-0`}>
-            <div css={tw`flex justify-between text-xs text-neutral-400 mb-1`}>
-                <span>{label}</span>
-                <span>
-                    {bytesToString(used)} / {limit > 0 ? bytesToString(limit) : 'unlimited'}
-                </span>
-            </div>
-            <div css={tw`h-2 rounded bg-neutral-700 overflow-hidden`}>
-                <div
-                    css={[
-                        tw`h-full rounded transition-all duration-300`,
-                        value >= 90 ? tw`bg-red-500` : value >= 70 ? tw`bg-yellow-500` : tw`bg-cyan-500`,
-                    ]}
-                    style={{ width: `${value}%` }}
-                />
-            </div>
+        <div css={tw`h-1.5 w-full overflow-hidden rounded-full bg-neutral-700`}>
+            <div
+                css={[
+                    tw`h-full rounded-full transition-all duration-300`,
+                    width >= 90 ? tw`bg-state-danger` : width >= 70 ? tw`bg-state-warning` : tw`bg-cyan-500`,
+                ]}
+                style={{ width: `${width}%` }}
+            />
         </div>
     );
 };
+
+const Card = ({
+    icon,
+    label,
+    value,
+    detail,
+    meter,
+}: {
+    icon: any;
+    label: string;
+    value: string;
+    detail?: string;
+    meter?: number;
+}) => (
+    <div
+        css={tw`flex h-full flex-col gap-3 rounded-xl bg-neutral-800 p-4 border`}
+        style={{ borderColor: 'var(--color-border)' }}
+    >
+        <div css={tw`flex items-center justify-between gap-2`}>
+            <p css={tw`text-[0.65rem] uppercase tracking-wider text-neutral-400`}>{label}</p>
+            <FontAwesomeIcon icon={icon} css={tw`text-xs text-neutral-500`} fixedWidth />
+        </div>
+        <p css={tw`text-2xl font-semibold leading-none text-neutral-100 tabular-nums`}>{value}</p>
+        {typeof meter === 'number' && <Meter value={meter} />}
+        {detail && <p css={tw`text-xs leading-none text-neutral-500`}>{detail}</p>}
+    </div>
+);
 
 /**
  * Summarises the servers visible on this page without opening each server.
@@ -99,23 +112,46 @@ export default ({ servers }: { servers: Server[] }) => {
 
     if (summary.sampled === 0) return null;
 
+    const memoryLimit = summary.memoryLimit > 0 ? bytesToString(summary.memoryLimit) : t('client.summary.unlimited');
+    const diskLimit = summary.diskLimit > 0 ? bytesToString(summary.diskLimit) : t('client.summary.unlimited');
+
     return (
-        <div css={tw`bg-neutral-700 rounded-lg p-4 mb-4`}>
-            <div css={tw`flex items-center justify-between mb-4`}>
-                <h3 css={tw`text-sm uppercase text-neutral-400`}>{t('client.summary.overview')}</h3>
+        <div css={tw`mb-4 rounded-xl bg-neutral-800 p-4 border`} style={{ borderColor: 'var(--color-border)' }}>
+            <div css={tw`mb-4 flex items-center justify-between gap-3`}>
+                <h3 css={tw`text-sm uppercase tracking-wide text-neutral-400`}>{t('client.summary.overview')}</h3>
                 <p css={tw`text-xs text-neutral-500`}>
                     {t('client.summary.running', { online: summary.online, sampled: summary.sampled })}
                 </p>
             </div>
-            <div css={tw`grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4`}>
-                <Stat icon={faServer} label={t('client.summary.visible')} value={String(summary.sampled)} />
-                <Stat icon={faMicrochip} label={t('client.summary.cpu')} value={`${summary.cpu.toFixed(1)}%`} />
-                <Stat icon={faMemory} label={t('client.summary.memory')} value={bytesToString(summary.memoryUsed)} />
-                <Stat icon={faHdd} label={t('client.summary.disk')} value={bytesToString(summary.diskUsed)} />
-            </div>
-            <div css={tw`flex flex-col sm:flex-row gap-4`}>
-                <Meter label={t('client.summary.memory')} used={summary.memoryUsed} limit={summary.memoryLimit} />
-                <Meter label={t('client.summary.disk')} used={summary.diskUsed} limit={summary.diskLimit} />
+            <div css={tw`grid grid-cols-2 gap-3 lg:grid-cols-4`}>
+                <Card
+                    icon={faServer}
+                    label={t('client.summary.visible')}
+                    value={String(summary.sampled)}
+                    detail={t('client.summary.running', { online: summary.online, sampled: summary.sampled })}
+                    meter={percent(summary.online, summary.sampled)}
+                />
+                <Card
+                    icon={faMicrochip}
+                    label={t('client.summary.cpu')}
+                    value={`${summary.cpu.toFixed(1)}%`}
+                    detail={t('client.summary.of', { limit: `${summary.sampled * 100}%` })}
+                    meter={percent(summary.cpu, summary.sampled * 100)}
+                />
+                <Card
+                    icon={faMemory}
+                    label={t('client.summary.memory')}
+                    value={bytesToString(summary.memoryUsed)}
+                    detail={t('client.summary.of', { limit: memoryLimit })}
+                    meter={percent(summary.memoryUsed, summary.memoryLimit)}
+                />
+                <Card
+                    icon={faHdd}
+                    label={t('client.summary.disk')}
+                    value={bytesToString(summary.diskUsed)}
+                    detail={t('client.summary.of', { limit: diskLimit })}
+                    meter={percent(summary.diskUsed, summary.diskLimit)}
+                />
             </div>
         </div>
     );

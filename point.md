@@ -195,3 +195,6 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     bar cyan aktif); label client dan halaman akun diterjemahkan lewat namespace
     `strings`; activity log memakai `ActivityDescription` sehingga tidak lagi
     menampilkan key mentah.
+44. **1.2.1 tahap 2**: ringkasan dashboard jadi 4 kartu metrik sejajar dengan
+    meter tipis ber-token state; bar status merah di baris server diganti pill
+    status berwarna beserta label `client.status.*`.
