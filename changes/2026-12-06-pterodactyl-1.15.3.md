@@ -16,6 +16,8 @@ Tanggal: 2026-12-06
 - `README.md`: link dokumentasi panel dan Wings diganti ke alamat `docs.pterodactyl.io` yang baru.
 - `config/app.php`: sisa `fork-version` NookTheme (`1.4.0`) dan blok komentarnya dihapus;
   identitas theme sekarang hanya di `theme.json`.
+- `resources/views/admin/index.blade.php`: banner versi memakai `config('theme.version')`,
+  dan link instruksi update tidak lagi menunjuk repo NookTheme.
 - Riwayat upstream `pterodactyl/panel` di-fetch penuh dan digabung dengan merge
   `-s ours` (`--allow-unrelated-histories`), supaya sinkronisasi versi berikutnya
   cukup `git merge pterodactyl/release/...` tanpa menyentuh isi panel.
