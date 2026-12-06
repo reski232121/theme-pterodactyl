@@ -109,6 +109,13 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     (base `release/v1.15.3`) membandingkan dengan tag upstream terbaru dan hanya
     menampilkan file yang bukan milik theme; langkahnya didokumentasikan di
     CONTRIBUTING.md dan README.
-28. **Catatan**: tidak ada binary PHP di workspace, jadi lint/phpunit dijalankan
-    CI (belum terverifikasi lokal). Verifikasi lokal: `yarn tsc`,
-    `yarn build:production`, packager + verify.
+28. **Verifikasi**: PHP 8.3 statis dipasang di `/tmp` (tanpa root) dan
+    `composer install --ignore-platform-req=ext-sodium` dijalankan, jadi lint,
+    php-cs-fixer dan phpunit Unit bisa dicek lokal: 97 test lolos.
+29. **CI pertama**: run Tests langsung gagal di langkah php-cs-fixer lama;
+    penyebabnya 4 file (format saja) — `ThemeManifest`, dua test theme, dan
+    `AccountControllerTest` dari sync 1.15.3. Setelah dirapikan, run Tests dan
+    Build untuk `main` hijau, termasuk lint PHP dan test integrasi.
+30. **Rilis ulang 1.0.0**: tag digeser ke commit baru supaya arsip rilis dibuat
+    ulang oleh pipeline baru — verifikasi lolos, arsip bersih tanpa catatan
+    pengembangan (1.90 MB / 2.43 MB).

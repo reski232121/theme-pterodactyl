@@ -13,3 +13,7 @@
 - `.github/workflows/ci.yaml` and `build.yaml` ran only on pull requests to
   `1.0-develop`, a branch this fork does not have, so they never ran. They now
   target `main`, and the tests job lints every PHP file before phpunit runs.
+- The first real Tests run found four files that the existing php-cs-fixer step
+  rejects, all formatting only: `ThemeManifest`, the theme tests and the
+  `AccountControllerTest` synced from 1.15.3. They are fixed, so the style,
+  lint, phpunit and integration steps now pass on `main`.
