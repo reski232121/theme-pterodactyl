@@ -148,3 +148,22 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   `colors.state`.
 - Label status baru di `client.status.*` (en/id), dan ikon baris memakai kotak
   44px rounded-lg, bukan lingkaran besar bawaan `GreyRowBox`.
+
+## 1.2.1 (tahap 3): halaman server
+
+- `ServerRow`: batas `Unlimited` sekarang memakai `client.summary.unlimited`
+  (termasuk CPU), tidak ada lagi teks Inggris hardcoded.
+- `StatBlock` dirombak: bukan lagi kartu dengan strip warna di tepi, melainkan
+  kartu `bg-neutral-800` ber-border `--color-border` dengan ikon 40px dan label
+  uppercase kecil. Pemakaian tinggi dirender sebagai titik status
+  `bg-state-warning` / `bg-state-danger` di samping judul.
+- `ServerDetailsBlock` memakai `getTone()` yang mengembalikan token state, bukan
+  `bg-red-500`/`bg-yellow-500`; judul Address/Uptime/CPU Load/Memory/Disk/
+  Network dan label "Offline" diterjemahkan lewat `client.console.*` dan
+  `client.status.offline`.
+- `PowerButtons` (Start/Restart/Stop/Kill dan dialog konfirmasi), judul konsol,
+  alert maintenance/install/transfer, placeholder command, serta judul chart
+  dan legend jaringan memakai terjemahan `client.power.*` / `client.console.*`.
+- `style.module.css`: terminal dan chart memakai sudut `rounded-xl` serta border
+  tipis dari token; input command ikut memakai surface `neutral-800` dan border
+  yang sama.

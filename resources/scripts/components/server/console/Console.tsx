@@ -17,6 +17,7 @@ import { SocketEvent, SocketRequest } from '@/components/server/events';
 import classNames from 'classnames';
 import { ChevronDoubleRightIcon } from '@heroicons/react/solid';
 import NookConfig from '@/config';
+import { useTranslation } from 'react-i18next';
 
 import 'xterm/css/xterm.css';
 import styles from './style.module.css';
@@ -54,6 +55,7 @@ const terminalProps: ITerminalOptions = {
 };
 
 export default () => {
+    const { t } = useTranslation('strings');
     const TERMINAL_PRELUDE = `\u001b[1m\u001b[33m${NookConfig.TERMINAL_PRELUDE} \u001b[0m`;
     const ref = useRef<HTMLDivElement>(null);
     const terminal = useMemo(() => new Terminal({ ...terminalProps }), []);
@@ -214,8 +216,8 @@ export default () => {
                     <input
                         className={classNames('peer', styles.command_input)}
                         type={'text'}
-                        placeholder={'Type a command...'}
-                        aria-label={'Console command input.'}
+                        placeholder={t('client.console.type_command')}
+                        aria-label={t('client.console.command_aria')}
                         disabled={!instance || !connected}
                         onKeyDown={handleCommandKeyDown}
                         autoCorrect={'off'}

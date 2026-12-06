@@ -54,7 +54,7 @@ class IndonesianLocaleTest extends TestCase
             $this->assertArrayHasKey($nav, $indonesian['nav']);
         }
 
-        foreach (['dashboard', 'summary', 'status', 'account', 'forms'] as $group) {
+        foreach (['dashboard', 'summary', 'status', 'console', 'power', 'account', 'forms'] as $group) {
             $this->assertSame(
                 $this->flatten($english[$group]),
                 $this->flatten($indonesian[$group]),

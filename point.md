@@ -198,3 +198,7 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 44. **1.2.1 tahap 2**: ringkasan dashboard jadi 4 kartu metrik sejajar dengan
     meter tipis ber-token state; bar status merah di baris server diganti pill
     status berwarna beserta label `client.status.*`.
+45. **1.2.1 tahap 3**: batas Unlimited di baris server diterjemahkan; konsol
+    dirapikan (kartu statistik tanpa strip tepi, titik status ber-token state,
+    terminal/chart rounded + border token) dan teks konsol/power/chart
+    diterjemahkan lewat `client.console.*` dan `client.power.*`.

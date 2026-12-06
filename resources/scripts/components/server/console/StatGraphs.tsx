@@ -10,8 +10,10 @@ import { CloudDownloadIcon, CloudUploadIcon } from '@heroicons/react/solid';
 import { useTheme } from '@/theme';
 import ChartBlock from '@/components/server/console/ChartBlock';
 import Tooltip from '@/components/elements/tooltip/Tooltip';
+import { useTranslation } from 'react-i18next';
 
 export default () => {
+    const { t } = useTranslation('strings');
     const { theme } = useTheme();
     const status = ServerContext.useStoreState((state) => state.status.value);
     const limits = ServerContext.useStoreState((state) => state.server.data!.limits);
@@ -69,20 +71,20 @@ export default () => {
 
     return (
         <>
-            <ChartBlock title={'CPU Load'}>
+            <ChartBlock title={t('client.console.cpu_load')}>
                 <Line {...cpu.props} />
             </ChartBlock>
-            <ChartBlock title={'Memory'}>
+            <ChartBlock title={t('client.console.memory')}>
                 <Line {...memory.props} />
             </ChartBlock>
             <ChartBlock
-                title={'Network'}
+                title={t('client.console.network')}
                 legend={
                     <>
-                        <Tooltip arrow content={'Inbound'}>
+                        <Tooltip arrow content={t('client.console.inbound')}>
                             <CloudDownloadIcon className={'mr-2 w-4 h-4 text-orange-400'} />
                         </Tooltip>
-                        <Tooltip arrow content={'Outbound'}>
+                        <Tooltip arrow content={t('client.console.outbound')}>
                             <CloudUploadIcon className={'w-4 h-4 text-red-400'} />
                         </Tooltip>
                     </>
