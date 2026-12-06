@@ -57,3 +57,10 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     ke alur ZeroSix; catatan perubahan baru di `changes/2026-12-06-pterodactyl-1.15.3.md`.
 15. **Rilis**: tag/release tetap memakai versi theme `1.0.0`; kompatibilitas
     release diperbarui ke Pterodactyl 1.15.3.
+16. **Koreksi**: naik versi tadi baru sebatas string `config/app.php`; karena
+    ZeroSix dibangun langsung di atas base Pterodactyl/NookTheme, kode basisnya
+    ikut disamakan dengan upstream `release/v1.15.3` (fetch `pterodactyl/panel`,
+    bandingkan dengan tag v1.15.2/v1.15.3). Base backend ternyata persis v1.15.2,
+    jadi delta 1.15.3 cuma tiga commit: `DatabaseRepository` (query host yang rapi
+    + wildcard `GRANT` yang di-escape), test integrasi barunya, dan link README.
+    File frontend yang beda semuanya milik lapisan theme, jadi tidak diubah.

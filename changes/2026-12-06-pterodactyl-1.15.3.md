@@ -9,6 +9,11 @@ Tanggal: 2026-12-06
   ZeroSix, memakai `panel.tar.gz` dan `panel.zip` dari tag theme `1.0.0`; ditambah
   jalur from-source dan cara rebranding lewat `theme.json`.
 - Kompatibilitas release 1.0.0 diperbarui ke Pterodactyl Panel `1.15.3`.
+- Basis kode disamakan dengan upstream `release/v1.15.3`: `DatabaseRepository` memakai
+  identifier yang di-quote, `DROP DATABASE IF EXISTS` lewat schema builder, dan penanganan
+  wildcard pada `GRANT`; test integrasi `tests/Integration/Repositories/DatabaseRepositoryTest.php`
+  ditambahkan dari upstream. Lapisan theme ZeroSix tidak diubah.
+- `README.md`: link dokumentasi panel dan Wings diganti ke alamat `docs.pterodactyl.io` yang baru.
 
 ## Catatan
 
