@@ -139,3 +139,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     (`sync.sh --patch` + `git apply --3way`), karena merge akan membawa lagi
     commit/author upstream dan jumlah contributor naik lagi. `main`
     di-force-update dan tag `1.0.0` digeser ke commit baru.
+34. **Penjaga CI**: `scripts/upstream/check-history.sh` gagal kalau ada commit
+    yang author-nya bukan `reski232121`, ada merge commit, atau (di clone yang
+    punya remote upstream) tag `pterodactyl/*` jadi leluhur. Job `History` di
+    `ci.yaml` memeriksa seluruh riwayat (`fetch-depth: 0`). Patch upstream
+    tetap lolos karena commit hasil patch berauthor sini dan hanya satu parent.

@@ -44,3 +44,7 @@ what the linear history keeps out.
    `vendor/bin/phpunit tests/Unit`.
 5. Bump the theme version in `theme.json` (a Git tag follows the theme version),
    add a note in `changes/`, and push the tag to publish the release.
+
+CI fails the History job (`scripts/upstream/check-history.sh`) when a merge
+commit or a commit from another author is reachable from `main`, so a merge that
+would bring the upstream history back is caught before it lands.

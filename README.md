@@ -150,6 +150,9 @@ the upstream commits and their authors. Then bump `config/app.php` and
 `theme.json` (`pterodactyl`) together and rebuild the frontend. See
 [CONTRIBUTING.md](./CONTRIBUTING.md) for the full checklist.
 
+CI checks the history with `scripts/upstream/check-history.sh` and fails when a
+merge commit or a commit from another author is reachable from `main`.
+
 ## Documentation
 
 * [Panel Documentation](https://docs.pterodactyl.io/v1/panel/getting-started)
