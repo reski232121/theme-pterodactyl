@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Server } from '@/api/server/getServer';
 import { ServerPowerState, ServerStats } from '@/api/server/getServerResourceUsage';
 import { subscribeToServerResources } from '@/lib/serverResourceStore';
+import useElementVisibility from '@/lib/useElementVisibility';
 import { bytesToString, ip, mbToBytes } from '@/lib/formatters';
 import tw from 'twin.macro';
 import GreyRowBox from '@/components/elements/GreyRowBox';
@@ -49,6 +50,7 @@ const StatusIndicatorBox = styled(GreyRowBox)<{ $status: ServerPowerState | unde
 `;
 
 export default ({ server, className }: { server: Server; className?: string }) => {
+    const [rowRef, isVisible] = useElementVisibility<HTMLDivElement>();
     const [isSuspended, setIsSuspended] = useState(server.status === 'suspended');
     const [stats, setStats] = useState<ServerStats | null>(null);
 
@@ -58,11 +60,12 @@ export default ({ server, className }: { server: Server; className?: string }) =
 
     useEffect(() => {
         // Don't waste a HTTP request if there is nothing important to show to the user because
-        // the server is suspended. This also stops the shared poll while suspended.
-        if (isSuspended || server.isNodeUnderMaintenance) return;
+        // the server is suspended, or when the row is scrolled out of view. Both stop the shared
+        // poll once the last component asking for this server lets go.
+        if (!isVisible || isSuspended || server.isNodeUnderMaintenance) return;
 
         return subscribeToServerResources([server.uuid], (snapshot) => setStats(snapshot[server.uuid] ?? null));
-    }, [isSuspended, server.uuid, server.isNodeUnderMaintenance]);
+    }, [isVisible, isSuspended, server.uuid, server.isNodeUnderMaintenance]);
 
     const alarms = { cpu: false, memory: false, disk: false };
     if (stats) {
@@ -76,94 +79,96 @@ export default ({ server, className }: { server: Server; className?: string }) =
     const cpuLimit = server.limits.cpu !== 0 ? server.limits.cpu + ' %' : 'Unlimited';
 
     return (
-        <StatusIndicatorBox as={Link} to={`/server/${server.id}`} className={className} $status={stats?.status}>
-            <div css={tw`flex items-center col-span-12 sm:col-span-5 lg:col-span-6`}>
-                <div className={'icon mr-4'}>
-                    <FontAwesomeIcon icon={faServer} />
+        <div ref={rowRef} className={className}>
+            <StatusIndicatorBox as={Link} to={`/server/${server.id}`} $status={stats?.status}>
+                <div css={tw`flex items-center col-span-12 sm:col-span-5 lg:col-span-6`}>
+                    <div className={'icon mr-4'}>
+                        <FontAwesomeIcon icon={faServer} />
+                    </div>
+                    <div>
+                        <p css={tw`text-lg break-words`}>{server.name}</p>
+                        {!!server.description && (
+                            <p css={tw`text-sm text-neutral-300 break-words line-clamp-2`}>{server.description}</p>
+                        )}
+                    </div>
                 </div>
-                <div>
-                    <p css={tw`text-lg break-words`}>{server.name}</p>
-                    {!!server.description && (
-                        <p css={tw`text-sm text-neutral-300 break-words line-clamp-2`}>{server.description}</p>
+                <div css={tw`flex-1 ml-4 lg:block lg:col-span-2 hidden`}>
+                    <div css={tw`flex justify-center`}>
+                        <FontAwesomeIcon icon={faEthernet} css={tw`text-neutral-500`} />
+                        <p css={tw`text-sm text-neutral-400 ml-2`}>
+                            {server.allocations
+                                .filter((alloc) => alloc.isDefault)
+                                .map((allocation) => (
+                                    <React.Fragment key={allocation.ip + allocation.port.toString()}>
+                                        {allocation.alias || ip(allocation.ip)}:{allocation.port}
+                                    </React.Fragment>
+                                ))}
+                        </p>
+                    </div>
+                </div>
+                <div css={tw`hidden col-span-7 lg:col-span-4 sm:flex items-baseline justify-center`}>
+                    {!stats || isSuspended || server.isNodeUnderMaintenance ? (
+                        isSuspended ? (
+                            <div css={tw`flex-1 text-center`}>
+                                <span css={tw`bg-red-500 rounded px-2 py-1 text-red-100 text-xs`}>
+                                    {server.status === 'suspended' ? 'Suspended' : 'Connection Error'}
+                                </span>
+                            </div>
+                        ) : server.isNodeUnderMaintenance ? (
+                            <div css={tw`flex-1 text-center`}>
+                                <span css={tw`bg-yellow-500 rounded px-2 py-1 text-yellow-100 text-xs`}>
+                                    Under Maintenance
+                                </span>
+                            </div>
+                        ) : server.isTransferring || server.status ? (
+                            <div css={tw`flex-1 text-center`}>
+                                <span css={tw`bg-neutral-500 rounded px-2 py-1 text-neutral-100 text-xs`}>
+                                    {server.isTransferring
+                                        ? 'Transferring'
+                                        : server.status === 'installing'
+                                        ? 'Installing'
+                                        : server.status === 'restoring_backup'
+                                        ? 'Restoring Backup'
+                                        : 'Unavailable'}
+                                </span>
+                            </div>
+                        ) : (
+                            <Spinner size={'small'} />
+                        )
+                    ) : (
+                        <React.Fragment>
+                            <div css={tw`flex-1 ml-4 sm:block hidden`}>
+                                <div css={tw`flex justify-center`}>
+                                    <Icon icon={faMicrochip} $alarm={alarms.cpu} />
+                                    <IconDescription $alarm={alarms.cpu}>
+                                        {stats.cpuUsagePercent.toFixed(2)} %
+                                    </IconDescription>
+                                </div>
+                                <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {cpuLimit}</p>
+                            </div>
+                            <div css={tw`flex-1 ml-4 sm:block hidden`}>
+                                <div css={tw`flex justify-center`}>
+                                    <Icon icon={faMemory} $alarm={alarms.memory} />
+                                    <IconDescription $alarm={alarms.memory}>
+                                        {bytesToString(stats.memoryUsageInBytes)}
+                                    </IconDescription>
+                                </div>
+                                <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {memoryLimit}</p>
+                            </div>
+                            <div css={tw`flex-1 ml-4 sm:block hidden`}>
+                                <div css={tw`flex justify-center`}>
+                                    <Icon icon={faHdd} $alarm={alarms.disk} />
+                                    <IconDescription $alarm={alarms.disk}>
+                                        {bytesToString(stats.diskUsageInBytes)}
+                                    </IconDescription>
+                                </div>
+                                <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {diskLimit}</p>
+                            </div>
+                        </React.Fragment>
                     )}
                 </div>
-            </div>
-            <div css={tw`flex-1 ml-4 lg:block lg:col-span-2 hidden`}>
-                <div css={tw`flex justify-center`}>
-                    <FontAwesomeIcon icon={faEthernet} css={tw`text-neutral-500`} />
-                    <p css={tw`text-sm text-neutral-400 ml-2`}>
-                        {server.allocations
-                            .filter((alloc) => alloc.isDefault)
-                            .map((allocation) => (
-                                <React.Fragment key={allocation.ip + allocation.port.toString()}>
-                                    {allocation.alias || ip(allocation.ip)}:{allocation.port}
-                                </React.Fragment>
-                            ))}
-                    </p>
-                </div>
-            </div>
-            <div css={tw`hidden col-span-7 lg:col-span-4 sm:flex items-baseline justify-center`}>
-                {!stats || isSuspended || server.isNodeUnderMaintenance ? (
-                    isSuspended ? (
-                        <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-red-500 rounded px-2 py-1 text-red-100 text-xs`}>
-                                {server.status === 'suspended' ? 'Suspended' : 'Connection Error'}
-                            </span>
-                        </div>
-                    ) : server.isNodeUnderMaintenance ? (
-                        <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-yellow-500 rounded px-2 py-1 text-yellow-100 text-xs`}>
-                                Under Maintenance
-                            </span>
-                        </div>
-                    ) : server.isTransferring || server.status ? (
-                        <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-neutral-500 rounded px-2 py-1 text-neutral-100 text-xs`}>
-                                {server.isTransferring
-                                    ? 'Transferring'
-                                    : server.status === 'installing'
-                                    ? 'Installing'
-                                    : server.status === 'restoring_backup'
-                                    ? 'Restoring Backup'
-                                    : 'Unavailable'}
-                            </span>
-                        </div>
-                    ) : (
-                        <Spinner size={'small'} />
-                    )
-                ) : (
-                    <React.Fragment>
-                        <div css={tw`flex-1 ml-4 sm:block hidden`}>
-                            <div css={tw`flex justify-center`}>
-                                <Icon icon={faMicrochip} $alarm={alarms.cpu} />
-                                <IconDescription $alarm={alarms.cpu}>
-                                    {stats.cpuUsagePercent.toFixed(2)} %
-                                </IconDescription>
-                            </div>
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {cpuLimit}</p>
-                        </div>
-                        <div css={tw`flex-1 ml-4 sm:block hidden`}>
-                            <div css={tw`flex justify-center`}>
-                                <Icon icon={faMemory} $alarm={alarms.memory} />
-                                <IconDescription $alarm={alarms.memory}>
-                                    {bytesToString(stats.memoryUsageInBytes)}
-                                </IconDescription>
-                            </div>
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {memoryLimit}</p>
-                        </div>
-                        <div css={tw`flex-1 ml-4 sm:block hidden`}>
-                            <div css={tw`flex justify-center`}>
-                                <Icon icon={faHdd} $alarm={alarms.disk} />
-                                <IconDescription $alarm={alarms.disk}>
-                                    {bytesToString(stats.diskUsageInBytes)}
-                                </IconDescription>
-                            </div>
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {diskLimit}</p>
-                        </div>
-                    </React.Fragment>
-                )}
-            </div>
-            <div className={'status-bar'} />
-        </StatusIndicatorBox>
+                <div className={'status-bar'} />
+            </StatusIndicatorBox>
+        </div>
     );
 };

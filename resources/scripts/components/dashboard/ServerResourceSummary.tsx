@@ -3,11 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHdd, faMemory, faMicrochip, faServer } from '@fortawesome/free-solid-svg-icons';
 import { Server } from '@/api/server/getServer';
 import { ServerStats } from '@/api/server/getServerResourceUsage';
-import { subscribeToServerResources } from '@/lib/serverResourceStore';
+import { subscribeToActiveServerResources } from '@/lib/serverResourceStore';
 import { bytesToString, mbToBytes } from '@/lib/formatters';
 import tw from 'twin.macro';
-
-const MAX_SERVERS = 6;
 
 interface Summary {
     sampled: number;
@@ -70,32 +68,20 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
  * Resource data comes from the existing client API and is polled lightly.
  */
 export default ({ servers }: { servers: Server[] }) => {
-    // Read the same servers the rows on this page already poll, and skip the
-    // ones a row would not request (suspended or on a maintenance node).
-    const sampled = useMemo(
-        () =>
-            servers
-                .filter((server) => server.status !== 'suspended' && !server.isNodeUnderMaintenance)
-                .slice(0, MAX_SERVERS),
-        [servers]
-    );
     const [stats, setStats] = useState<Record<string, ServerStats>>({});
 
-    // Subscribe only when the sampled servers change, not on every render.
-    const keys = sampled.map((server) => server.uuid).join(',');
+    // Follow exactly the servers the visible rows are polling. The summary never
+    // starts a request of its own, so it adds no load and follows the viewport.
+    useEffect(() => subscribeToActiveServerResources(setStats), []);
 
-    useEffect(() => {
-        const uuids = keys ? keys.split(',') : [];
-
-        setStats({});
-
-        return subscribeToServerResources(uuids, setStats);
-    }, [keys]);
+    const byUuid = useMemo(() => new Map(servers.map((server) => [server.uuid, server])), [servers]);
 
     const summary = useMemo<Summary>(() => {
-        return sampled.reduce<Summary>((carry, server) => {
-            const usage = stats[server.uuid];
-            if (!usage) return carry;
+        return Object.keys(stats).reduce<Summary>((carry, uuid) => {
+            const server = byUuid.get(uuid);
+            const usage = stats[uuid];
+
+            if (!server || !usage) return carry;
 
             return {
                 sampled: carry.sampled + 1,
@@ -107,21 +93,20 @@ export default ({ servers }: { servers: Server[] }) => {
                 diskLimit: carry.diskLimit + mbToBytes(server.limits.disk),
             };
         }, EMPTY);
-    }, [sampled, stats]);
+    }, [byUuid, stats]);
 
-    if (sampled.length === 0) return null;
+    if (summary.sampled === 0) return null;
 
     return (
         <div css={tw`bg-neutral-700 rounded-lg p-4 mb-4`}>
             <div css={tw`flex items-center justify-between mb-4`}>
                 <h3 css={tw`text-sm uppercase text-neutral-400`}>Server overview</h3>
                 <p css={tw`text-xs text-neutral-500`}>
-                    {summary.sampled === 0 ? 'Collecting usage...' : `${summary.online} of ${summary.sampled} running`}
-                    {servers.length > sampled.length && ` · first ${sampled.length} of ${servers.length} servers`}
+                    {summary.online} of {summary.sampled} visible running
                 </p>
             </div>
             <div css={tw`grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4`}>
-                <Stat icon={faServer} label={'Sampled'} value={String(sampled.length)} />
+                <Stat icon={faServer} label={'Visible'} value={String(summary.sampled)} />
                 <Stat icon={faMicrochip} label={'CPU'} value={`${summary.cpu.toFixed(1)}%`} />
                 <Stat icon={faMemory} label={'Memory'} value={bytesToString(summary.memoryUsed)} />
                 <Stat icon={faHdd} label={'Disk'} value={bytesToString(summary.diskUsed)} />

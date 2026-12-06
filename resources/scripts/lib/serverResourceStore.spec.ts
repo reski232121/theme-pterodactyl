@@ -1,5 +1,5 @@
 import getServerResourceUsage from '@/api/server/getServerResourceUsage';
-import { subscribeToServerResources } from '@/lib/serverResourceStore';
+import { subscribeToActiveServerResources, subscribeToServerResources } from '@/lib/serverResourceStore';
 
 jest.mock('@/api/server/getServerResourceUsage', () => ({
     __esModule: true,
@@ -74,6 +74,31 @@ describe('@/lib/serverResourceStore.ts', () => {
 
         unsubscribeSecond();
         expect(clearIntervalSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('follows only the servers that are currently polled', async () => {
+        const summary = jest.fn();
+        const unsubscribeSummary = subscribeToActiveServerResources(summary);
+
+        expect(mocked).not.toHaveBeenCalled();
+        expect(summary).toHaveBeenLastCalledWith({});
+
+        const unsubscribeRow = subscribeToServerResources(['visible-1'], jest.fn());
+        await flush();
+
+        expect(mocked).toHaveBeenCalledTimes(1);
+        expect(summary).toHaveBeenLastCalledWith(
+            expect.objectContaining({ 'visible-1': expect.objectContaining({ cpuUsagePercent: 10 }) })
+        );
+
+        unsubscribeRow();
+
+        // Once the row leaves the viewport the summary stops reporting it, and no
+        // request is started on the summary's behalf.
+        expect(summary).toHaveBeenLastCalledWith({});
+        expect(mocked).toHaveBeenCalledTimes(1);
+
+        unsubscribeSummary();
     });
 
     it('serves cached stats to a late subscriber without another request', async () => {

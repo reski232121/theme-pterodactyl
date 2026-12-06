@@ -10,6 +10,11 @@ type Snapshot = Record<string, ServerStats>;
 interface Subscriber {
     uuids: string[];
     notify: (snapshot: Snapshot) => void;
+    /**
+     * Dynamic subscribers follow whatever is being polled right now (the rows
+     * visible on screen) and never keep a server alive themselves.
+     */
+    dynamic?: boolean;
 }
 
 interface Entry {
@@ -44,8 +49,25 @@ const snapshotFor = (uuids: string[]): Snapshot => {
     return snapshot;
 };
 
+const activeUuids = (): string[] => {
+    const uuids: string[] = [];
+
+    entries.forEach((entry, uuid) => {
+        if (entry.timer !== null) uuids.push(uuid);
+    });
+
+    return uuids;
+};
+
 const notifySubscribers = (uuid: string) => {
+    const active = activeUuids();
+
     subscribers.forEach((subscriber) => {
+        if (subscriber.dynamic) {
+            subscriber.notify(snapshotFor(active));
+            return;
+        }
+
         if (!subscriber.uuids.includes(uuid)) return;
 
         subscriber.notify(snapshotFor(subscriber.uuids));
@@ -71,7 +93,8 @@ const refresh = (uuid: string) => {
         });
 };
 
-const isUsed = (uuid: string) => Array.from(subscribers).some((subscriber) => subscriber.uuids.includes(uuid));
+const isUsed = (uuid: string) =>
+    Array.from(subscribers).some((subscriber) => !subscriber.dynamic && subscriber.uuids.includes(uuid));
 
 const refreshLater = (uuid: string) => {
     if (!isUsed(uuid)) return;
@@ -90,6 +113,8 @@ const acquire = (uuid: string) => {
 
     refresh(uuid);
     entry.timer = window.setInterval(() => refreshLater(uuid), RESOURCE_POLL_INTERVAL);
+
+    notifySubscribers(uuid);
 };
 
 /**
@@ -104,6 +129,8 @@ const release = (uuid: string) => {
 
     window.clearInterval(entry.timer);
     entry.timer = null;
+
+    notifySubscribers(uuid);
 };
 
 /**
@@ -124,6 +151,22 @@ export const subscribeToServerResources = (uuids: string[], notify: (snapshot: S
     return () => {
         subscribers.delete(subscriber);
         unique.forEach(release);
+    };
+};
+
+/**
+ * Follow the servers that are currently being polled, which on the dashboard is
+ * the set of rows visible on screen. This never starts a request by itself, so
+ * the summary costs nothing extra and shrinks when rows scroll out of view.
+ */
+export const subscribeToActiveServerResources = (notify: (snapshot: Snapshot) => void): (() => void) => {
+    const subscriber: Subscriber = { uuids: [], notify, dynamic: true };
+
+    subscribers.add(subscriber);
+    notify(snapshotFor(activeUuids()));
+
+    return () => {
+        subscribers.delete(subscriber);
     };
 };
 

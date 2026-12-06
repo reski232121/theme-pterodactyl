@@ -11,7 +11,7 @@ class DashboardSummaryTest extends TestCase
         $widget = $this->contents('resources/scripts/components/dashboard/ServerResourceSummary.tsx');
 
         $this->assertStringContainsString("from '@/lib/serverResourceStore'", $widget);
-        $this->assertStringContainsString('subscribeToServerResources', $widget);
+        $this->assertStringContainsString('subscribeToActiveServerResources', $widget);
         $this->assertStringNotContainsString('getServerResourceUsage(', $widget);
         $this->assertStringNotContainsString('setInterval', $widget);
         $this->assertStringContainsString('server.limits.memory', $widget);
@@ -27,6 +27,19 @@ class DashboardSummaryTest extends TestCase
         $this->assertStringNotContainsString('getServerResourceUsage(', $row);
     }
 
+    public function testRowsOnlyPollWhileVisibleOnScreen()
+    {
+        $row = $this->contents('resources/scripts/components/dashboard/ServerRow.tsx');
+
+        $this->assertStringContainsString('useElementVisibility', $row);
+        $this->assertStringContainsString('if (!isVisible || isSuspended || server.isNodeUnderMaintenance) return;', $row);
+        $this->assertStringContainsString('ref={rowRef}', $row);
+
+        $hook = $this->contents('resources/scripts/lib/useElementVisibility.ts');
+        $this->assertStringContainsString("typeof IntersectionObserver === 'undefined'", $hook);
+        $this->assertStringContainsString('observer.disconnect()', $hook);
+    }
+
     public function testStorePollsEachServerOnceAndStopsWhenUnused()
     {
         $store = $this->contents('resources/scripts/lib/serverResourceStore.ts');
@@ -36,8 +49,11 @@ class DashboardSummaryTest extends TestCase
         $this->assertStringContainsString('window.setInterval', $store);
         $this->assertStringContainsString('RESOURCE_POLL_INTERVAL', $store);
 
-        // Subscribers share the cached snapshot and release the timer when the last one leaves.
+        // Subscribers share the cached snapshot and release the timer when the last one leaves;
+        // the summary follows the active set instead of keeping servers alive.
         $this->assertStringContainsString('const isUsed =', $store);
+        $this->assertStringContainsString('!subscriber.dynamic', $store);
+        $this->assertStringContainsString('subscribeToActiveServerResources', $store);
         $this->assertStringContainsString('unique.forEach(release)', $store);
         $this->assertStringContainsString('if (entry.inFlight) return;', $store);
     }

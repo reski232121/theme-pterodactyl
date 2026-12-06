@@ -180,3 +180,7 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     ref-count. Sebelumnya widget memanggil `/resources` sendiri sehingga setiap
     server di-poll dua kali per interval. Polling berhenti saat subscriber
     terakhir lepas; test jest baru menjaga dedupe, timer, dan cache.
+40. **Polling ikut viewport**: baris dashboard memasang `IntersectionObserver`
+    dan hanya berlangganan resource selama terlihat; ringkasan memakai
+    langganan dinamis ke server yang sedang di-poll sehingga tidak menambah
+    request. Test jest baru mencakup observer dan langganan dinamis.

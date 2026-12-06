@@ -77,3 +77,16 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
 - `resources/scripts/lib/serverResourceStore.spec.ts` menguji dedupe request,
   timer tetap hidup selama masih ada subscriber, dan snapshot cache untuk
   subscriber yang datang belakangan.
+
+## Polling hanya untuk baris yang terlihat
+
+- `resources/scripts/lib/useElementVisibility.ts` memasang `IntersectionObserver`
+  per baris server; tanpa dukungan observer, elemen dianggap terlihat.
+- `ServerRow` baru berlangganan resource saat baris masuk viewport dan melepas
+  langganan saat keluar layar, jadi halaman dengan banyak server tidak lagi
+  mengirim satu request per baris setiap 30 detik.
+- `ServerResourceSummary` memakai `subscribeToActiveServerResources`: ia hanya
+  mengikuti server yang sedang di-poll baris yang terlihat dan tidak pernah
+  memulai request sendiri. Angka ringkasan mengikuti apa yang tampil di layar.
+- Test: `serverResourceStore.spec.ts` (termasuk langganan dinamis) dan
+  `useElementVisibility.spec.ts` (masuk/keluar viewport, cleanup, fallback).
