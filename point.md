@@ -151,3 +151,11 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     `.box.box-primary` dan `.box-header.with-border` yang duplikat dibuang.
     `layouts/theme.blade.php` hanya merender properti `html:root`, jadi tidak ada
     selector yang tumpang tindih. Contributor tetap 1 (`reski232121`).
+36. **Scope admin palette + test**: `.content-wrapper` dan
+    `.content-wrapper .content` tadinya dideklarasikan dua kali (blok surface
+    dan blok warna teks); sekarang digabung jadi satu blok surface, dan selector
+    `html` mentah dihapus supaya semua aturan diawali `body.skin-blue`.
+    `tests/Unit/Extensions/Themes/AdminThemeScopeTest.php` menjaga empat hal:
+    setiap selector ter-scope `body.skin-blue`, tidak ada selector dobel, hanya
+    skin `skin-blue` yang dipakai (palette maupun layout admin), dan palette
+    tidak mengulang variabel `:root` milik `layouts/theme.blade.php`.

@@ -12,7 +12,6 @@
 <style id="admin-theme">
     /* AdminLTE's skin-blue rules outrank the plain classes, so every rule below is
        scoped to the body class the admin layout always carries. */
-    html,
     body.skin-blue {
         background-color: {{ $color('surface.900', '#0a0d11') }};
         color: {{ $color('text.main', '#e8f0f5') }};
@@ -21,10 +20,10 @@
     body.skin-blue .wrapper,
     body.skin-blue .main-sidebar,
     body.skin-blue .main-sidebar .sidebar,
-    body.skin-blue .sidebar-menu > li.header,
     body.skin-blue .content-wrapper,
     body.skin-blue .content-wrapper .content {
         background-color: {{ $color('surface.900', '#0a0d11') }};
+        color: {{ $color('text.main', '#e8f0f5') }};
     }
 
     /* Header */
@@ -67,11 +66,6 @@
     }
 
     /* Content */
-    body.skin-blue .content-wrapper,
-    body.skin-blue .content-wrapper .content {
-        color: {{ $color('text.main', '#e8f0f5') }};
-    }
-
     body.skin-blue .content-header > h1,
     body.skin-blue .content-header > h1 > small,
     body.skin-blue .content-header > .breadcrumb > li > a {
