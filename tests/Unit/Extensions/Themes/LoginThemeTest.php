@@ -34,6 +34,11 @@ class LoginThemeTest extends TestCase
         $this->assertStringContainsString('body.skin-blue .btn-success', $theme);
         $this->assertStringContainsString('body.skin-blue .btn-danger', $theme);
 
+        // Small buttons keep AdminLTE's padding; only the radius changes.
+        $this->assertStringContainsString('body.skin-blue .btn-xs', $theme);
+        $this->assertStringContainsString('body.skin-blue .btn-sm', $theme);
+        $this->assertStringNotContainsString('padding: 8px 14px;', $theme);
+
         $overview = $this->contents('resources/views/admin/index.blade.php');
         $this->assertStringNotContainsString('btn-warning', $overview);
         $this->assertStringNotContainsString('btn-success', $overview);

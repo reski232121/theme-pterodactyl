@@ -185,3 +185,15 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   radial cyan di atas surface paling gelap saat `brand.login_background` kosong.
   Input memakai gaya gelap (bukan `light`), dan judul/label/tombol login
   diterjemahkan lewat `client.auth.*`.
+
+## Rilis 1.2.1
+
+- Versi tema dinaikkan ke `1.2.1` (panel base tetap `1.15.3`), README mendapat
+  baris kompatibilitas 1.2.1 dan tautan unduhan/clone diarahkan ke rilis ini.
+- Tombol admin: `.btn` hanya mengubah radius dan berat huruf, sedangkan
+  `.btn-xs`/`.btn-sm` mempertahankan padding AdminLTE-nya (hanya radiusnya
+  disesuaikan), jadi tombol kecil di tabel admin tidak ikut membesar.
+- Isi rilis: token warna semantik (border, surface 950, state), sidebar dan
+  topbar baru, kartu metrik + pill status di dashboard, konsol dengan kartu
+  statistik ber-token, admin (kartu/sidebar/tombol) dan login gelap, serta
+  terjemahan client (`client.*`) dan deskripsi activity log yang sudah diterjemahkan.

@@ -205,11 +205,21 @@
     }
 
     /* Buttons */
+    /* Only the shape and weight change, so AdminLTE keeps its own padding for
+       .btn-xs and .btn-sm instead of every button growing to the default size. */
     body.skin-blue .btn {
         border-radius: 8px;
         font-weight: 600;
-        padding: 8px 14px;
         transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    body.skin-blue .btn-xs {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    body.skin-blue .btn-sm {
+        border-radius: 6px;
     }
 
     /* State buttons are translucent tints so the panel keeps one palette instead

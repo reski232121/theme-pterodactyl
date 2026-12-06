@@ -206,3 +206,6 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     dengan bar aksen aktif, tombol state tint, overview tanpa empat warna),
     login jadi kartu gelap dengan glow cyan dan input gelap, teks login
     diterjemahkan lewat `client.auth.*`.
+47. **Rilis 1.2.1**: padding `.btn-xs`/`.btn-sm` admin dikembalikan ke AdminLTE
+    (hanya radius yang diubah), versi theme.json naik ke 1.2.1, README diarahkan
+    ke 1.2.1, lalu tag + arsip rilis dibuat dari commit ini.

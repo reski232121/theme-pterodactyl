@@ -16,6 +16,7 @@ ZeroSix is a free and open source [Pterodactyl theme](https://pterodactyl.io) bu
 
 | ZeroSix | Pterodactyl Panel | PHP |
 | --- | --- | --- |
+| `1.2.1` | `1.15.3` | `8.2+` |
 | `1.1.1` | `1.15.3` | `8.2+` |
 | `1.1.0` | `1.15.3` | `8.2+` |
 | `1.0.0` | `1.15.3` | `8.2+` |
@@ -45,14 +46,14 @@ Download the archive outside the panel directory, then extract it **over** the e
 `panel.tar.gz`:
 
 ```bash
-curl -L -o /tmp/panel.tar.gz https://github.com/reski232121/theme-pterodactyl/releases/download/1.1.1/panel.tar.gz
+curl -L -o /tmp/panel.tar.gz https://github.com/reski232121/theme-pterodactyl/releases/download/1.2.1/panel.tar.gz
 tar -xzf /tmp/panel.tar.gz -C /var/www/pterodactyl
 ```
 
 `panel.zip` (same result):
 
 ```bash
-curl -L -o /tmp/panel.zip https://github.com/reski232121/theme-pterodactyl/releases/download/1.1.1/panel.zip
+curl -L -o /tmp/panel.zip https://github.com/reski232121/theme-pterodactyl/releases/download/1.2.1/panel.zip
 unzip -o /tmp/panel.zip -d /var/www/pterodactyl
 ```
 
@@ -113,7 +114,7 @@ php artisan up
 Clone outside the panel directory first, then copy the files in:
 
 ```bash
-git clone --branch 1.1.1 --depth 1 https://github.com/reski232121/theme-pterodactyl.git /tmp/zerosix
+git clone --branch 1.2.1 --depth 1 https://github.com/reski232121/theme-pterodactyl.git /tmp/zerosix
 rsync -a --exclude '.env' --exclude 'storage/' /tmp/zerosix/ /var/www/pterodactyl/
 cd /var/www/pterodactyl
 yarn install && yarn build:production
