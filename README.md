@@ -1,5 +1,6 @@
-# Nook Theme
-NookTheme is a free and open source [Pterodactyl theme](https://pterodactyl.io) designed to be simple, clean, and modern.
+# ZeroSix Theme
+
+ZeroSix is a free and open source [Pterodactyl theme](https://pterodactyl.io) built on top of NookTheme. It keeps the panel structure familiar while shipping a single, editable theme identity in `theme.json`.
 
 ![Image](https://i.imgur.com/AFjHGBr.png)
 
@@ -8,57 +9,20 @@ NookTheme is a free and open source [Pterodactyl theme](https://pterodactyl.io) 
 
 ![Image](https://i.imgur.com/CNxF3iT.png)
 ![Image](https://i.imgur.com/IflRtEX.png)
-![Image](https://i.imgur.com/vNLK5jP.png)
 ![Image](https://i.imgur.com/dnxV2CS.png)
 </details>
 
+## Compatibility
+
+- Pterodactyl Panel `1.15.3`
+- PHP `8.2+`
+- Theme version `1.0.0` (the Git tag follows the theme version, not the Pterodactyl version)
+
 ## Installation
 
-This will update your panel to the latest version of NookTheme panel is based. <br>
-You can see the version in the current branch name.
-
-<details>
-<summary>Upgrade PHP</summary>
-
-Before proceeding with the installation steps, ensure that your PHP version is upgraded to 8.2 or newer. Follow the instructions below to upgrade PHP:
-
-1. Update your package list:
-```bash
-sudo apt update
-```
-
-2. Install the required dependencies:
-```bash
-sudo apt install -y software-properties-common
-```
-
-3. Add the PHP repository:
-```bash
-sudo add-apt-repository ppa:ondrej/php
-```
-
-4. Update your package list again:
-```bash
-sudo apt update
-```
-
-5. Install PHP 8.3:
-```bash
-sudo apt install -y php8.3
-```
-
-6. Verify the PHP version:
-```bash
-php -v
-```
-
-</details>
+These steps update an existing panel in place. The release archives contain the theme source **plus the compiled frontend assets**, so no Node toolchain is required on the server.
 
 ### Enter Maintenance Mode
-
-Whenever you are performing an update you should be sure to place your Panel into maintenance mode. This will prevent
-users from encountering unexpected errors and ensure everything can be updated before users encounter
-potentially new features.
 
 ```bash
 cd /var/www/pterodactyl
@@ -66,36 +30,39 @@ cd /var/www/pterodactyl
 php artisan down
 ```
 
-### Download the theme
+### Download and unpack the theme
 
-The first step in the update process is to download the new panel files from GitHub. The command below will download
-the release archive for the most recent version of Pterodactyl, save it in the current directory and will automatically
-unpack the archive into your current folder.
+Download the archive outside the panel directory, then extract it **over** the existing panel folder. Do not clone into `/var/www/pterodactyl`, because Git refuses to write into a non-empty directory.
+
+`panel.tar.gz`:
 
 ```bash
-curl -L https://github.com/Nookure/NookTheme/releases/latest/download/panel.tar.gz | tar -xzv
+curl -L -o /tmp/panel.tar.gz https://github.com/reski232121/theme-pterodactyl/releases/download/1.0.0/panel.tar.gz
+tar -xzf /tmp/panel.tar.gz -C /var/www/pterodactyl
 ```
 
-Once all of the files are downloaded we need to set the correct permissions on the cache and storage directories to avoid
-any webserver related errors.
+`panel.zip` (same result):
+
+```bash
+curl -L -o /tmp/panel.zip https://github.com/reski232121/theme-pterodactyl/releases/download/1.0.0/panel.zip
+unzip -o /tmp/panel.zip -d /var/www/pterodactyl
+```
+
+Set permissions on the cache and storage directories:
 
 ```bash
 chmod -R 755 storage/* bootstrap/cache
 ```
 
-### Update Dependencies
+`.env` is not part of the archive, so your configuration is not overwritten. The `storage/` placeholders in the archive do not touch your uploads or logs.
 
-After you've downloaded all of the new files you will need to upgrade the core components of the panel. To do this,
-simply run the commands below and follow any prompts.
+### Update Dependencies
 
 ```bash
 composer install --no-dev --optimize-autoloader
 ```
 
 ### Clear Compiled Template Cache
-
-You'll also want to clear the compiled template cache to ensure that new and modified templates show up correctly for
-users.
 
 ```bash
 php artisan view:clear
@@ -104,18 +71,11 @@ php artisan config:clear
 
 ### Database Updates
 
-You'll also need to update your database schema for the newest version of Pterodactyl. Running the command below
-will update the schema and ensure the default eggs we ship are up to date (and add any new ones we might have). Just
-remember, _never edit core eggs we ship_! They will be overwritten by this update process.
-
 ```bash
 php artisan migrate --seed --force
 ```
 
 ### Set Permissions
-
-The last step is to set the proper owner of the files to be the user that runs your webserver. In most cases this
-is `www-data` but can vary from system to system &mdash; sometimes being `nginx`, `caddy`, `apache`, or even `nobody`.
 
 ```bash
 # If using NGINX or Apache (not on CentOS):
@@ -128,9 +88,7 @@ chown -R nginx:nginx /var/www/pterodactyl/*
 chown -R apache:apache /var/www/pterodactyl/*
 ```
 
-### Restarting Queue Workers
-
-After _every_ update you should restart the queue worker to ensure that the new code is loaded in and used.
+### Restart Queue Workers
 
 ```bash
 php artisan queue:restart
@@ -138,36 +96,42 @@ php artisan queue:restart
 
 ### Exit Maintenance Mode
 
-Now that everything has been updated you need to exit maintenance mode so that the Panel can resume accepting
-connections.
-
 ```bash
 php artisan up
 ```
+
+## From Source
+
+Clone outside the panel directory first, then copy the files in:
+
+```bash
+git clone --branch 1.0.0 --depth 1 https://github.com/reski232121/theme-pterodactyl.git /tmp/zerosix
+rsync -a --exclude '.env' --exclude 'storage/' /tmp/zerosix/ /var/www/pterodactyl/
+cd /var/www/pterodactyl
+yarn install && yarn build:production
+php artisan config:clear
+```
+
+## Rebranding
+
+All theme identity lives in `theme.json` at the project root: name, brand, fonts, palette and sidebar width. Edit that file, then rebuild the frontend and clear the cached config:
+
+```bash
+yarn build:production
+php artisan config:clear
+```
+
+The palette is consumed by PHP/Blade (`config('theme.*')`), CSS custom properties (`resources/views/layouts/theme.blade.php`), the React panel (`resources/scripts/theme/custom.ts`) and the Tailwind build, so there is only one place to change it. The Tailwind build stops with the list of missing keys if `theme.json` is incomplete, and `tests/Unit/Extensions/Themes/ThemeManifestTest.php` checks the manifest in CI.
 
 ## Documentation
 
 * [Panel Documentation](https://pterodactyl.io/panel/1.0/getting_started.html)
 * [Wings Documentation](https://pterodactyl.io/wings/1.0/installing.html)
-* [Community Guides](https://pterodactyl.io/community/about.html)
-* Or, get additional help [via Discord](https://discord.nookure.com/)
-
-## Star History
-
-<a href="https://star-history.com/#Nookure/NookTheme&Timeline">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Nookure/NookTheme&type=Timeline&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Nookure/NookTheme&type=Timeline" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Nookure/NookTheme&type=Timeline" />
-  </picture>
-</a>
 
 ## License
 
 Pterodactyl® Copyright © 2015 - 2023 Dane Everitt and contributors.
 
-> Nookure is not affiliated with Pterodactyl® Panel or its contributors.
-
 Pterodactyl code released under the [MIT License](./LICENSE.md).
 
-NookTheme code  edits released under the [GNU GPLv3 License](./NookLicense.md).
+ZeroSix theme edits released under the [GNU GPLv3 License](./NookLicense.md).

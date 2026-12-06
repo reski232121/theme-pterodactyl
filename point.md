@@ -47,3 +47,13 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
    berhasil, `yarn build:production` berhasil dan bundle memuat `ZeroSix` serta
    hex surface baru. `yarn tsc` masih 21 error `TS2307` `./style.module.css`
    yang sudah ada sebelumnya (perlu deklarasi module CSS kalau mau dibereskan).
+
+## 2026-12-06
+
+13. **Permintaan**: naikkan versi Pterodactyl dari 1.15.2 ke 1.15.3, perbarui
+    README dengan instalasi ZeroSix (panel.tar.gz/panel.zip dari tag theme),
+    dan sediakan release di v1.0.0.
+14. **Perubahan**: `config/app.php` versi panel menjadi `1.15.3`; README dirombak
+    ke alur ZeroSix; catatan perubahan baru di `changes/2026-12-06-pterodactyl-1.15.3.md`.
+15. **Rilis**: tag/release tetap memakai versi theme `1.0.0`; kompatibilitas
+    release diperbarui ke Pterodactyl 1.15.3.
