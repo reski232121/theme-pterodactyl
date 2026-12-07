@@ -2,14 +2,14 @@
 
 ZeroSix is a free and open source [Pterodactyl theme](https://pterodactyl.io) built on top of NookTheme. It keeps the panel structure familiar while shipping a single, editable theme identity in `theme.json`.
 
-![Image](https://i.imgur.com/AFjHGBr.png)
+![ZeroSix dashboard](.github/assets/screenshots/zerosix-dashboard.png)
 
 <details>
 <summary>View Screenshots</summary>
 
-![Image](https://i.imgur.com/CNxF3iT.png)
-![Image](https://i.imgur.com/IflRtEX.png)
-![Image](https://i.imgur.com/dnxV2CS.png)
+![ZeroSix login](.github/assets/screenshots/zerosix-login.png)
+![ZeroSix server console](.github/assets/screenshots/zerosix-server.png)
+![ZeroSix admin overview](.github/assets/screenshots/zerosix-admin.png)
 </details>
 
 ## Compatibility
