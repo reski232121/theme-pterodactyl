@@ -24,6 +24,11 @@ i18n.use(I18NextMultiloadBackendAdapter)
         debug: process.env.DEBUG === 'true',
         lng: language,
         fallbackLng: 'en',
+        // 'strings' is the only namespace the React client uses, so load it up
+        // front instead of waiting for the first component to request it. This
+        // keeps translation keys from rendering as raw text on the first paint.
+        ns: ['strings'],
+        defaultNS: 'strings',
         keySeparator: '.',
         backend: {
             backend: I18NextHttpBackend,

@@ -217,3 +217,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     (`run 47794791475`) membangun ulang `panel.tar.gz`/`panel.zip` dan
     menimpanya di rilis. `verify.py --tag 1.2.1` lolos dan arsip memuat grup
     `client.*` di `resources/lang/id/strings.php`.
+50. **Fix key mentah client**: halaman client live menampilkan key mentah
+    (`client.*`/`CLIENT.*`) karena render sebelum bundel locale `strings`
+    siap. `i18n.ts` sekarang memuat `ns: ['strings']` + `defaultNS`, dan
+    `index.tsx` menunggu `i18n.init()` sebelum render. tsc, lint, jest, dan
+    build lulus.
