@@ -212,3 +212,8 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 48. **Terjemahan client lanjutan**: files, databases, schedules, backups,
     network, startup, dan users memakai `client.*`; `client.common.*` diperluas;
     pesan validasi Formik ikut diterjemahkan.
+49. **Segarkan arsip 1.2.1**: versi tetap `1.2.1`, tag `1.2.1` dipindah
+    (fast-forward) ke commit terjemahan `76f1d625a`, lalu workflow `Release`
+    (`run 47794791475`) membangun ulang `panel.tar.gz`/`panel.zip` dan
+    menimpanya di rilis. `verify.py --tag 1.2.1` lolos dan arsip memuat grup
+    `client.*` di `resources/lang/id/strings.php`.
