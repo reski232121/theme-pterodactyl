@@ -226,3 +226,5 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     ke `983c469d1` (fix i18n); workflow `Release` (run `47798059291`)
     sukses dan menimpa `panel.tar.gz`/`panel.zip` di rilis. Versi tetap
     `1.2.1`.
+
+52. **Fix checkbox announcement**: checkbox “Show this announcement” tidak menampilkan centang karena struktur markup tidak cocok dengan CSS checkbox kustom (input di dalam label, sedangkan selector mengharapkan input + label saudara). Diubah ke struktur `checkbox checkbox-primary` dengan input lalu label (index + view). Versi tetap 1.2.1.

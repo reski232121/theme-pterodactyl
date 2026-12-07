@@ -94,11 +94,9 @@
                         </div>
                         <div class="form-group col-sm-6">
                             <label class="control-label">Active</label>
-                            <div class="checkbox" style="margin-top: 0;">
-                                <label>
-                                    <input type="checkbox" name="is_active" value="1" @checked(old('is_active', true))>
-                                    Show this announcement
-                                </label>
+                            <div class="checkbox checkbox-primary" style="margin-top: 0;">
+                                <input type="checkbox" name="is_active" id="new_is_active" value="1" @checked(old('is_active', true))>
+                                <label for="new_is_active">Show this announcement</label>
                             </div>
                         </div>
                     </div>
