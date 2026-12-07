@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ServerContext } from '@/state/server';
 import { Form, Formik, FormikHelpers } from 'formik';
 import Field from '@/components/elements/Field';
@@ -12,17 +12,13 @@ import { useFlashKey } from '@/plugins/useFlash';
 import useFileManagerSwr from '@/plugins/useFileManagerSwr';
 import { WithClassname } from '@/components/types';
 import FlashMessageRender from '@/components/FlashMessageRender';
-import { Dialog, DialogWrapperContext } from '@/components/elements/dialog';
+import { Dialog } from '@/components/elements/dialog';
 import Code from '@/components/elements/Code';
-import asDialog from '@/hoc/asDialog';
+import { useTranslation } from 'react-i18next';
 
 interface Values {
     directoryName: string;
 }
-
-const schema = object().shape({
-    directoryName: string().required('A valid directory name must be provided.'),
-});
 
 const displayNameForDirectory = (name: string): string =>
     normalize(name)
@@ -48,14 +44,15 @@ const generateDirectoryData = (name: string): FileObject => {
     };
 };
 
-const NewDirectoryDialog = asDialog({
-    title: 'Create Directory',
-})(() => {
+const NewDirectoryDialog = ({ onClose }: { onClose: () => void }) => {
+    const { t } = useTranslation('strings');
+    const schema = object().shape({
+        directoryName: string().required(t('client.files.directory_name_required')),
+    });
     const uuid = ServerContext.useStoreState((state) => state.server.data!.uuid);
     const directory = ServerContext.useStoreState((state) => state.files.directory);
 
     const { mutate } = useFileManagerSwr();
-    const { close } = useContext(DialogWrapperContext);
     const { clearAndAddHttpError } = useFlashKey('files:directory-modal');
 
     useEffect(() => {
@@ -67,7 +64,7 @@ const NewDirectoryDialog = asDialog({
     const submit = ({ directoryName }: Values, { setSubmitting }: FormikHelpers<Values>) => {
         createDirectory(uuid, directory, directoryName)
             .then(() => mutate((data) => [...data, generateDirectoryData(directoryName)], false))
-            .then(() => close())
+            .then(() => onClose())
             .catch((error) => {
                 setSubmitting(false);
                 clearAndAddHttpError(error);
@@ -80,9 +77,14 @@ const NewDirectoryDialog = asDialog({
                 <>
                     <FlashMessageRender key={'files:directory-modal'} />
                     <Form css={tw`m-0`}>
-                        <Field autoFocus id={'directoryName'} name={'directoryName'} label={'Name'} />
+                        <Field
+                            autoFocus
+                            id={'directoryName'}
+                            name={'directoryName'}
+                            label={t('client.files.directory_name')}
+                        />
                         <p css={tw`mt-2 text-sm md:text-base break-all`}>
-                            <span css={tw`text-neutral-200`}>This directory will be created as&nbsp;</span>
+                            <span css={tw`text-neutral-200`}>{t('client.files.directory_created_as')}&nbsp;</span>
                             <Code>
                                 /home/container/
                                 <span css={tw`text-cyan-200`}>
@@ -92,28 +94,33 @@ const NewDirectoryDialog = asDialog({
                         </p>
                     </Form>
                     <Dialog.Footer>
-                        <Button.Text className={'w-full sm:w-auto'} onClick={close}>
-                            Cancel
+                        <Button.Text className={'w-full sm:w-auto'} onClick={onClose}>
+                            {t('client.common.cancel')}
                         </Button.Text>
                         <Button className={'w-full sm:w-auto'} onClick={submitForm}>
-                            Create
+                            {t('client.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </>
             )}
         </Formik>
     );
-});
+};
 
-export default ({ className }: WithClassname) => {
+const NewDirectoryButton = ({ className }: WithClassname) => {
+    const { t } = useTranslation('strings');
     const [open, setOpen] = useState(false);
 
     return (
         <>
-            <NewDirectoryDialog open={open} onClose={setOpen.bind(this, false)} />
-            <Button.Text onClick={setOpen.bind(this, true)} className={className}>
-                Create Directory
+            <Dialog open={open} onClose={() => setOpen(false)} title={t('client.files.create_directory')}>
+                <NewDirectoryDialog onClose={() => setOpen(false)} />
+            </Dialog>
+            <Button.Text onClick={() => setOpen(true)} className={className}>
+                {t('client.files.create_directory')}
             </Button.Text>
         </>
     );
 };
+
+export default NewDirectoryButton;

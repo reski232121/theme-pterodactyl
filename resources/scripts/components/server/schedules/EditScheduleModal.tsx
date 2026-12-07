@@ -14,6 +14,7 @@ import ModalContext from '@/context/ModalContext';
 import asModal from '@/hoc/asModal';
 import Switch from '@/components/elements/Switch';
 import ScheduleCheatsheetCards from '@/components/server/schedules/ScheduleCheatsheetCards';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
     schedule?: Schedule;
@@ -31,6 +32,7 @@ interface Values {
 }
 
 const EditScheduleModal = ({ schedule }: Props) => {
+    const { t } = useTranslation('strings');
     const { addError, clearFlashes } = useFlash();
     const { dismiss } = useContext(ModalContext);
 
@@ -90,29 +92,28 @@ const EditScheduleModal = ({ schedule }: Props) => {
         >
             {({ isSubmitting }) => (
                 <Form>
-                    <h3 css={tw`text-2xl mb-6`}>{schedule ? 'Edit schedule' : 'Create new schedule'}</h3>
+                    <h3 css={tw`text-2xl mb-6`}>
+                        {t(schedule ? 'client.schedules.edit_title' : 'client.schedules.create_title')}
+                    </h3>
                     <FlashMessageRender byKey={'schedule:edit'} css={tw`mb-6`} />
                     <Field
                         name={'name'}
-                        label={'Schedule name'}
-                        description={'A human readable identifier for this schedule.'}
+                        label={t('client.schedules.name')}
+                        description={t('client.schedules.name_description')}
                     />
                     <div css={tw`grid grid-cols-2 sm:grid-cols-5 gap-4 mt-6`}>
-                        <Field name={'minute'} label={'Minute'} />
-                        <Field name={'hour'} label={'Hour'} />
-                        <Field name={'dayOfMonth'} label={'Day of month'} />
-                        <Field name={'month'} label={'Month'} />
-                        <Field name={'dayOfWeek'} label={'Day of week'} />
+                        <Field name={'minute'} label={t('client.schedules.minute')} />
+                        <Field name={'hour'} label={t('client.schedules.hour')} />
+                        <Field name={'dayOfMonth'} label={t('client.schedules.day_of_month')} />
+                        <Field name={'month'} label={t('client.schedules.month')} />
+                        <Field name={'dayOfWeek'} label={t('client.schedules.day_of_week')} />
                     </div>
-                    <p css={tw`text-neutral-400 text-xs mt-2`}>
-                        The schedule system supports the use of Cronjob syntax when defining when tasks should begin
-                        running. Use the fields above to specify when these tasks should begin running.
-                    </p>
+                    <p css={tw`text-neutral-400 text-xs mt-2`}>{t('client.schedules.cron_help')}</p>
                     <div css={tw`mt-6 bg-neutral-700 border border-neutral-800 shadow-inner p-4 rounded`}>
                         <Switch
                             name={'show_cheatsheet'}
-                            description={'Show the cron cheatsheet for some examples.'}
-                            label={'Show Cheatsheet'}
+                            description={t('client.schedules.cheatsheet_description')}
+                            label={t('client.schedules.cheatsheet')}
                             defaultChecked={showCheatsheet}
                             onChange={() => setShowCheetsheet((s) => !s)}
                         />
@@ -125,20 +126,20 @@ const EditScheduleModal = ({ schedule }: Props) => {
                     <div css={tw`mt-6 bg-neutral-700 border border-neutral-800 shadow-inner p-4 rounded`}>
                         <FormikSwitch
                             name={'onlyWhenOnline'}
-                            description={'Only execute this schedule when the server is in a running state.'}
-                            label={'Only When Server Is Online'}
+                            description={t('client.schedules.only_online_description')}
+                            label={t('client.schedules.only_online')}
                         />
                     </div>
                     <div css={tw`mt-6 bg-neutral-700 border border-neutral-800 shadow-inner p-4 rounded`}>
                         <FormikSwitch
                             name={'enabled'}
-                            description={'This schedule will be executed automatically if enabled.'}
-                            label={'Schedule Enabled'}
+                            description={t('client.schedules.enabled_description')}
+                            label={t('client.schedules.enabled')}
                         />
                     </div>
                     <div css={tw`mt-6 text-right`}>
                         <Button className={'w-full sm:w-auto'} type={'submit'} disabled={isSubmitting}>
-                            {schedule ? 'Save changes' : 'Create schedule'}
+                            {t(schedule ? 'client.schedules.save_changes' : 'client.schedules.create')}
                         </Button>
                     </div>
                 </Form>

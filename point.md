@@ -209,3 +209,6 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 47. **Rilis 1.2.1**: padding `.btn-xs`/`.btn-sm` admin dikembalikan ke AdminLTE
     (hanya radius yang diubah), versi theme.json naik ke 1.2.1, README diarahkan
     ke 1.2.1, lalu tag + arsip rilis dibuat dari commit ini.
+48. **Terjemahan client lanjutan**: files, databases, schedules, backups,
+    network, startup, dan users memakai `client.*`; `client.common.*` diperluas;
+    pesan validasi Formik ikut diterjemahkan.

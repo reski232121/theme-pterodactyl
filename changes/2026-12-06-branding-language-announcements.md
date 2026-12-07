@@ -197,3 +197,26 @@ Enam fitur yang disetujui, tanpa Blueprint dan tanpa framework addon eksternal.
   topbar baru, kartu metrik + pill status di dashboard, konsol dengan kartu
   statistik ber-token, admin (kartu/sidebar/tombol) dan login gelap, serta
   terjemahan client (`client.*`) dan deskripsi activity log yang sudah diterjemahkan.
+
+## Terjemahan client: berkas, basis data, jadwal, cadangan, jaringan, startup, pengguna
+
+Tujuh halaman server yang masih berbahasa Inggris sekarang memakai namespace
+`client.*` yang sama seperti shell, dashboard, dan konsol:
+
+- `client.files.*`: manajer berkas (judul, direktori kosong, direktori terlalu
+  besar, unggah/seret-lepas, dialog unggahan, ganti nama/pindah/izin/salin/
+  arsip/unduh/hapus, aksi massal, editor berkas dan `.pteroignore`).
+- `client.databases.*` dan `client.network.*`: daftar basis data, pembuatan,
+  detail koneksi, rotasi kata sandi, alokasi jaringan dan catatan.
+- `client.schedules.*`: daftar dan detail jadwal, cron, contoh cheatsheet,
+  serta seluruh dialog tugas (aksi, payload, jeda waktu).
+- `client.backups.*`: daftar cadangan, pembuatan, kunci, pemulihan, unduhan,
+  dan penghapusan.
+- `client.startup.*` dan `client.users.*`: pengaturan startup, variabel egg,
+  daftar pengguna tambahan, undangan, dan izin akses.
+- `client.common.*` ditambah `cancel`, `create`, `update`, `edit`, `delete`,
+  `close`, `continue`, dan `error` agar dialog tidak lagi mencampur bahasa.
+
+Pesan validasi Formik ikut diterjemahkan (schema dipindah ke dalam komponen
+supaya bisa memakai `t`). Label "home"/"container" pada breadcrumb berkas
+dibiarkan karena itu nama path, bukan teks antarmuka.

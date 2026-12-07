@@ -20,26 +20,15 @@ import { ServerContext } from '@/state/server';
 import tw from 'twin.macro';
 import ConfirmationModal from '@/components/elements/ConfirmationModal';
 import Icon from '@/components/elements/Icon';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
     schedule: Schedule;
     task: Task;
 }
 
-const getActionDetails = (action: string): [string, any] => {
-    switch (action) {
-        case 'command':
-            return ['Send Command', faCode];
-        case 'power':
-            return ['Send Power Action', faToggleOn];
-        case 'backup':
-            return ['Create Backup', faFileArchive];
-        default:
-            return ['Unknown Action', faCode];
-    }
-};
-
 export default ({ schedule, task }: Props) => {
+    const { t } = useTranslation('strings');
     const uuid = ServerContext.useStoreState((state) => state.server.data!.uuid);
     const { clearFlashes, addError } = useFlash();
     const [visible, setVisible] = useState(false);
@@ -64,7 +53,14 @@ export default ({ schedule, task }: Props) => {
             });
     };
 
-    const [title, icon] = getActionDetails(task.action);
+    const actionTitles: Record<string, string> = {
+        command: t('client.schedules.send_command'),
+        power: t('client.schedules.send_power'),
+        backup: t('client.schedules.create_backup_action'),
+    };
+    const actionIcons: Record<string, any> = { command: faCode, power: faToggleOn, backup: faFileArchive };
+    const title = actionTitles[task.action] || t('client.schedules.unknown_action');
+    const icon = actionIcons[task.action] || faCode;
 
     return (
         <div css={tw`sm:flex items-center p-3 sm:p-6 border-b border-neutral-800`}>
@@ -76,13 +72,13 @@ export default ({ schedule, task }: Props) => {
                 onModalDismissed={() => setIsEditing(false)}
             />
             <ConfirmationModal
-                title={'Confirm task deletion'}
-                buttonText={'Delete Task'}
+                title={t('client.schedules.task_delete_title')}
+                buttonText={t('client.schedules.task_delete')}
                 onConfirmed={onConfirmDeletion}
                 visible={visible}
                 onModalDismissed={() => setVisible(false)}
             >
-                Are you sure you want to delete this task? This action cannot be undone.
+                {t('client.schedules.task_delete_body')}
             </ConfirmationModal>
             <FontAwesomeIcon icon={icon} css={tw`text-lg text-white hidden md:block`} />
             <div css={tw`flex-none sm:flex-1 w-full sm:w-auto overflow-x-auto`}>
@@ -90,7 +86,9 @@ export default ({ schedule, task }: Props) => {
                 {task.payload && (
                     <div css={tw`md:ml-6 mt-2`}>
                         {task.action === 'backup' && (
-                            <p css={tw`text-xs uppercase text-neutral-400 mb-1`}>Ignoring files & folders:</p>
+                            <p css={tw`text-xs uppercase text-neutral-400 mb-1`}>
+                                {t('client.schedules.task_ignored')}
+                            </p>
                         )}
                         <div
                             css={tw`font-mono bg-neutral-800 rounded py-1 px-2 text-sm w-auto inline-block whitespace-pre-wrap break-all`}
@@ -105,7 +103,7 @@ export default ({ schedule, task }: Props) => {
                     <div css={tw`mr-6`}>
                         <div css={tw`flex items-center px-2 py-1 bg-yellow-500 text-yellow-800 text-sm rounded-full`}>
                             <Icon icon={faArrowCircleDown} css={tw`w-3 h-3 mr-2`} />
-                            Continues on Failure
+                            {t('client.schedules.continues_on_failure')}
                         </div>
                     </div>
                 )}
@@ -113,14 +111,14 @@ export default ({ schedule, task }: Props) => {
                     <div css={tw`mr-6`}>
                         <div css={tw`flex items-center px-2 py-1 bg-neutral-500 text-sm rounded-full`}>
                             <Icon icon={faClock} css={tw`w-3 h-3 mr-2`} />
-                            {task.timeOffset}s later
+                            {t('client.schedules.offset_later', { seconds: task.timeOffset })}
                         </div>
                     </div>
                 )}
                 <Can action={'schedule.update'}>
                     <button
                         type={'button'}
-                        aria-label={'Edit scheduled task'}
+                        aria-label={t('client.schedules.edit_task')}
                         css={tw`block text-sm p-2 text-neutral-500 hover:text-neutral-100 transition-colors duration-150 mr-4 ml-auto sm:ml-0`}
                         onClick={() => setIsEditing(true)}
                     >
@@ -130,7 +128,7 @@ export default ({ schedule, task }: Props) => {
                 <Can action={'schedule.update'}>
                     <button
                         type={'button'}
-                        aria-label={'Delete scheduled task'}
+                        aria-label={t('client.schedules.delete_task')}
                         css={tw`block text-sm p-2 text-neutral-500 hover:text-red-600 transition-colors duration-150`}
                         onClick={() => setVisible(true)}
                     >

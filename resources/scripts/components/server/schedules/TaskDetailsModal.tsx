@@ -17,6 +17,7 @@ import Select from '@/components/elements/Select';
 import ModalContext from '@/context/ModalContext';
 import asModal from '@/hoc/asModal';
 import FormikSwitch from '@/components/elements/FormikSwitch';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
     schedule: Schedule;
@@ -31,21 +32,6 @@ interface Values {
     timeOffset: string;
     continueOnFailure: boolean;
 }
-
-const schema = object().shape({
-    action: string().required().oneOf(['command', 'power', 'backup']),
-    payload: string().when('action', {
-        is: (v) => v !== 'backup',
-        then: string().required('A task payload must be provided.'),
-        otherwise: string(),
-    }),
-    continueOnFailure: boolean(),
-    timeOffset: number()
-        .typeError('The time offset must be a valid number between 0 and 900.')
-        .required('A time offset value must be provided.')
-        .min(0, 'The time offset must be at least 0 seconds.')
-        .max(900, 'The time offset must be less than 900 seconds.'),
-});
 
 const ActionListener = () => {
     const [{ value }, { initialValue: initialAction }] = useField<string>('action');
@@ -65,6 +51,21 @@ const ActionListener = () => {
 };
 
 const TaskDetailsModal = ({ schedule, task }: Props) => {
+    const { t } = useTranslation('strings');
+    const schema = object().shape({
+        action: string().required().oneOf(['command', 'power', 'backup']),
+        payload: string().when('action', {
+            is: (v) => v !== 'backup',
+            then: string().required(t('client.schedules.payload_required')),
+            otherwise: string(),
+        }),
+        continueOnFailure: boolean(),
+        timeOffset: number()
+            .typeError(t('client.schedules.offset_invalid'))
+            .required(t('client.schedules.offset_required'))
+            .min(0, t('client.schedules.offset_min'))
+            .max(900, t('client.schedules.offset_max')),
+    });
     const { dismiss } = useContext(ModalContext);
     const { clearFlashes, addError } = useFlash();
 
@@ -83,7 +84,7 @@ const TaskDetailsModal = ({ schedule, task }: Props) => {
         if (backupLimit === 0 && values.action === 'backup') {
             setSubmitting(false);
             addError({
-                message: "A backup task cannot be created when the server's backup limit is set to 0.",
+                message: t('client.schedules.backup_limit_zero'),
                 key: 'schedule:task',
             });
         } else {
@@ -119,57 +120,55 @@ const TaskDetailsModal = ({ schedule, task }: Props) => {
             {({ isSubmitting, values }) => (
                 <Form css={tw`m-0`}>
                     <FlashMessageRender byKey={'schedule:task'} css={tw`mb-4`} />
-                    <h2 css={tw`text-2xl mb-6`}>{task ? 'Edit Task' : 'Create Task'}</h2>
+                    <h2 css={tw`text-2xl mb-6`}>
+                        {t(task ? 'client.schedules.edit_task_title' : 'client.schedules.create_task_title')}
+                    </h2>
                     <div css={tw`flex`}>
                         <div css={tw`mr-2 w-1/3`}>
-                            <Label>Action</Label>
+                            <Label>{t('client.schedules.action')}</Label>
                             <ActionListener />
                             <FormikFieldWrapper name={'action'}>
                                 <FormikField as={Select} name={'action'}>
-                                    <option value={'command'}>Send command</option>
-                                    <option value={'power'}>Send power action</option>
-                                    <option value={'backup'}>Create backup</option>
+                                    <option value={'command'}>{t('client.schedules.action_command')}</option>
+                                    <option value={'power'}>{t('client.schedules.action_power')}</option>
+                                    <option value={'backup'}>{t('client.schedules.action_backup')}</option>
                                 </FormikField>
                             </FormikFieldWrapper>
                         </div>
                         <div css={tw`flex-1 ml-6`}>
                             <Field
                                 name={'timeOffset'}
-                                label={'Time offset (in seconds)'}
-                                description={
-                                    'The amount of time to wait after the previous task executes before running this one. If this is the first task on a schedule this will not be applied.'
-                                }
+                                label={t('client.schedules.offset')}
+                                description={t('client.schedules.offset_description')}
                             />
                         </div>
                     </div>
                     <div css={tw`mt-6`}>
                         {values.action === 'command' ? (
                             <div>
-                                <Label>Payload</Label>
+                                <Label>{t('client.schedules.payload')}</Label>
                                 <FormikFieldWrapper name={'payload'}>
                                     <FormikField as={Textarea} name={'payload'} rows={6} />
                                 </FormikFieldWrapper>
                             </div>
                         ) : values.action === 'power' ? (
                             <div>
-                                <Label>Payload</Label>
+                                <Label>{t('client.schedules.payload')}</Label>
                                 <FormikFieldWrapper name={'payload'}>
                                     <FormikField as={Select} name={'payload'}>
-                                        <option value={'start'}>Start the server</option>
-                                        <option value={'restart'}>Restart the server</option>
-                                        <option value={'stop'}>Stop the server</option>
-                                        <option value={'kill'}>Terminate the server</option>
+                                        <option value={'start'}>{t('client.schedules.power_start')}</option>
+                                        <option value={'restart'}>{t('client.schedules.power_restart')}</option>
+                                        <option value={'stop'}>{t('client.schedules.power_stop')}</option>
+                                        <option value={'kill'}>{t('client.schedules.power_kill')}</option>
                                     </FormikField>
                                 </FormikFieldWrapper>
                             </div>
                         ) : (
                             <div>
-                                <Label>Ignored Files</Label>
+                                <Label>{t('client.schedules.ignored_files')}</Label>
                                 <FormikFieldWrapper
                                     name={'payload'}
-                                    description={
-                                        'Optional. Include the files and folders to be excluded in this backup. By default, the contents of your .pteroignore file will be used. If you have reached your backup limit, the oldest backup will be rotated.'
-                                    }
+                                    description={t('client.schedules.ignored_description')}
                                 >
                                     <FormikField as={Textarea} name={'payload'} rows={6} />
                                 </FormikFieldWrapper>
@@ -179,13 +178,13 @@ const TaskDetailsModal = ({ schedule, task }: Props) => {
                     <div css={tw`mt-6 bg-neutral-700 border border-neutral-800 shadow-inner p-4 rounded`}>
                         <FormikSwitch
                             name={'continueOnFailure'}
-                            description={'Future tasks will be run when this task fails.'}
-                            label={'Continue on Failure'}
+                            description={t('client.schedules.continue_description')}
+                            label={t('client.schedules.continue_on_failure')}
                         />
                     </div>
                     <div css={tw`flex justify-end mt-6`}>
                         <Button type={'submit'} disabled={isSubmitting}>
-                            {task ? 'Save Changes' : 'Create Task'}
+                            {t(task ? 'client.schedules.save_changes' : 'client.schedules.create_task')}
                         </Button>
                     </div>
                 </Form>
