@@ -228,3 +228,5 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     `1.2.1`.
 
 52. **Fix checkbox announcement**: checkbox “Show this announcement” tidak menampilkan centang karena struktur markup tidak cocok dengan CSS checkbox kustom (input di dalam label, sedangkan selector mengharapkan input + label saudara). Diubah ke struktur `checkbox checkbox-primary` dengan input lalu label (index + view). Versi tetap 1.2.1.
+
+53. **Segarkan arsip 1.2.1 (ketiga)**: tag `1.2.1` dipindah (fast-forward) ke `2a110501a` (fix checkbox announcement); workflow `Release` (run `47802540750`) sukses dan menimpa `panel.tar.gz`/`panel.zip` di rilis. Versi tetap `1.2.1`.
