@@ -222,3 +222,7 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
     siap. `i18n.ts` sekarang memuat `ns: ['strings']` + `defaultNS`, dan
     `index.tsx` menunggu `i18n.init()` sebelum render. tsc, lint, jest, dan
     build lulus.
+51. **Segarkan arsip 1.2.1 (kedua)**: tag `1.2.1` dipindah (fast-forward)
+    ke `983c469d1` (fix i18n); workflow `Release` (run `47798059291`)
+    sukses dan menimpa `panel.tar.gz`/`panel.zip` di rilis. Versi tetap
+    `1.2.1`.
