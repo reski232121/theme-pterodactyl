@@ -14,7 +14,10 @@ return new class () extends Migration {
         Schema::create('announcement_dismissals', function (Blueprint $table) {
             $table->id();
             $table->foreignId('announcement_id')->constrained('announcements')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            // Pterodactyl's users.id is a plain unsigned integer, not a bigint,
+            // so a foreignId column here would fail MySQL's errno 150 check.
+            $table->unsignedInteger('user_id');
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
             $table->timestamps();
 
             $table->unique(['announcement_id', 'user_id']);
