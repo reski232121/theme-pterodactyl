@@ -34,7 +34,7 @@ export default ({ subuser }: Props) => {
                     <FontAwesomeIcon
                         icon={subuser.twoFactorEnabled ? faUserLock : faUnlockAlt}
                         fixedWidth
-                        css={!subuser.twoFactorEnabled ? tw`text-red-400` : undefined}
+                        css={!subuser.twoFactorEnabled ? tw`text-state-danger` : undefined}
                     />
                     &nbsp;
                 </p>

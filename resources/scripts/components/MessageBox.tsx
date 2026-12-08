@@ -13,13 +13,13 @@ interface Props {
 const styling = (type?: FlashMessageType): TwStyle | string => {
     switch (type) {
         case 'error':
-            return tw`bg-red-600 border-red-800`;
+            return tw`bg-state-danger/20 border-state-danger/40 text-state-danger`;
         case 'info':
-            return tw`bg-primary-600 border-primary-800`;
+            return tw`bg-primary-500/20 border-primary-500/40 text-primary-300`;
         case 'success':
-            return tw`bg-green-600 border-green-800`;
+            return tw`bg-state-success/20 border-state-success/40 text-state-success`;
         case 'warning':
-            return tw`bg-yellow-600 border-yellow-800`;
+            return tw`bg-state-warning/20 border-state-warning/40 text-state-warning`;
         default:
             return '';
     }
@@ -28,20 +28,20 @@ const styling = (type?: FlashMessageType): TwStyle | string => {
 const getBackground = (type?: FlashMessageType): TwStyle | string => {
     switch (type) {
         case 'error':
-            return tw`bg-red-500`;
+            return tw`bg-state-danger text-neutral-950`;
         case 'info':
-            return tw`bg-primary-500`;
+            return tw`bg-primary-500 text-neutral-950`;
         case 'success':
-            return tw`bg-green-500`;
+            return tw`bg-state-success text-neutral-950`;
         case 'warning':
-            return tw`bg-yellow-500`;
+            return tw`bg-state-warning text-neutral-950`;
         default:
             return '';
     }
 };
 
 const Container = styled.div<{ $type?: FlashMessageType }>`
-    ${tw`p-2 border items-center leading-normal rounded flex w-full text-sm text-white`};
+    ${tw`p-2 border items-center leading-normal rounded-lg flex w-full text-sm text-neutral-100`};
     ${(props) => styling(props.$type)};
 `;
 Container.displayName = 'MessageBox.Container';

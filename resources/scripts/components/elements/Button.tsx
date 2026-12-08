@@ -36,17 +36,17 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
     ${(props) =>
         props.color === 'green' &&
         css<Props>`
-            ${tw`border-green-600 bg-green-500 text-green-50`};
+            ${tw`border-state-success/40 bg-state-success/20 text-state-success`};
 
             &:hover:not(:disabled) {
-                ${tw`bg-green-600 border-green-700`};
+                ${tw`bg-state-success/25 border-state-success/60`};
             }
 
             ${(props) =>
                 props.isSecondary &&
                 css`
                     &:active:not(:disabled) {
-                        ${tw`bg-green-600 border-green-700`};
+                        ${tw`bg-state-success/25 border-state-success/60`};
                     }
                 `};
         `};
@@ -54,17 +54,17 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
     ${(props) =>
         props.color === 'red' &&
         css<Props>`
-            ${tw`border-red-600 bg-red-500 text-red-50`};
+            ${tw`border-state-danger/40 bg-state-danger/20 text-state-danger`};
 
             &:hover:not(:disabled) {
-                ${tw`bg-red-600 border-red-700`};
+                ${tw`bg-state-danger/25 border-state-danger/60`};
             }
 
             ${(props) =>
                 props.isSecondary &&
                 css`
                     &:active:not(:disabled) {
-                        ${tw`bg-red-600 border-red-700`};
+                        ${tw`bg-state-danger/25 border-state-danger/60`};
                     }
                 `};
         `};
@@ -81,9 +81,9 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
 
             &:hover:not(:disabled) {
                 ${tw`border-neutral-500 text-neutral-100`};
-                ${(props) => props.color === 'red' && tw`bg-red-500 border-red-600 text-red-50`};
-                ${(props) => props.color === 'primary' && tw`bg-primary-500 border-primary-600 text-primary-50`};
-                ${(props) => props.color === 'green' && tw`bg-green-500 border-green-600 text-green-50`};
+                ${(props) => props.color === 'red' && tw`bg-state-danger/20 border-state-danger/50 text-state-danger`};
+                ${(props) => props.color === 'primary' && tw`bg-primary-600 border-primary-500 text-white`};
+                ${(props) => props.color === 'green' && tw`bg-state-success/20 border-state-success/50 text-state-success`};
             }
         `};
 

@@ -97,8 +97,8 @@ export default () => {
                         <CSSTransition classNames={'fade'} timeout={150} appear in>
                             <div>
                                 {files.length > 250 && (
-                                    <div css={tw`rounded bg-yellow-400 mb-px p-3`}>
-                                        <p css={tw`text-yellow-900 text-sm text-center`}>
+                                    <div css={tw`rounded-lg bg-state-warning/20 border border-state-warning/40 mb-px p-3`}>
+                                        <p css={tw`text-state-warning text-sm text-center`}>
                                             {t('client.files.too_large')}
                                         </p>
                                     </div>

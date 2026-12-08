@@ -1,8 +1,8 @@
 .checkbox_input {
-    @apply w-4 h-4 rounded-sm border-neutral-500 bg-neutral-600 text-primary-500;
+    @apply w-4 h-4 rounded-sm border-neutral-600 bg-neutral-700 text-primary-500;
 
     &:focus, &:active {
-        @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-neutral-700;
+        @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-neutral-800;
     }
 
     &.indeterminate:checked {
@@ -13,10 +13,19 @@
 
 .text_input {
     @apply transition-shadow duration-75;
-    @apply w-full bg-neutral-800 rounded px-4 py-2 outline-none border-0;
+    @apply w-full bg-neutral-800 rounded-lg px-4 py-2 outline-none text-neutral-100;
+    @apply border border-white/10;
+
+    &:hover:not(:disabled) {
+        @apply border-white/20;
+    }
 
     &:focus, &:active {
-        @apply ring-4 ring-blue-300 ring-opacity-75;
+        @apply border-primary-500/60 ring-2 ring-primary-500/40;
+    }
+
+    &:disabled {
+        @apply bg-neutral-900 text-neutral-500;
     }
 
     &.loose {

@@ -37,7 +37,9 @@ const ActivePill = ({ active }: { active: boolean }) => {
         <span
             css={[
                 tw`rounded-full px-2 py-px text-xs ml-4 uppercase`,
-                active ? tw`bg-green-600 text-green-100` : tw`bg-red-600 text-red-100`,
+                active
+                    ? tw`bg-state-success/20 text-state-success border border-state-success/40`
+                    : tw`bg-state-danger/20 text-state-danger border border-state-danger/40`,
             ]}
         >
             {t(active ? 'client.schedules.active' : 'client.schedules.inactive')}

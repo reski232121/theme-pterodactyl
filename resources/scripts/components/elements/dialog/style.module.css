@@ -3,12 +3,12 @@
 }
 
 .panel {
-    @apply relative bg-gray-600 rounded max-w-xl w-full mx-auto shadow-lg text-left;
-    @apply ring-4 ring-gray-800 ring-opacity-80;
+    @apply relative bg-neutral-800 rounded-xl max-w-xl w-full mx-auto shadow-lg text-left;
+    @apply border border-white/10 ring-1 ring-black/40;
 }
 
 .title {
-    @apply font-header text-xl font-medium mb-2 text-gray-50 pr-4;
+    @apply font-header text-xl font-medium mb-2 text-neutral-50 pr-4;
 }
 
 .close_icon {
@@ -16,21 +16,21 @@
 }
 
 .dialog_icon {
-    @apply flex items-center justify-center w-10 h-10 rounded-full mr-4;
+    @apply flex items-center justify-center w-10 h-10 rounded-full mr-4 bg-white/5;
 
     &.danger {
-        @apply bg-red-500 text-red-50;
+        @apply bg-state-danger/15 text-state-danger;
     }
 
     &.warning {
-        @apply bg-yellow-600 text-yellow-50;
+        @apply bg-state-warning/15 text-state-warning;
     }
 
     &.success {
-        @apply bg-green-600 text-green-50;
+        @apply bg-state-success/15 text-state-success;
     }
 
     &.info {
-        @apply bg-primary-500 text-primary-50;
+        @apply bg-primary-500/15 text-primary-300;
     }
 }

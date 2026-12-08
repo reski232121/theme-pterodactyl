@@ -141,7 +141,7 @@ export default ({ backup }: Props) => {
                     <label htmlFor={'restore_truncate'} css={tw`text-base flex items-center cursor-pointer`}>
                         <Input
                             type={'checkbox'}
-                            css={tw`text-red-500! w-5! h-5! mr-2`}
+                            css={tw`text-state-danger! w-5! h-5! mr-2`}
                             id={'restore_truncate'}
                             value={'true'}
                             checked={truncate}

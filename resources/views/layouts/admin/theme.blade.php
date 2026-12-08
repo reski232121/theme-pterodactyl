@@ -335,4 +335,250 @@
     body.skin-blue .progress-bar {
         background-color: {{ $color('primary.600', '#0891b2') }};
     }
+
+    /* Alerts and badges
+       The legacy pterodactyl.css ships saturated alert blocks with !important,
+       so the theme layer has to answer with the same weight to keep one palette. */
+    body.skin-blue .alert {
+        border-radius: 10px;
+        border-width: 1px;
+        border-style: solid;
+        color: {{ $color('text.main', '#e8f0f5') }} !important;
+        background: transparent !important;
+    }
+
+    body.skin-blue .alert-danger {
+        background-color: {{ $tint($state['danger'], 0.14) }} !important;
+        border-color: {{ $tint($state['danger'], 0.4) }} !important;
+    }
+
+    body.skin-blue .alert-info {
+        background-color: {{ $tint($state['info'], 0.14) }} !important;
+        border-color: {{ $tint($state['info'], 0.4) }} !important;
+    }
+
+    body.skin-blue .alert-success {
+        background-color: {{ $tint($state['success'], 0.14) }} !important;
+        border-color: {{ $tint($state['success'], 0.4) }} !important;
+    }
+
+    body.skin-blue .alert-warning {
+        background-color: {{ $tint($state['warning'], 0.14) }} !important;
+        border-color: {{ $tint($state['warning'], 0.4) }} !important;
+    }
+
+    body.skin-blue .label-default {
+        background-color: {{ $tint($color('text.muted', '#94a3b8'), 0.15) }} !important;
+        color: {{ $color('text.main', '#e8f0f5') }} !important;
+    }
+
+    body.skin-blue .label-success {
+        background-color: {{ $tint($state['success'], 0.16) }} !important;
+        color: {{ $state['success'] }} !important;
+    }
+
+    body.skin-blue .label-danger {
+        background-color: {{ $tint($state['danger'], 0.16) }} !important;
+        color: {{ $state['danger'] }} !important;
+    }
+
+    body.skin-blue .label-warning {
+        background-color: {{ $tint($state['warning'], 0.16) }} !important;
+        color: {{ $state['warning'] }} !important;
+    }
+
+    body.skin-blue .label-info {
+        background-color: {{ $tint($state['info'], 0.16) }} !important;
+        color: {{ $state['info'] }} !important;
+    }
+
+    body.skin-blue .label-primary {
+        background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.16) }} !important;
+        color: {{ $color('primary.300', '#67e8f9') }} !important;
+    }
+
+    /* Select2
+       The vendored select2 skin draws a light results list, which broke the dark
+       panel on every page that uses a searchable select. */
+    body.skin-blue .select2-container--default .select2-selection--single,
+    body.skin-blue .select2-container--default .select2-selection--multiple {
+        background-color: {{ $color('surface.700', '#101418') }};
+        border: 1px solid {{ $color('surface.900', '#0a0d11') }};
+        border-radius: 8px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .select2-container--default .select2-selection--single .select2-selection__rendered,
+    body.skin-blue .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.16) }};
+        border: 1px solid {{ $tint($color('primary.500', '#06b6d4'), 0.4) }};
+        border-radius: 6px;
+    }
+
+    body.skin-blue .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-color: {{ $color('text.muted', '#94a3b8') }} transparent transparent transparent;
+    }
+
+    body.skin-blue .select2-dropdown {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    body.skin-blue .select2-results__option {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .select2-container--default .select2-results__option[aria-selected=true],
+    body.skin-blue .select2-container--default .select2-results__option[aria-selected=true]:hover {
+        background-color: {{ $color('surface.700', '#101418') }};
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.18) }};
+        color: {{ $color('primary.200', '#a5f3fc') }};
+    }
+
+    body.skin-blue .select2-container--default .select2-search--dropdown .select2-search__field,
+    body.skin-blue .select2-container--default .select2-search--inline .select2-search__field {
+        background-color: {{ $color('surface.700', '#101418') }};
+        border: 1px solid {{ $color('surface.900', '#0a0d11') }};
+        border-radius: 6px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    /* Dropdown menus (user menu, mass actions, file options) */
+    body.skin-blue .dropdown-menu {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 10px;
+        box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .dropdown-menu > li > a {
+        color: {{ $color('text.main', '#e8f0f5') }};
+        border-radius: 6px;
+    }
+
+    body.skin-blue .dropdown-menu > li > a:hover,
+    body.skin-blue .dropdown-menu > li > a:focus {
+        background-color: {{ $color('surface.700', '#101418') }};
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .dropdown-menu > .divider {
+        background-color: var(--color-border, rgba(255, 255, 255, 0.06));
+    }
+
+    /* Checkboxes and radios, including the AdminLTE ::before/::after pair. */
+    body.skin-blue .checkbox label::before,
+    body.skin-blue .radio label::before {
+        background-color: {{ $color('surface.700', '#101418') }};
+        border-color: {{ $color('surface.900', '#0a0d11') }};
+    }
+
+    body.skin-blue .checkbox label::after {
+        color: {{ $color('primary.300', '#67e8f9') }};
+    }
+
+    body.skin-blue .radio label::after {
+        background-color: {{ $color('primary.400', '#22d3ee') }};
+    }
+
+    body.skin-blue .checkbox-primary input[type="checkbox"]:checked + label::before,
+    body.skin-blue .radio-primary input[type="radio"]:checked + label::before {
+        background-color: {{ $color('primary.600', '#0891b2') }};
+        border-color: {{ $color('primary.600', '#0891b2') }};
+    }
+
+    body.skin-blue input[type="checkbox"],
+    body.skin-blue input[type="radio"] {
+        accent-color: {{ $color('primary.500', '#06b6d4') }};
+    }
+
+    /* Callouts and wells still carried the old slate palette. */
+    body.skin-blue .callout {
+        background-color: {{ $tint($color('text.muted', '#94a3b8'), 0.1) }};
+        border-radius: 10px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .callout.callout-info.callout-slim,
+    body.skin-blue .callout.callout-danger.callout-slim,
+    body.skin-blue .callout.callout-warning.callout-slim,
+    body.skin-blue .callout.callout-success.callout-slim,
+    body.skin-blue .callout.callout-default.callout-slim {
+        background: transparent !important;
+        color: {{ $color('text.muted', '#94a3b8') }} !important;
+        border-radius: 10px;
+    }
+
+    body.skin-blue .callout.callout-info.callout-slim {
+        border-color: {{ $tint($state['info'], 0.4) }} !important;
+    }
+
+    body.skin-blue .callout.callout-danger.callout-slim {
+        border-color: {{ $tint($state['danger'], 0.4) }} !important;
+    }
+
+    body.skin-blue .callout.callout-warning.callout-slim {
+        border-color: {{ $tint($state['warning'], 0.4) }} !important;
+    }
+
+    body.skin-blue .callout.callout-success.callout-slim {
+        border-color: {{ $tint($state['success'], 0.4) }} !important;
+    }
+
+    body.skin-blue .well,
+    body.skin-blue pre,
+    body.skin-blue code {
+        background-color: {{ $color('surface.700', '#101418') }};
+        border-color: {{ $color('surface.900', '#0a0d11') }};
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .text-green {
+        color: {{ $state['success'] }} !important;
+    }
+
+    body.skin-blue .text-danger {
+        color: {{ $state['danger'] }} !important;
+    }
+
+    body.skin-blue .btn.active,
+    body.skin-blue .btn.active.focus {
+        background-color: {{ $color('primary.700', '#0e7490') }};
+        border-color: {{ $color('primary.700', '#0e7490') }};
+        color: #ffffff;
+    }
+
+    /* Sweetalert dialogs are appended to <body>, outside .wrapper. */
+    body.skin-blue .sweet-alert {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 12px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .sweet-alert h2,
+    body.skin-blue .sweet-alert p {
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .sweet-alert .sa-icon.sa-warning {
+        border-color: {{ $state['warning'] }};
+    }
+
+    body.skin-blue .sweet-alert .sa-icon.sa-warning .sa-body,
+    body.skin-blue .sweet-alert .sa-icon.sa-warning .sa-dot {
+        background-color: {{ $state['warning'] }};
+    }
 </style>

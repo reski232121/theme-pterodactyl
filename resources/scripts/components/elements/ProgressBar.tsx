@@ -6,10 +6,10 @@ import { CSSTransition } from 'react-transition-group';
 import tw from 'twin.macro';
 
 const BarFill = styled.div<{ style?: { top?: string } }>`
-    ${tw`h-full bg-red-600`};
+    ${tw`h-full bg-primary-500`};
     transition: 250ms ease-in-out;
     margin-top: 0 !important;
-    box-shadow: 0 -2px 10px 2px hsl(9.090909090909092, 98.29787234042554%, 53.92156862745098%);
+    box-shadow: 0 -2px 10px 2px color-mix(in srgb, var(--color-accent, #06b6d4) 60%, transparent);
     position: fixed;
     top: 3.5rem;
     height: 2px;

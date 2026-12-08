@@ -55,7 +55,7 @@ export default ({ backup, className }: Props) => {
                 <div css={tw`mr-4`}>
                     {backup.completedAt !== null ? (
                         backup.isLocked ? (
-                            <FontAwesomeIcon icon={faLock} css={tw`text-yellow-500`} />
+                            <FontAwesomeIcon icon={faLock} css={tw`text-state-warning`} />
                         ) : (
                             <FontAwesomeIcon icon={faArchive} css={tw`text-neutral-300`} />
                         )
@@ -67,7 +67,7 @@ export default ({ backup, className }: Props) => {
                     <div css={tw`flex items-center text-sm mb-1`}>
                         {backup.completedAt !== null && !backup.isSuccessful && (
                             <span
-                                css={tw`bg-red-500 py-px px-2 rounded-full text-white text-xs uppercase border border-red-600 mr-2`}
+                                css={tw`bg-state-danger/20 py-px px-2 rounded-full text-state-danger text-xs uppercase border border-state-danger/40 mr-2`}
                             >
                                 {t('client.backups.failed')}
                             </span>
