@@ -2,6 +2,7 @@
 
 namespace Pterodactyl\Listeners;
 
+use Pterodactyl\Models\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 use Pterodactyl\Events\ActivityLogged;
@@ -28,6 +29,7 @@ class DiscordWebhookListener
         }
 
         $actor = $event->actor();
+        $actorName = $actor instanceof User ? $actor->email : 'System';
         $description = ActivityDescription::forLog($event->model);
 
         try {
@@ -39,7 +41,7 @@ class DiscordWebhookListener
                     'timestamp' => now()->toIso8601String(),
                     'fields' => [
                         ['name' => 'Event', 'value' => '`' . $event->model->event . '`', 'inline' => true],
-                        ['name' => 'Actor', 'value' => $actor?->email ?: 'System', 'inline' => true],
+                        ['name' => 'Actor', 'value' => $actorName, 'inline' => true],
                     ],
                 ]],
             ]);

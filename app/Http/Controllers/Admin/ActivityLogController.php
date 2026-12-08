@@ -46,9 +46,15 @@ class ActivityLogController extends Controller
 
             $this->query($filters)->chunk(500, function ($logs) use ($handle) {
                 foreach ($logs as $log) {
+                    /** @var ActivityLog $log */
+                    $actor = $log->actor;
+                    $actorName = $actor instanceof User
+                        ? $actor->email
+                        : ($log->apiKey ? 'API key #' . $log->api_key_id : 'System');
+
                     fputcsv($handle, [
                         optional($log->timestamp)->toIso8601String(),
-                        $log->actor?->email ?? ($log->apiKey ? 'API key #' . $log->api_key_id : 'System'),
+                        $actorName,
                         $log->event,
                         ActivityDescription::forLog($log),
                         $log->ip,
