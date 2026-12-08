@@ -39,6 +39,8 @@ class DetailsModificationService
                 'owner_id' => Arr::get($data, 'owner_id'),
                 'name' => Arr::get($data, 'name'),
                 'description' => Arr::get($data, 'description') ?? '',
+                'notes' => Arr::get($data, 'notes'),
+                'tags' => $this->tags(Arr::get($data, 'tags')),
             ])->saveOrFail();
 
             // If the owner_id value is changed we need to revoke any tokens that exist for the server
@@ -50,5 +52,15 @@ class DetailsModificationService
 
             return $server;
         });
+    }
+
+    /**
+     * Accept a comma separated tag string and store a clean JSON array.
+     */
+    private function tags(?string $value): array
+    {
+        $tags = array_map('trim', explode(',', (string) $value));
+
+        return array_values(array_filter($tags, fn (string $tag) => $tag !== ''));
     }
 }

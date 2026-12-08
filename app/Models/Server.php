@@ -25,6 +25,9 @@ use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
  * @property int $node_id
  * @property string $name
  * @property string $description
+ * @property string|null $notes
+ * @property array|null $tags
+ * @property string|null $subdomain
  * @property string|null $status
  * @property bool $skip_scripts
  * @property int $owner_id
@@ -156,6 +159,9 @@ class Server extends Model implements Identifiable
         'name' => 'required|string|min:1|max:191',
         'node_id' => 'required|exists:nodes,id',
         'description' => 'string',
+        'notes' => 'nullable|string|max:2000',
+        'tags' => 'nullable|string|max:191',
+        'subdomain' => 'sometimes|nullable|string|max:191',
         'status' => 'nullable|string',
         'memory' => 'required|numeric|min:0',
         'swap' => 'required|numeric|min:-1',
@@ -194,6 +200,7 @@ class Server extends Model implements Identifiable
         'database_limit' => 'integer',
         'allocation_limit' => 'integer',
         'backup_limit' => 'integer',
+        'tags' => 'array',
         self::CREATED_AT => 'datetime',
         self::UPDATED_AT => 'datetime',
         'deleted_at' => 'datetime',

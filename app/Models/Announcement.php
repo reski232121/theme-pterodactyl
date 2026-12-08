@@ -3,6 +3,7 @@
 namespace Pterodactyl\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * An administrator announcement shown at the top of the panel.
@@ -59,5 +60,32 @@ class Announcement extends Model
             ->where(fn (Builder $query) => $query->whereNull('ends_at')->orWhere('ends_at', '>=', now()))
             ->orderByDesc('created_at')
             ->orderByDesc('id');
+    }
+
+    /**
+     * Visible announcements the given user has not dismissed yet. Guests keep
+     * the browser-only dismissal handled by the banner script.
+     */
+    public function scopeVisibleFor(Builder $builder, ?User $user = null): Builder
+    {
+        $builder = $this->scopeVisible($builder);
+
+        if ($user) {
+            $dismissed = AnnouncementDismissal::query()
+                ->where('user_id', $user->id)
+                ->pluck('announcement_id');
+
+            $builder->whereNotIn('id', $dismissed);
+        }
+
+        return $builder;
+    }
+
+    /**
+     * @return HasMany<AnnouncementDismissal, $this>
+     */
+    public function dismissals(): HasMany
+    {
+        return $this->hasMany(AnnouncementDismissal::class);
     }
 }

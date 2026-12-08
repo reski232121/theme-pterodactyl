@@ -1,6 +1,6 @@
 @php
     try {
-        $announcements = \Pterodactyl\Models\Announcement::query()->visible()->get();
+        $announcements = \Pterodactyl\Models\Announcement::query()->visibleFor(auth()->user())->get();
     } catch (\Throwable) {
         $announcements = collect();
     }
@@ -86,6 +86,9 @@
                 dismissed = [];
             }
 
+            var token = document.querySelector('meta[name="csrf-token"]');
+            var authenticated = !!(window.PterodactylUser && window.PterodactylUser.uuid);
+
             document.querySelectorAll('[data-zerosix-announcement]').forEach(function (node) {
                 var id = node.getAttribute('data-zerosix-announcement');
 
@@ -104,7 +107,20 @@
                     try {
                         window.localStorage.setItem(key, JSON.stringify(dismissed));
                     } catch (error) {
-                        // Storage may be unavailable; the banner simply comes back next page load.
+                        // Storage may be unavailable; the server still records it.
+                    }
+
+                    if (authenticated && token) {
+                        fetch('/announcements/' + id + '/dismiss', {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': token.getAttribute('content'),
+                                'Accept': 'application/json',
+                            },
+                            credentials: 'same-origin',
+                        }).catch(function () {
+                            // A guest or offline tab keeps the local dismissal only.
+                        });
                     }
                 });
             });

@@ -102,6 +102,7 @@ return [
         'sign_out' => 'Keluar',
         'nav' => [
             'dashboard' => 'Dasbor',
+            'language' => 'Bahasa',
             'admin' => 'Admin',
             'account_settings' => 'Pengaturan Akun',
             'console' => 'Konsol',
@@ -127,6 +128,8 @@ return [
         ],
         'summary' => [
             'overview' => 'Ringkasan server',
+            'usage_title' => 'Penggunaan server langsung',
+            'live' => 'Langsung',
             'running' => '{{online}} dari {{sampled}} server terlihat berjalan',
             'visible' => 'Terlihat',
             'cpu' => 'CPU',

@@ -6,57 +6,44 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
     <style type="text/css" rel="stylesheet" media="all">
-        /* Media Queries */
         @media only screen and (max-width: 500px) {
-            .button {
-                width: 100% !important;
-            }
+            .button { width: 100% !important; }
         }
     </style>
 </head>
 
 <?php
+$brand = config('theme.brand', []);
+$brandName = $brand['name'] ?? config('app.name');
+$logoPath = $brand['logo'] ?? null;
+$accent = config('theme.colors.primary.600', '#0891b2');
+$surface = config('theme.colors.surface.900', '#0a0d11');
+$text = config('theme.colors.text.main', '#e8f0f5');
+$muted = config('theme.colors.text.muted', '#94a3b8');
 
 $style = [
-    /* Layout ------------------------------ */
-
-    'body' => 'margin: 0; padding: 0; width: 100%; background-color: #F2F4F6;',
-    'email-wrapper' => 'width: 100%; margin: 0; padding: 0; background-color: #F2F4F6;',
-
-    /* Masthead ----------------------- */
-
+    'body' => 'margin: 0; padding: 0; width: 100%; background-color: #f2f4f6;',
+    'email-wrapper' => 'width: 100%; margin: 0; padding: 0; background-color: #f2f4f6;',
     'email-masthead' => 'padding: 25px 0; text-align: center;',
-    'email-masthead_name' => 'font-size: 16px; font-weight: bold; color: #2F3133; text-decoration: none; text-shadow: 0 1px 0 white;',
-
-    'email-body' => 'width: 100%; margin: 0; padding: 0; border-top: 1px solid #EDEFF2; border-bottom: 1px solid #EDEFF2; background-color: #FFF;',
+    'email-masthead_name' => 'font-size: 16px; font-weight: bold; color: #2f3133; text-decoration: none;',
+    'email-body' => 'width: 100%; margin: 0; padding: 0; border-top: 1px solid #edeff2; border-bottom: 1px solid #edeff2; background-color: #ffffff;',
     'email-body_inner' => 'width: auto; max-width: 570px; margin: 0 auto; padding: 0;',
     'email-body_cell' => 'padding: 35px;',
-
     'email-footer' => 'width: auto; max-width: 570px; margin: 0 auto; padding: 0; text-align: center;',
-    'email-footer_cell' => 'color: #AEAEAE; padding: 35px; text-align: center;',
-
-    /* Body ------------------------------ */
-
+    'email-footer_cell' => 'color: #aeaeae; padding: 35px; text-align: center;',
     'body_action' => 'width: 100%; margin: 30px auto; padding: 0; text-align: center;',
-    'body_sub' => 'margin-top: 25px; padding-top: 25px; border-top: 1px solid #EDEFF2;',
-
-    /* Type ------------------------------ */
-
-    'anchor' => 'color: #3869D4;',
-    'header-1' => 'margin-top: 0; color: #2F3133; font-size: 19px; font-weight: bold; text-align: left;',
-    'paragraph' => 'margin-top: 0; color: #74787E; font-size: 16px; line-height: 1.5em;',
-    'paragraph-sub' => 'margin-top: 0; color: #74787E; font-size: 12px; line-height: 1.5em;',
-    'paragraph-center' => 'text-align: center;',
-
-    /* Buttons ------------------------------ */
-
-    'button' => 'display: block; display: inline-block; width: 200px; min-height: 20px; padding: 10px;
-                 background-color: #3869D4; border-radius: 3px; color: #ffffff; font-size: 15px; line-height: 25px;
-                 text-align: center; text-decoration: none; -webkit-text-size-adjust: none;',
-
-    'button--green' => 'background-color: #22BC66;',
+    'body_sub' => 'margin-top: 25px; padding-top: 25px; border-top: 1px solid #edeff2;',
+    'anchor' => 'color: ' . $accent . ';',
+    'header-1' => 'margin-top: 0; color: #2f3133; font-size: 19px; font-weight: bold; text-align: left;',
+    'paragraph' => 'margin-top: 0; color: #74787e; font-size: 16px; line-height: 1.5em;',
+    'paragraph-sub' => 'margin-top: 0; color: #74787e; font-size: 12px; line-height: 1.5em;',
+    'button' => 'display: block; display: inline-block; width: 200px; min-height: 20px; padding: 10px;'
+        . ' background-color: ' . $accent . '; border-radius: 5px; color: #ffffff; font-size: 15px; line-height: 25px;'
+        . ' text-align: center; text-decoration: none; -webkit-text-size-adjust: none;',
+    'button--green' => 'background-color: #22bc66;',
     'button--red' => 'background-color: #dc4d2f;',
-    'button--blue' => 'background-color: #3869D4;',
+    'button--blue' => 'background-color: ' . $accent . ';',
+    'accent-bar' => 'height: 4px; width: 100%; background-color: ' . $accent . ';',
 ];
 ?>
 
@@ -67,11 +54,18 @@ $style = [
         <tr>
             <td style="{{ $style['email-wrapper'] }}" align="center">
                 <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="{{ $style['accent-bar'] }}"></td>
+                    </tr>
                     <!-- Logo -->
                     <tr>
                         <td style="{{ $style['email-masthead'] }}">
                             <a style="{{ $fontFamily }} {{ $style['email-masthead_name'] }}" href="{{ url('/') }}" target="_blank">
-                                {{ config('app.name') }}
+                                @if($logoPath)
+                                    <img src="{{ url($logoPath) }}" alt="{{ $brandName }}" style="max-height: 42px; width: auto;">
+                                @else
+                                    {{ $brandName }}
+                                @endif
                             </a>
                         </td>
                     </tr>
@@ -87,7 +81,7 @@ $style = [
                                             @if (! empty($greeting))
                                                 {{ $greeting }}
                                             @else
-                                                @if ($level == 'error')
+                                                @if (($level ?? null) == 'error')
                                                     Whoops!
                                                 @else
                                                     Hello!
@@ -96,7 +90,7 @@ $style = [
                                         </h1>
 
                                         <!-- Intro -->
-                                        @foreach ($introLines as $line)
+                                        @foreach ($introLines ?? [] as $line)
                                             <p style="{{ $style['paragraph'] }}">
                                                 {{ $line }}
                                             </p>
@@ -108,7 +102,7 @@ $style = [
                                                 <tr>
                                                     <td align="center">
                                                         <?php
-                                                            switch ($level) {
+                                                            switch ($level ?? '') {
                                                                 case 'success':
                                                                     $actionColor = 'button--green';
                                                                     break;
@@ -132,7 +126,7 @@ $style = [
                                         @endif
 
                                         <!-- Outro -->
-                                        @foreach ($outroLines as $line)
+                                        @foreach ($outroLines ?? [] as $line)
                                             <p style="{{ $style['paragraph'] }}">
                                                 {{ $line }}
                                             </p>
@@ -140,7 +134,7 @@ $style = [
 
                                         <!-- Salutation -->
                                         <p style="{{ $style['paragraph'] }}">
-                                            Regards,<br>{{ config('app.name') }}
+                                            Regards,<br>{{ $brandName }}
                                         </p>
 
                                         <!-- Sub Copy -->
@@ -176,7 +170,7 @@ $style = [
                                     <td style="{{ $fontFamily }} {{ $style['email-footer_cell'] }}">
                                         <p style="{{ $style['paragraph-sub'] }}">
                                             &copy; {{ date('Y') }}
-                                            <a style="{{ $style['anchor'] }}" href="{{ url('/') }}" target="_blank">{{ config('app.name') }}</a>.
+                                            <a style="{{ $style['anchor'] }}" href="{{ url('/') }}" target="_blank">{{ $brandName }}</a>.
                                             All rights reserved.
                                         </p>
                                     </td>

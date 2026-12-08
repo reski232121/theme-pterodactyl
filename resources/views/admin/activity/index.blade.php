@@ -22,10 +22,13 @@
                     <form action="{{ route('admin.activity') }}" method="GET" class="form-inline">
                         <input type="text" name="event" class="form-control input-sm" value="{{ $filters['event'] ?? '' }}" placeholder="Event, e.g. server:power">
                         <input type="text" name="actor" class="form-control input-sm" value="{{ $filters['actor'] ?? '' }}" placeholder="User email">
+                        <input type="date" name="from" class="form-control input-sm" value="{{ $filters['from'] ?? '' }}" title="From date">
+                        <input type="date" name="to" class="form-control input-sm" value="{{ $filters['to'] ?? '' }}" title="To date">
                         <button type="submit" class="btn btn-sm btn-default"><i class="fa fa-search"></i></button>
-                        @if(!empty($filters['event']) || !empty($filters['actor']))
+                        @if(!empty($filters['event']) || !empty($filters['actor']) || !empty($filters['from']) || !empty($filters['to']))
                             <a href="{{ route('admin.activity') }}" class="btn btn-sm btn-link">Clear</a>
                         @endif
+                        <a href="{{ route('admin.activity.export', array_filter(request()->only(['event', 'actor', 'from', 'to']))) }}" class="btn btn-sm btn-success"><i class="fa fa-download"></i> Export CSV</a>
                     </form>
                 </div>
             </div>

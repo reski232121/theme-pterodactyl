@@ -81,6 +81,7 @@ Route::group(['prefix' => 'announcements'], function () {
 | Endpoint: /admin/activity
 |
 */
+Route::get('/activity/export', [Admin\ActivityLogController::class, 'export'])->name('admin.activity.export');
 Route::get('/activity', [Admin\ActivityLogController::class, 'index'])->name('admin.activity');
 
 /*
@@ -95,12 +96,16 @@ Route::group(['prefix' => 'settings'], function () {
     Route::get('/', [Admin\Settings\IndexController::class, 'index'])->name('admin.settings');
     Route::get('/mail', [Admin\Settings\MailController::class, 'index'])->name('admin.settings.mail');
     Route::get('/advanced', [Admin\Settings\AdvancedController::class, 'index'])->name('admin.settings.advanced');
+    Route::get('/theme', [Admin\Settings\ThemeController::class, 'index'])->name('admin.settings.theme');
+    Route::get('/subdomains', [Admin\Settings\SubdomainController::class, 'index'])->name('admin.settings.subdomains');
 
     Route::post('/mail/test', [Admin\Settings\MailController::class, 'test'])->name('admin.settings.mail.test');
 
     Route::patch('/', [Admin\Settings\IndexController::class, 'update']);
     Route::patch('/mail', [Admin\Settings\MailController::class, 'update']);
     Route::patch('/advanced', [Admin\Settings\AdvancedController::class, 'update']);
+    Route::patch('/theme', [Admin\Settings\ThemeController::class, 'update']);
+    Route::patch('/subdomains', [Admin\Settings\SubdomainController::class, 'update']);
 });
 
 /*
@@ -145,6 +150,7 @@ Route::group(['prefix' => 'servers'], function () {
     });
 
     Route::get('/view/{server:id}/manage', [Admin\Servers\ServerViewController::class, 'manage'])->name('admin.servers.view.manage');
+    Route::get('/view/{server:id}/backup-schedule', [Admin\Servers\BackupScheduleController::class, 'index'])->name('admin.servers.view.backup-schedule');
     Route::get('/view/{server:id}/delete', [Admin\Servers\ServerViewController::class, 'delete'])->name('admin.servers.view.delete');
 
     Route::post('/new', [Admin\Servers\CreateServerController::class, 'store']);
@@ -156,6 +162,8 @@ Route::group(['prefix' => 'servers'], function () {
     Route::post('/view/{server:id}/manage/suspension', [Admin\ServersController::class, 'manageSuspension'])->name('admin.servers.view.manage.suspension');
     Route::post('/view/{server:id}/manage/reinstall', [Admin\ServersController::class, 'reinstallServer'])->name('admin.servers.view.manage.reinstall');
     Route::post('/view/{server:id}/manage/transfer', [Admin\Servers\ServerTransferController::class, 'transfer'])->name('admin.servers.view.manage.transfer');
+    Route::post('/view/{server:id}/backup-schedule', [Admin\Servers\BackupScheduleController::class, 'store'])->name('admin.servers.view.backup-schedule.store');
+    Route::delete('/view/{server:id}/backup-schedule/{schedule}', [Admin\Servers\BackupScheduleController::class, 'destroy'])->name('admin.servers.view.backup-schedule.delete');
     Route::post('/view/{server:id}/delete', [Admin\ServersController::class, 'delete']);
 
     Route::patch('/view/{server:id}/details', [Admin\ServersController::class, 'setDetails']);

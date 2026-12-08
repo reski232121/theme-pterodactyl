@@ -125,6 +125,9 @@ class UserController extends Controller
             ->setUserLevel(User::USER_LEVEL_ADMIN)
             ->handle($user, $request->normalize());
 
+        // The role is optional; an empty value restores full admin access.
+        $user->forceFill(['admin_role' => $request->input('admin_role') ?: null])->save();
+
         $this->alert->success(trans('admin/user.notices.account_updated'))->flash();
 
         return redirect()->route('admin.users.view', $user->id);

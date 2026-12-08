@@ -115,6 +115,20 @@
                         </div>
                     </div>
                 </div>
+                <div class="box">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Discord Notifications</h3>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label class="control-label">Discord webhook URL</label>
+                                <input type="url" class="form-control" name="webhook:discord_url" value="{{ old('webhook:discord_url', config('webhook.discord_url')) }}" placeholder="https://discord.com/api/webhooks/...">
+                                <p class="text-muted small">When set, server activity events are posted to this channel as embeds. Leave empty to disable. Events containing passwords, tokens or secrets are never sent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="box box-primary">
                     <div class="box-footer">
                         {{ csrf_field() }}

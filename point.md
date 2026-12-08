@@ -234,3 +234,5 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 54. **Screenshot README ZeroSix**: gambar hero dan tiga tangkapan layar di `README.md` (sebelumnya tautan imgur bertema Nook) diganti ke tangkapan layar ZeroSix yang disimpan di `.github/assets/screenshots/`. Versi tetap `1.2.1`, tidak ada perubahan kode.
 
 55. **Screenshot README diambil ulang**: tangkapan layar ZeroSix di `.github/assets/screenshots/` diambil ulang dari panel live setelah branding berganti dari "RyuCloud Hosting" ke "ZeroSix". Versi tetap `1.2.1`.
+
+56. **Batch addon 1.2.1**: user menyetujui 14 addon (1–7, 9, 10, 12–15). Ditambahkan theme override panel, language switcher navbar, dismiss announcement per user, halaman 404/500 bertema, favicon/theme-color, widget resource live dashboard, notes & tags server, email bertema, filter/export activity log, subdomain manager + Cloudflare opsional, backup scheduler UI, Discord webhook, dan granular admin role. Semua lewat migration/route terpisah; versi tetap `1.2.1`. Detail di `changes/2026-12-08-addons-v1.2.1.md`.

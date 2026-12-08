@@ -30,6 +30,17 @@ class SettingsServiceProvider extends ServiceProvider
         'pterodactyl:client_features:allocations:enabled',
         'pterodactyl:client_features:allocations:range_start',
         'pterodactyl:client_features:allocations:range_end',
+        'theme:brand:name',
+        'theme:brand:logo',
+        'theme:brand:favicon',
+        'theme:brand:login_background',
+        'theme:colors:primary:500',
+        'theme:colors:primary:600',
+        'subdomain:domain',
+        'subdomain:target',
+        'subdomain:cloudflare_token',
+        'subdomain:cloudflare_zone',
+        'webhook:discord_url',
     ];
 
     /**
@@ -52,6 +63,7 @@ class SettingsServiceProvider extends ServiceProvider
      */
     protected static array $encrypted = [
         'mail:mailers:smtp:password',
+        'subdomain:cloudflare_token',
     ];
 
     /**
@@ -84,7 +96,7 @@ class SettingsServiceProvider extends ServiceProvider
                 }
             }
 
-            switch (strtolower($value)) {
+            switch (is_string($value) ? strtolower($value) : $value) {
                 case 'true':
                 case '(true)':
                     $value = true;

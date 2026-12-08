@@ -57,6 +57,9 @@ class ServerTransformer extends BaseTransformer
             'identifier' => $server->uuidShort,
             'name' => $server->name,
             'description' => $server->description,
+            'notes' => $server->notes,
+            'tags' => $server->tags ?? [],
+            'subdomain' => $server->subdomain,
             'status' => $server->status,
             // This field is deprecated, please use "status".
             'suspended' => $server->isSuspended(),

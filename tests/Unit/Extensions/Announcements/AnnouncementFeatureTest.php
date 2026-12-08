@@ -34,9 +34,13 @@ class AnnouncementFeatureTest extends TestCase
     {
         $banner = $this->contents('resources/views/partials/announcements/banner.blade.php');
 
-        $this->assertStringContainsString('Announcement::query()->visible()', $banner);
+        $this->assertStringContainsString('Announcement::query()->visibleFor(auth()->user())', $banner);
         $this->assertStringContainsString('zerosix:announcements:dismissed', $banner);
         $this->assertStringContainsString('data-zerosix-announcement', $banner);
+        $this->assertStringContainsString("fetch('/announcements/' + id + '/dismiss'", $banner);
+
+        $routes = $this->contents('routes/base.php');
+        $this->assertStringContainsString('/announcements/{announcement}/dismiss', $routes);
 
         foreach (['resources/views/templates/base/core.blade.php', 'resources/views/templates/auth/core.blade.php'] as $template) {
             $this->assertStringContainsString("include('partials.announcements.banner')", $this->contents($template));

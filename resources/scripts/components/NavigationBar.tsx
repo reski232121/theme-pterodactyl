@@ -33,6 +33,12 @@ const RightNavigation = styled.div`
     }
 `;
 
+interface ExtendedWindow extends Window {
+    PterodactylUser?: {
+        language?: string;
+    };
+}
+
 const onTriggerNavButton = () => {
     const sidebar = document.getElementById('sidebar');
 
@@ -46,6 +52,7 @@ export default () => {
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
     const { t } = useTranslation('strings');
     const [isLoggingOut, setIsLoggingOut] = useState(false);
+    const [language, setLanguage] = useState((window as ExtendedWindow).PterodactylUser?.language || 'en');
     const location = useLocation();
     const [showSidebar, setShowSidebar] = useState(false);
 
@@ -56,6 +63,14 @@ export default () => {
         }
         setShowSidebar(false);
     }, [location.pathname]);
+
+    const onChangeLanguage = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = event.target.value;
+        setLanguage(value);
+        http.put('/api/client/account/language', { language: value }).finally(() => {
+            window.location.reload();
+        });
+    };
 
     const onTriggerLogout = () => {
         setIsLoggingOut(true);
@@ -89,6 +104,17 @@ export default () => {
                 </div>
 
                 <RightNavigation className={'flex h-full items-center justify-center'}>
+                    <select
+                        aria-label={t('client.nav.language')}
+                        value={language}
+                        onChange={onChangeLanguage}
+                        className={
+                            'mx-1 h-8 rounded border border-neutral-700 bg-neutral-900 px-2 text-sm text-neutral-300'
+                        }
+                    >
+                        <option value='en'>English</option>
+                        <option value='id'>Bahasa Indonesia</option>
+                    </select>
                     <SearchContainer />
                     <Tooltip placement={'bottom'} content={t('client.nav.dashboard')}>
                         <NavLink to={'/'} exact>

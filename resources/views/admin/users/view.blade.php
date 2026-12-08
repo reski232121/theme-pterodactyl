@@ -98,6 +98,20 @@
                             <p class="text-muted"><small>Setting this to 'Yes' gives a user full administrative access.</small></p>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label for="admin_role" class="control-label">Administrator Role</label>
+                        <div>
+                            <select name="admin_role" class="form-control">
+                                <option value="">Full access (no restriction)</option>
+                                @foreach(config('admin_roles.roles', []) as $key => $role)
+                                    @if($key !== 'full')
+                                        <option value="{{ $key }}" {{ $user->admin_role === $key ? 'selected="selected"' : '' }}>{{ $role['label'] }}</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                            <p class="text-muted"><small>Limits which admin sections this account can open. Only applies to administrators.</small></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

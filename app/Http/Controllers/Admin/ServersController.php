@@ -15,6 +15,7 @@ use Pterodactyl\Exceptions\DisplayException;
 use Pterodactyl\Http\Controllers\Controller;
 use Illuminate\Validation\ValidationException;
 use Pterodactyl\Services\Servers\SuspensionService;
+use Pterodactyl\Services\Subdomains\SubdomainService;
 use Pterodactyl\Repositories\Eloquent\MountRepository;
 use Pterodactyl\Services\Servers\ServerDeletionService;
 use Pterodactyl\Services\Servers\ReinstallServerService;
@@ -58,6 +59,7 @@ class ServersController extends Controller
         protected NestRepositoryInterface $nestRepository,
         protected ServerConfigurationStructureService $serverConfigurationStructureService,
         protected StartupModificationService $startupModificationService,
+        protected SubdomainService $subdomainService,
         protected SuspensionService $suspensionService,
     ) {
     }
@@ -71,8 +73,10 @@ class ServersController extends Controller
     public function setDetails(ServerDetailsFormRequest $request, Server $server): RedirectResponse
     {
         $this->detailsModificationService->handle($server, $request->normalize([
-            'owner_id', 'external_id', 'name', 'description',
+            'owner_id', 'external_id', 'name', 'description', 'notes', 'tags',
         ]));
+
+        $this->subdomainService->assign($server, $request->input('subdomain'));
 
         $this->alert->success(trans('admin/server.alerts.details_updated'))->flash();
 

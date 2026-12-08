@@ -46,6 +46,21 @@
                         <textarea name="description" rows="3" class="form-control">{{ old('description', $server->description) }}</textarea>
                         <p class="text-muted small">A brief description of this server.</p>
                     </div>
+                    <div class="form-group">
+                        <label for="notes" class="control-label">Admin Notes</label>
+                        <textarea name="notes" rows="3" class="form-control" maxlength="2000">{{ old('notes', $server->notes) }}</textarea>
+                        <p class="text-muted small">Private notes for administrators. Not shown to the server owner.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags" class="control-label">Tags</label>
+                        <input type="text" name="tags" class="form-control" value="{{ old('tags', implode(', ', $server->tags ?? [])) }}" placeholder="production, minecraft, eu-west">
+                        <p class="text-muted small">Comma separated labels used to group servers.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="subdomain" class="control-label">Subdomain</label>
+                        <input type="text" name="subdomain" class="form-control" value="{{ old('subdomain', $server->subdomain) }}" placeholder="survival">
+                        <p class="text-muted small">Lowercase letters, numbers and hyphens. When a base domain is configured this becomes <code>&lt;subdomain&gt;.&lt;base domain&gt;</code>.</p>
+                    </div>
                 </div>
                 <div class="box-footer">
                     {!! csrf_field() !!}

@@ -102,6 +102,7 @@ return [
         'sign_out' => 'Sign Out',
         'nav' => [
             'dashboard' => 'Dashboard',
+            'language' => 'Language',
             'admin' => 'Admin',
             'account_settings' => 'Account Settings',
             'console' => 'Console',
@@ -127,6 +128,8 @@ return [
         ],
         'summary' => [
             'overview' => 'Server overview',
+            'usage_title' => 'Live server usage',
+            'live' => 'Live',
             'running' => '{{online}} of {{sampled}} visible running',
             'visible' => 'Visible',
             'cpu' => 'CPU',

@@ -56,6 +56,8 @@ class ServerTransformer extends BaseClientTransformer
                 'port' => $server->node->daemonSFTP,
             ],
             'description' => $server->description,
+            'tags' => $server->tags ?? [],
+            'subdomain' => $server->subdomain,
             'limits' => [
                 'memory' => $server->memory,
                 'swap' => $server->swap,

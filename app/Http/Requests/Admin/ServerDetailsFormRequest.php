@@ -20,9 +20,13 @@ class ServerDetailsFormRequest extends AdminFormRequest
             'owner_id',
             'name',
             'description',
+            'notes',
+            'tags',
+            'subdomain',
         ])->toArray();
 
         $rules['description'][] = 'nullable';
+        $rules['subdomain'][] = 'regex:/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/';
 
         return $rules;
     }

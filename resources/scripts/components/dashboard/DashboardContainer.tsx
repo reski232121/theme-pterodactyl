@@ -3,6 +3,7 @@ import { Server } from '@/api/server/getServer';
 import getServers from '@/api/getServers';
 import ServerRow from '@/components/dashboard/ServerRow';
 import ServerResourceSummary from '@/components/dashboard/ServerResourceSummary';
+import ServerUsageWidget from '@/components/dashboard/ServerUsageWidget';
 import Spinner from '@/components/elements/Spinner';
 import PageContentBlock from '@/components/elements/PageContentBlock';
 import useFlash from '@/plugins/useFlash';
@@ -79,6 +80,7 @@ export default () => {
                         items.length > 0 ? (
                             <>
                                 <ServerResourceSummary servers={items} />
+                                <ServerUsageWidget servers={items} />
                                 {items.map((server, index) => (
                                     <ServerRow
                                         key={server.uuid}
