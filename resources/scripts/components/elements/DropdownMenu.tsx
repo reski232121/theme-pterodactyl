@@ -13,8 +13,7 @@ export const DropdownButtonRow = styled.button<{ danger?: boolean }>`
     transition: 150ms all ease;
 
     &:hover {
-        ${(props) =>
-            props.danger ? tw`text-state-danger bg-state-danger/20` : tw`text-neutral-100 bg-neutral-700`};
+        ${(props) => (props.danger ? tw`text-state-danger bg-state-danger/20` : tw`text-neutral-100 bg-neutral-700`)};
     }
 `;
 

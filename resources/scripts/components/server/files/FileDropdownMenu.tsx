@@ -39,7 +39,9 @@ type ModalType = 'rename' | 'move' | 'chmod';
 const StyledRow = styled.div<{ $danger?: boolean }>`
     ${tw`p-2 flex items-center rounded-md`};
     ${(props) =>
-        props.$danger ? tw`hover:bg-state-danger/20 hover:text-state-danger` : tw`hover:bg-neutral-700 hover:text-neutral-100`};
+        props.$danger
+            ? tw`hover:bg-state-danger/20 hover:text-state-danger`
+            : tw`hover:bg-neutral-700 hover:text-neutral-100`};
 `;
 
 interface RowProps extends React.HTMLAttributes<HTMLDivElement> {

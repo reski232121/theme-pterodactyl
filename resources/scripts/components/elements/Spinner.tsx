@@ -38,7 +38,9 @@ const SpinnerComponent = styled.div<Props>`
             : null};
 
     border-color: ${(props) =>
-        !props.isBlue ? 'rgba(255, 255, 255, 0.2)' : 'color-mix(in srgb, var(--color-accent, #06b6d4) 25%, transparent)'};
+        !props.isBlue
+            ? 'rgba(255, 255, 255, 0.2)'
+            : 'color-mix(in srgb, var(--color-accent, #06b6d4) 25%, transparent)'};
     border-top-color: ${(props) => (!props.isBlue ? 'rgb(255, 255, 255)' : 'var(--color-accent, #06b6d4)')};
 `;
 

@@ -98,7 +98,11 @@ const AllocationRow = ({ allocation }: Props) => {
             </div>
             <div className={'flex justify-end space-x-4 mt-4 w-full md:mt-0 md:w-48'}>
                 {allocation.isDefault ? (
-                    <Button size={Button.Sizes.Small} className={'!text-primary-300 !bg-primary-500/20 !border-primary-500/40'} disabled>
+                    <Button
+                        size={Button.Sizes.Small}
+                        className={'!text-primary-300 !bg-primary-500/20 !border-primary-500/40'}
+                        disabled
+                    >
                         {t('client.network.primary')}
                     </Button>
                 ) : (

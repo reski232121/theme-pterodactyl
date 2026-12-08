@@ -83,7 +83,8 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
                 ${tw`border-neutral-500 text-neutral-100`};
                 ${(props) => props.color === 'red' && tw`bg-state-danger/20 border-state-danger/50 text-state-danger`};
                 ${(props) => props.color === 'primary' && tw`bg-primary-600 border-primary-500 text-white`};
-                ${(props) => props.color === 'green' && tw`bg-state-success/20 border-state-success/50 text-state-success`};
+                ${(props) =>
+                    props.color === 'green' && tw`bg-state-success/20 border-state-success/50 text-state-success`};
             }
         `};
 

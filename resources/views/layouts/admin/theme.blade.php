@@ -408,8 +408,7 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .select2-container--default .select2-selection--single .select2-selection__rendered,
-    body.skin-blue .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    body.skin-blue .select2-container--default .select2-selection--single .select2-selection__rendered {
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
@@ -417,6 +416,7 @@
         background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.16) }};
         border: 1px solid {{ $tint($color('primary.500', '#06b6d4'), 0.4) }};
         border-radius: 6px;
+        color: {{ $color('text.main', '#e8f0f5') }};
     }
 
     body.skin-blue .select2-container--default .select2-selection--single .select2-selection__arrow b {
@@ -511,10 +511,6 @@
         color: {{ $color('text.main', '#e8f0f5') }};
     }
 
-    body.skin-blue .callout.callout-info.callout-slim,
-    body.skin-blue .callout.callout-danger.callout-slim,
-    body.skin-blue .callout.callout-warning.callout-slim,
-    body.skin-blue .callout.callout-success.callout-slim,
     body.skin-blue .callout.callout-default.callout-slim {
         background: transparent !important;
         color: {{ $color('text.muted', '#94a3b8') }} !important;
@@ -522,19 +518,31 @@
     }
 
     body.skin-blue .callout.callout-info.callout-slim {
+        background: transparent !important;
         border-color: {{ $tint($state['info'], 0.4) }} !important;
+        border-radius: 10px;
+        color: {{ $color('text.muted', '#94a3b8') }} !important;
     }
 
     body.skin-blue .callout.callout-danger.callout-slim {
+        background: transparent !important;
         border-color: {{ $tint($state['danger'], 0.4) }} !important;
+        border-radius: 10px;
+        color: {{ $color('text.muted', '#94a3b8') }} !important;
     }
 
     body.skin-blue .callout.callout-warning.callout-slim {
+        background: transparent !important;
         border-color: {{ $tint($state['warning'], 0.4) }} !important;
+        border-radius: 10px;
+        color: {{ $color('text.muted', '#94a3b8') }} !important;
     }
 
     body.skin-blue .callout.callout-success.callout-slim {
+        background: transparent !important;
         border-color: {{ $tint($state['success'], 0.4) }} !important;
+        border-radius: 10px;
+        color: {{ $color('text.muted', '#94a3b8') }} !important;
     }
 
     body.skin-blue .well,
