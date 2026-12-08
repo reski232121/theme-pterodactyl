@@ -50,3 +50,14 @@ diperbarui.
 - `phpunit tests/Unit` → 132 tes lulus.
 
 Belum diverifikasi di panel live karena panel harus memakai file PHP yang baru.
+
+## Rilis
+
+- Tag `1.2.1` dipindah (force) dari `529d5a00d` ke `dc131833c`; push tag memicu
+  workflow `Release` (`run 48053081413`, conclusion `success`). Versi tetap
+  `1.2.1`.
+- `panel.tar.gz` sha256 `80a9bcef…a3ad` (1.944.652 byte) dan `panel.zip` sha256
+  `ae93f687…1b83` (2.507.196 byte); keduanya cocok dengan digest GitHub.
+- Arsip dicek: `app/Http/Requests/Base/LocaleRequest.php` memuat aturan
+  `id+en`, `LocaleController` memecah `+`, 11 file non-dokumen yang berubah
+  identik dengan commit, dan `theme.json` tetap `1.2.1`.
