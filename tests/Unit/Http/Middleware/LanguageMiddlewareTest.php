@@ -27,6 +27,7 @@ class LanguageMiddlewareTest extends MiddlewareTestCase
      */
     public function testLanguageIsSetForGuest()
     {
+        $this->request->shouldReceive('is')->with('admin', 'admin/*')->andReturnFalse();
         $this->request->shouldReceive('user')->withNoArgs()->andReturnNull();
         $this->appMock->shouldReceive('setLocale')->with('en')->once()->andReturnNull();
 
@@ -40,8 +41,35 @@ class LanguageMiddlewareTest extends MiddlewareTestCase
     {
         $user = User::factory()->make(['language' => 'de']);
 
+        $this->request->shouldReceive('is')->with('admin', 'admin/*')->andReturnFalse();
         $this->request->shouldReceive('user')->withNoArgs()->andReturn($user);
         $this->appMock->shouldReceive('setLocale')->with('de')->once()->andReturnNull();
+
+        $this->getMiddleware()->handle($this->request, $this->getClosureAssertions());
+    }
+
+    /**
+     * Test that the admin panel keeps the default language for a user.
+     */
+    public function testAdminPanelUsesDefaultLanguageForUser()
+    {
+        $user = User::factory()->make(['language' => 'id']);
+
+        $this->request->shouldReceive('is')->with('admin', 'admin/*')->andReturnTrue();
+        $this->request->shouldReceive('user')->withNoArgs()->andReturn($user);
+        $this->appMock->shouldReceive('setLocale')->with('en')->once()->andReturnNull();
+
+        $this->getMiddleware()->handle($this->request, $this->getClosureAssertions());
+    }
+
+    /**
+     * Test that the admin panel keeps the default language for guests.
+     */
+    public function testAdminPanelUsesDefaultLanguageForGuest()
+    {
+        $this->request->shouldReceive('is')->with('admin', 'admin/*')->andReturnTrue();
+        $this->request->shouldReceive('user')->withNoArgs()->andReturnNull();
+        $this->appMock->shouldReceive('setLocale')->with('en')->once()->andReturnNull();
 
         $this->getMiddleware()->handle($this->request, $this->getClosureAssertions());
     }

@@ -160,9 +160,10 @@ or user email. The page is read-only.
 Every account can pick **English** or **Bahasa Indonesia** under **Account →
 Language**. The choice is stored on the account (`users.language`) and applied by
 `LanguageMiddleware`, so activity logs, validation messages and panel strings are
-served in that language. Indonesian translations live in `resources/lang/id`;
-admin-only namespaces fall back to English. Run `php artisan migrate` after
-upgrading: announcements need their own table.
+served in that language. Indonesian translations live in `resources/lang/id`.
+The admin panel is always served in English, whatever the account preference,
+because its views and admin-only namespaces are only shipped in English. Run
+`php artisan migrate` after upgrading: announcements need their own table.
 
 ## Upstream Sync
 
