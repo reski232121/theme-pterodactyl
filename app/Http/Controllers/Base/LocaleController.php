@@ -22,9 +22,16 @@ class LocaleController extends Controller
      */
     public function __invoke(LocaleRequest $request): JsonResponse
     {
-        $locale = $request->input('locale');
         $namespace = $request->input('namespace');
-        $response[$locale][$namespace] = $this->i18n($this->loader->load($locale, $namespace));
+
+        // The client asks for the active language and its fallbacks in a single
+        // request ("id+en"), so answer with one entry per language instead of
+        // treating the joined value as a locale name.
+        $response = [];
+
+        foreach (array_unique(explode('+', (string) $request->input('locale'))) as $locale) {
+            $response[$locale][$namespace] = $this->i18n($this->loader->load($locale, $namespace));
+        }
 
         return new JsonResponse($response, 200, [
             // Cache this in the browser for an hour, and allow the browser to use a stale
