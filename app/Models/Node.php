@@ -92,7 +92,7 @@ class Node extends Model implements Identifiable
         'memory', 'memory_overallocate', 'disk',
         'disk_overallocate', 'upload_size', 'daemonBase',
         'daemonSFTP', 'daemonListen',
-        'description', 'maintenance_mode',
+        'description', 'maintenance_mode', 'sftp_alias',
     ];
 
     public static array $validationRules = [
@@ -112,6 +112,7 @@ class Node extends Model implements Identifiable
         'daemonListen' => 'required|numeric|between:1,65535',
         'maintenance_mode' => 'boolean',
         'upload_size' => 'int|min:1',
+        'sftp_alias' => 'string|nullable|max:191',
     ];
 
     /**

@@ -134,6 +134,11 @@
                                 <i class="fa fa-magic"></i> <span>Mounts</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.automatic-phpmyadmin') ?: 'active' }}">
+                            <a href="{{ route('admin.automatic-phpmyadmin') }}">
+                                <i class="fa fa-database"></i> <span>Automatic phpMyAdmin</span>
+                            </a>
+                        </li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
                             <a href="{{ route('admin.nests') }}">
                                 <i class="fa fa-th-large"></i> <span>Nests</span>

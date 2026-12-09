@@ -2,6 +2,7 @@
 
 namespace Pterodactyl\Services\Eggs;
 
+use Pterodactyl\Models\ConfigFile;
 use Pterodactyl\Contracts\Repository\EggRepositoryInterface;
 use Pterodactyl\Exceptions\Service\Egg\HasChildrenException;
 use Pterodactyl\Exceptions\Service\HasActiveServersException;
@@ -35,6 +36,8 @@ class EggDeletionService
         if ($children > 0) {
             throw new HasChildrenException(trans('exceptions.nest.egg.has_children'));
         }
+
+        ConfigFile::query()->where('egg_id', '=', $egg)->delete();
 
         return $this->repository->delete($egg);
     }

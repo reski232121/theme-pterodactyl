@@ -178,6 +178,54 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h4 class="text-muted" style="margin-top:20px;">Config Editor Files</h4>
+                            <p class="text-muted small">Files listed here appear under the Config Files button in the server file manager. Enter the path relative to the server root and include the file extension. Only files inside the server data directory are allowed.</p>
+                            <div id="configRows">
+                                @forelse($egg->configs as $config)
+                                    <div class="row form-group config-row">
+                                        <div class="col-xs-9">
+                                            <input type="text" placeholder="File Path" name="config[]" value="{{ $config->path }}" class="form-control" />
+                                        </div>
+                                        <div class="col-xs-2">
+                                            <select name="config_type[]" class="form-control">
+                                                @foreach (\Pterodactyl\Models\ConfigFile::ALLOWED_TYPES as $type)
+                                                    <option value="{{ $type }}" @if($config->type === $type) selected @endif>{{ $type }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-xs-1">
+                                            <button type="button" class="deleteConfigButton btn btn-danger btn-sm muted muted-hover">
+                                                <i class="fa fa-trash-o"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="row form-group config-row">
+                                        <div class="col-xs-9">
+                                            <input type="text" placeholder="File Path" name="config[]" class="form-control" />
+                                        </div>
+                                        <div class="col-xs-2">
+                                            <select name="config_type[]" class="form-control">
+                                                @foreach (\Pterodactyl\Models\ConfigFile::ALLOWED_TYPES as $type)
+                                                    <option value="{{ $type }}">{{ $type }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-xs-1">
+                                            <button type="button" class="deleteConfigButton btn btn-danger btn-sm muted muted-hover">
+                                                <i class="fa fa-trash-o"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                @endforelse
+                            </div>
+                            <button type="button" id="addConfigButton" class="btn btn-success btn-sm">
+                                <i class="fa fa-plus"></i> Add File
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <div class="box-footer">
                     {!! csrf_field() !!}
@@ -196,6 +244,31 @@
 @section('footer-scripts')
     @parent
     <script>
+    $('#addConfigButton').on('click', function () {
+        var types = @json(\Pterodactyl\Models\ConfigFile::ALLOWED_TYPES);
+        var options = types.map(function (type) {
+            return '<option value="' + type + '">' + type + '</option>';
+        }).join('');
+
+        $('#configRows').append(
+            '<div class="row form-group config-row">' +
+                '<div class="col-xs-9">' +
+                    '<input type="text" placeholder="File Path" name="config[]" class="form-control" />' +
+                '</div>' +
+                '<div class="col-xs-2">' +
+                    '<select name="config_type[]" class="form-control">' + options + '</select>' +
+                '</div>' +
+                '<div class="col-xs-1">' +
+                    '<button type="button" class="deleteConfigButton btn btn-danger btn-sm muted muted-hover">' +
+                        '<i class="fa fa-trash-o"></i>' +
+                    '</button>' +
+                '</div>' +
+            '</div>'
+        );
+    });
+    $(document).on('click', '.deleteConfigButton', function () {
+        $(this).closest('.config-row').remove();
+    });
     $('#pConfigFrom').select2();
     $('#deleteButton').on('mouseenter', function (event) {
         $(this).find('i').html(' Delete Egg');

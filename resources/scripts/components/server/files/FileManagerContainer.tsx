@@ -34,6 +34,7 @@ const sortFiles = (files: FileObject[]): FileObject[] => {
 export default () => {
     const { t } = useTranslation('strings');
     const id = ServerContext.useStoreState((state) => state.server.data!.id);
+    const eggConfigs = ServerContext.useStoreState((state) => state.server.data?.eggConfigs ?? []);
     const { hash } = useLocation();
     const { data: files, error, mutate } = useFileManagerSwr();
     const directory = ServerContext.useStoreState((state) => state.files.directory);
@@ -78,6 +79,11 @@ export default () => {
                     <Can action={'file.create'}>
                         <div className={style.manager_actions}>
                             <FileManagerStatus />
+                            {eggConfigs.length > 0 && (
+                                <NavLink to={`/server/${id}/files/configs`}>
+                                    <Button>Config Files</Button>
+                                </NavLink>
+                            )}
                             <NewDirectoryButton />
                             <UploadButton />
                             <NavLink to={`/server/${id}/files/new${window.location.hash}`}>

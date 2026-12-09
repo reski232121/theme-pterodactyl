@@ -4,6 +4,7 @@ namespace Pterodactyl\Http\Controllers\Admin\Nests;
 
 use Illuminate\View\View;
 use Pterodactyl\Models\Egg;
+use Pterodactyl\Models\ConfigFile;
 use Illuminate\Http\RedirectResponse;
 use Prologue\Alerts\AlertsMessageBag;
 use Illuminate\View\Factory as ViewFactory;
@@ -55,7 +56,10 @@ class EggController extends Controller
         $data = $request->validated();
         $data['docker_images'] = $this->normalizeDockerImages($data['docker_images'] ?? null);
 
+        $configs = $this->extractConfigs($data);
+
         $egg = $this->creationService->handle($data);
+        $this->syncConfigs($egg, $configs);
         $this->alert->success(trans('admin/nests.eggs.notices.egg_created'))->flash();
 
         return redirect()->route('admin.nests.egg.view', $egg->id);
@@ -88,7 +92,10 @@ class EggController extends Controller
         $data = $request->validated();
         $data['docker_images'] = $this->normalizeDockerImages($data['docker_images'] ?? null);
 
+        $configs = $this->extractConfigs($data);
+
         $this->updateService->handle($egg, $data);
+        $this->syncConfigs($egg, $configs);
         $this->alert->success(trans('admin/nests.eggs.notices.updated'))->flash();
 
         return redirect()->route('admin.nests.egg.view', $egg->id);
@@ -106,6 +113,52 @@ class EggController extends Controller
         $this->alert->success(trans('admin/nests.eggs.notices.deleted'))->flash();
 
         return redirect()->route('admin.nests.view', $egg->nest_id);
+    }
+
+    /**
+     * Pulls the config editor rows out of the validated egg data. Invalid rows
+     * are dropped so a bad path or type can never reach the database.
+     *
+     * @return array<int, array{path: string, type: string}>
+     */
+    protected function extractConfigs(array &$data): array
+    {
+        $paths = $data['config'] ?? [];
+        $types = $data['config_type'] ?? [];
+
+        unset($data['config'], $data['config_type']);
+
+        $configs = [];
+        foreach ($paths as $index => $path) {
+            $path = trim((string) $path);
+            $type = strtolower(trim((string) ($types[$index] ?? '')));
+
+            if (!in_array($type, ConfigFile::ALLOWED_TYPES, true) || !ConfigFile::isAllowedPath($path)) {
+                continue;
+            }
+
+            $configs[$path] = ['path' => $path, 'type' => $type];
+        }
+
+        return array_values($configs);
+    }
+
+    /**
+     * Replaces the config editor rows that belong to the given egg.
+     *
+     * @param array<int, array{path: string, type: string}> $configs
+     */
+    protected function syncConfigs(Egg $egg, array $configs): void
+    {
+        $egg->configs()->delete();
+
+        foreach ($configs as $config) {
+            ConfigFile::create([
+                'egg_id' => $egg->id,
+                'path' => $config['path'],
+                'type' => $config['type'],
+            ]);
+        }
     }
 
     /**

@@ -181,6 +181,13 @@
                         </div>
                         <p class="text-muted"><small>Enter the maximum size of files that can be uploaded through the web-based file manager.</small></p>
                     </div>
+                    <div class="form-group col-xs-12">
+                        <label for="sftp_alias" class="control-label">SFTP Hostname Alias</label>
+                        <div>
+                            <input type="text" autocomplete="off" name="sftp_alias" class="form-control" value="{{ old('sftp_alias', $node->sftp_alias) }}" />
+                        </div>
+                        <p class="text-muted"><small>Enter the SFTP hostname alias (e.g <code>sftp.example.com</code>) that clients use to connect over SFTP. An IP address may only be used if you are not using SSL for this node. Leave empty to use the panel FQDN.</small></p>
+                    </div>
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="form-group col-md-6">

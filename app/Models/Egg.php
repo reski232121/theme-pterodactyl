@@ -286,6 +286,16 @@ class Egg extends Model implements Identifiable
     }
 
     /**
+     * Gets all configuration files exposed by the config editor for this egg.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\ConfigFile, $this>
+     */
+    public function configs(): HasMany
+    {
+        return $this->hasMany(ConfigFile::class, 'egg_id');
+    }
+
+    /**
      * Gets all variables associated with this egg.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\EggVariable, $this>

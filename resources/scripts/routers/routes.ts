@@ -8,6 +8,8 @@ import BackupContainer from '@/components/server/backups/BackupContainer';
 import NetworkContainer from '@/components/server/network/NetworkContainer';
 import StartupContainer from '@/components/server/startup/StartupContainer';
 import FileManagerContainer from '@/components/server/files/FileManagerContainer';
+import ConfigFilesContainer from '@/components/server/files/configs/ConfigFilesContainer';
+import ConfigFileContainer from '@/components/server/files/configs/ConfigFileContainer';
 import SettingsContainer from '@/components/server/settings/SettingsContainer';
 import AccountOverviewContainer from '@/components/dashboard/AccountOverviewContainer';
 import AccountApiContainer from '@/components/dashboard/AccountApiContainer';
@@ -109,6 +111,18 @@ export default {
             name: undefined,
             component: FileEditContainer,
             iconProp: faEdit,
+        },
+        {
+            path: '/files/configs',
+            permission: 'file.read',
+            name: undefined,
+            component: ConfigFilesContainer,
+        },
+        {
+            path: '/files/configs/edit',
+            permission: 'file.read',
+            name: undefined,
+            component: ConfigFileContainer,
         },
         {
             path: '/databases',

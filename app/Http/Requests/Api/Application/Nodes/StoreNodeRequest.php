@@ -34,6 +34,7 @@ class StoreNodeRequest extends ApplicationApiRequest
             'daemonListen',
             'daemonSFTP',
             'daemonBase',
+            'sftp_alias',
         ])->mapWithKeys(function ($value, $key) {
             $key = ($key === 'daemonSFTP') ? 'daemonSftp' : $key;
 

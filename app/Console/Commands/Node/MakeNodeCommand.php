@@ -23,7 +23,8 @@ class MakeNodeCommand extends Command
                             {--uploadSize= : Enter the maximum upload filesize.}
                             {--daemonListeningPort= : Enter the wings listening port.}
                             {--daemonSFTPPort= : Enter the wings SFTP listening port.}
-                            {--daemonBase= : Enter the base folder.}';
+                            {--daemonBase= : Enter the base folder.}
+                            {--sftpAlias= : Enter the SFTP hostname alias (e.g sftp.example.com), leave empty to use the FQDN.}';
 
     protected $description = 'Creates a new node on the system via the CLI.';
 
@@ -62,6 +63,7 @@ class MakeNodeCommand extends Command
         $data['daemonListen'] = $this->option('daemonListeningPort') ?? $this->ask('Enter the wings listening port', '8080');
         $data['daemonSFTP'] = $this->option('daemonSFTPPort') ?? $this->ask('Enter the wings SFTP listening port', '2022');
         $data['daemonBase'] = $this->option('daemonBase') ?? $this->ask('Enter the base folder', '/var/lib/pterodactyl/volumes');
+        $data['sftp_alias'] = ($this->option('sftpAlias') ?? $this->ask('Enter the SFTP hostname alias (e.g sftp.example.com), leave empty to use the FQDN', '')) ?: null;
 
         $node = $this->creationService->handle($data);
         $this->line('Successfully created a new node on the location ' . $data['location_id'] . ' with the name ' . $data['name'] . ' and has an id of ' . $node->id . '.');

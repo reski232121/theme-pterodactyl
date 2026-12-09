@@ -6,7 +6,11 @@ use Illuminate\Http\Response;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Database;
 use Pterodactyl\Facades\Activity;
+use Pterodactyl\Models\Permission;
+use Pterodactyl\Models\DatabaseHost;
+use Pterodactyl\Models\AutomaticPhpMyAdmin;
 use Pterodactyl\Exceptions\DisplayException;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Pterodactyl\Services\Databases\DatabasePasswordService;
 use Pterodactyl\Transformers\Api\Client\DatabaseTransformer;
 use Pterodactyl\Services\Databases\DatabaseManagementService;
@@ -16,6 +20,7 @@ use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\GetDatabasesRequest;
 use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\StoreDatabaseRequest;
 use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\DeleteDatabaseRequest;
 use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\RotatePasswordRequest;
+use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\GetTokenDatabaseRequest;
 
 class DatabaseController extends ClientApiController
 {
@@ -101,5 +106,49 @@ class DatabaseController extends ClientApiController
             ->log();
 
         return new Response('', Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Create a one time login token for the phpMyAdmin installation that is
+     * linked to this database host.
+     */
+    public function getToken(GetTokenDatabaseRequest $request, Server $server, Database $database): JsonResource
+    {
+        if (!$request->user()->can(Permission::ACTION_DATABASE_VIEW_PASSWORD, $server)) {
+            throw new \Illuminate\Auth\Access\AuthorizationException('You do not have permission to view this database password.');
+        }
+
+        $automatic_pma = AutomaticPhpMyAdmin::query()
+            ->where('linked_database_host', $database->database_host_id)
+            ->first()
+            ?? AutomaticPhpMyAdmin::query()->whereNull('linked_database_host')->firstOrFail();
+
+        $serverId = $automatic_pma->phpmyadmin_server_id;
+        if (!$automatic_pma->linked_database_host) {
+            $hostIds = DatabaseHost::query()->pluck('id')->toArray();
+            $offset = array_search($database->database_host_id, $hostIds);
+            $serverId += $offset === false ? 0 : $offset;
+        }
+
+        $payload = [
+            'phpmyadmin_server_id' => $serverId,
+            'database_username' => $database->username,
+            'database_password' => $this->managementService->getPasswordFromDatabase($database),
+        ];
+
+        $encryption = openssl_encrypt(
+            json_encode($payload),
+            'AES-128-CTR',
+            $automatic_pma->encryption_key,
+            0,
+            $automatic_pma->encryption_iv
+        );
+
+        return new JsonResource([
+            'encryption' => $encryption,
+            'url' => $automatic_pma->url,
+            'cookie_domain' => $automatic_pma->cookie_domain,
+            'cookie_name' => $automatic_pma->cookie_name,
+        ]);
     }
 }

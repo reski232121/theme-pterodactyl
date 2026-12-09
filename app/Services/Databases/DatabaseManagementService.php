@@ -174,4 +174,12 @@ class DatabaseManagementService
 
         return $database;
     }
+
+    /**
+     * Decrypt the stored password for the given database.
+     */
+    public function getPasswordFromDatabase(Database $database): string
+    {
+        return $this->encrypter->decrypt($database->password);
+    }
 }

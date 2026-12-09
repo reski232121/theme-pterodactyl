@@ -37,3 +37,6 @@ resources/lang/locales.js
 result
 docker-compose.yaml
 release
+
+# local addon review scratch
+.addon-review/

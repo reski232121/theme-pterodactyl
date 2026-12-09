@@ -19,6 +19,7 @@ import Label from '@/components/elements/Label';
 import Input from '@/components/elements/Input';
 import GreyRowBox from '@/components/elements/GreyRowBox';
 import CopyOnClick from '@/components/elements/CopyOnClick';
+import OpenPhpMyAdminButton from '@/components/server/databases/OpenPhpMyAdminButton';
 import { useTranslation } from 'react-i18next';
 
 interface Props {
@@ -170,6 +171,9 @@ export default ({ database, className }: Props) => {
                     </p>
                 </div>
                 <div css={tw`ml-8`}>
+                    <Can action={'database.view_on_phpmyadmin'}>
+                        <OpenPhpMyAdminButton databaseId={database.id} />
+                    </Can>
                     <Button isSecondary css={tw`mr-2`} onClick={() => setConnectionVisible(true)}>
                         <FontAwesomeIcon icon={faEye} fixedWidth />
                     </Button>

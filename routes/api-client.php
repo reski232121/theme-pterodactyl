@@ -80,6 +80,7 @@ Route::group([
             ->post('/', [Client\Servers\DatabaseController::class, 'store']);
         Route::post('/{database}/rotate-password', [Client\Servers\DatabaseController::class, 'rotatePassword']);
         Route::delete('/{database}', [Client\Servers\DatabaseController::class, 'delete']);
+        Route::post('/{database}/get-token', [Client\Servers\DatabaseController::class, 'getToken']);
     });
 
     Route::group(['prefix' => '/files'], function () {

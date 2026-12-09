@@ -87,7 +87,7 @@ class NodeViewController extends Controller
     {
         $this->plainInject([
             'node' => Collection::make([$node->makeVisible(['daemon_token_id', 'daemon_token'])])
-                ->only(['scheme', 'fqdn', 'daemonListen', 'daemon_token_id', 'daemon_token']),
+                ->only(['scheme', 'fqdn', 'daemonListen', 'daemon_token_id', 'daemon_token', 'sftp_alias']),
         ]);
 
         return view('admin.nodes.view.servers', [

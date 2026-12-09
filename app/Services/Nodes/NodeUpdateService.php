@@ -52,6 +52,7 @@ class NodeUpdateService
                 //
                 // @see https://github.com/pterodactyl/panel/issues/1931
                 $node->fqdn = $updated->fqdn;
+                $node->sftp_alias = $updated->sftp_alias;
 
                 $this->configurationRepository->setNode($node)->update($updated);
             } catch (DaemonConnectionException $exception) {

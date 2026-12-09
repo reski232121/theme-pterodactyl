@@ -4,6 +4,7 @@ namespace Pterodactyl\Transformers\Api\Client;
 
 use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\Server;
+use Pterodactyl\Models\ConfigFile;
 use Pterodactyl\Models\Subuser;
 use League\Fractal\Resource\Item;
 use Pterodactyl\Models\Allocation;
@@ -16,7 +17,7 @@ use Pterodactyl\Services\Servers\StartupCommandService;
 
 class ServerTransformer extends BaseClientTransformer
 {
-    protected array $defaultIncludes = ['allocations', 'variables'];
+    protected array $defaultIncludes = ['allocations', 'variables', 'config_files'];
 
     protected array $availableIncludes = ['egg', 'subusers'];
 
@@ -52,7 +53,7 @@ class ServerTransformer extends BaseClientTransformer
             'node' => $server->node->name,
             'is_node_under_maintenance' => $server->node->isUnderMaintenance(),
             'sftp_details' => [
-                'ip' => $server->node->fqdn,
+                'ip' => $server->node->sftp_alias ?? $server->node->fqdn,
                 'port' => $server->node->daemonSFTP,
             ],
             'description' => $server->description,
@@ -110,6 +111,24 @@ class ServerTransformer extends BaseClientTransformer
         }
 
         return $this->collection($server->allocations, $transformer, Allocation::RESOURCE_NAME);
+    }
+
+    /**
+     * Returns the config editor files that are attached to the server egg.
+     *
+     * @throws \Pterodactyl\Exceptions\Transformer\InvalidTransformerLevelException
+     */
+    public function includeConfigFiles(Server $server): Collection|NullResource
+    {
+        if (!$this->request->user()->can(Permission::ACTION_FILE_READ, $server)) {
+            return $this->null();
+        }
+
+        return $this->collection(
+            $server->egg->configs,
+            $this->makeTransformer(ConfigFileTransformer::class),
+            ConfigFile::RESOURCE_NAME
+        );
     }
 
     /**
