@@ -6,6 +6,7 @@ use Pterodactyl\Models\Server;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Pterodactyl\Services\Acl\Api\AdminAcl;
+use Pterodactyl\Rules\ValidDiscordWebhookUrl;
 use Pterodactyl\Models\Objects\DeploymentObject;
 use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
 
@@ -26,6 +27,7 @@ class StoreServerRequest extends ApplicationApiRequest
             'external_id' => $rules['external_id'],
             'name' => $rules['name'],
             'description' => array_merge(['nullable'], $rules['description']),
+            'webhook_url' => ['nullable', 'string', 'max:500', new ValidDiscordWebhookUrl()],
             'user' => $rules['owner_id'],
             'egg' => $rules['egg_id'],
             'docker_image' => $rules['image'],
@@ -76,6 +78,7 @@ class StoreServerRequest extends ApplicationApiRequest
             'external_id' => array_get($data, 'external_id'),
             'name' => array_get($data, 'name'),
             'description' => array_get($data, 'description'),
+            'webhook_url' => array_get($data, 'webhook_url') ?: null,
             'owner_id' => array_get($data, 'user'),
             'egg_id' => array_get($data, 'egg'),
             'image' => array_get($data, 'docker_image'),

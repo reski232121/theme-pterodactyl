@@ -3,6 +3,7 @@
 namespace Pterodactyl\Http\Requests\Api\Application\Servers;
 
 use Pterodactyl\Models\Server;
+use Pterodactyl\Rules\ValidDiscordWebhookUrl;
 
 class UpdateServerDetailsRequest extends ServerWriteRequest
 {
@@ -18,6 +19,7 @@ class UpdateServerDetailsRequest extends ServerWriteRequest
             'name' => $rules['name'],
             'user' => $rules['owner_id'],
             'description' => array_merge(['nullable'], $rules['description']),
+            'webhook_url' => ['nullable', 'string', 'max:500', new ValidDiscordWebhookUrl()],
         ];
     }
 
@@ -32,6 +34,10 @@ class UpdateServerDetailsRequest extends ServerWriteRequest
             'name' => $this->input('name'),
             'owner_id' => $this->input('user'),
             'description' => $this->input('description'),
+            // Keep the stored URL when the field is left out of the request.
+            'webhook_url' => $this->has('webhook_url')
+                ? ($this->input('webhook_url') ?: null)
+                : $this->parameter('server', Server::class)->webhook_url,
         ];
     }
 

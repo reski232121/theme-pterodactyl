@@ -36,7 +36,12 @@ class SettingsController extends ClientApiController
     {
         $name = $request->input('name');
         $description = $request->has('description') ? (string) $request->input('description') : $server->description;
-        $webhookUrl = $request->has('webhook_url') ? ($request->input('webhook_url') ?: null) : $server->webhook_url;
+        // Only the server owner may read or change the webhook address. A subuser
+        // keeps the current value, even if the request contains a new one.
+        $webhookUrl = $server->webhook_url;
+        if ($request->user()->id === $server->owner_id && $request->has('webhook_url')) {
+            $webhookUrl = $request->input('webhook_url') ?: null;
+        }
         $this->repository->update($server->id, [
             'name' => $name,
             'description' => $description,

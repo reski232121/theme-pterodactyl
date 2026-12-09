@@ -4,10 +4,10 @@ namespace Pterodactyl\Transformers\Api\Client;
 
 use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ConfigFile;
 use Pterodactyl\Models\Subuser;
 use League\Fractal\Resource\Item;
 use Pterodactyl\Models\Allocation;
+use Pterodactyl\Models\ConfigFile;
 use Pterodactyl\Models\Permission;
 use Illuminate\Container\Container;
 use Pterodactyl\Models\EggVariable;
@@ -57,7 +57,8 @@ class ServerTransformer extends BaseClientTransformer
                 'port' => $server->node->daemonSFTP,
             ],
             'description' => $server->description,
-            'webhook_url' => $server->webhook_url,
+            // The webhook address is a secret. A subuser must not see it.
+            'webhook_url' => $user->id === $server->owner_id ? $server->webhook_url : null,
             'tags' => $server->tags ?? [],
             'subdomain' => $server->subdomain,
             'limits' => [

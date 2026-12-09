@@ -42,6 +42,7 @@ export interface Server {
     };
     invocation: string;
     dockerImage: string;
+    isOwner: boolean;
     description: string;
     webhookUrl: string | null;
     limits: {
@@ -91,6 +92,7 @@ export const rawDataToServerObject = ({ attributes: data }: FractalResponseData)
         ip: data.sftp_details.ip,
         port: data.sftp_details.port,
     },
+    isOwner: data.server_owner === true,
     description: data.description ? (data.description.length > 0 ? data.description : null) : null,
     webhookUrl: data.webhook_url || null,
     limits: { ...data.limits },

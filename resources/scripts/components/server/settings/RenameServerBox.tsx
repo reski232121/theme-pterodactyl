@@ -23,6 +23,7 @@ interface Values {
 
 const RenameServerBox = () => {
     const { isSubmitting } = useFormikContext<Values>();
+    const isOwner = ServerContext.useStoreState((state) => state.server.data!.isOwner);
 
     return (
         <TitledGreyBox title={'Change Server Details'} css={tw`relative`}>
@@ -35,17 +36,19 @@ const RenameServerBox = () => {
                         <FormikField as={Textarea} name={'description'} rows={3} />
                     </FormikFieldWrapper>
                 </div>
-                <div css={tw`mt-6`}>
-                    <Field
-                        id={'webhookUrl'}
-                        name={'webhookUrl'}
-                        label={'Discord Webhook URL'}
-                        type={'text'}
-                        description={
-                            'Optional. Activity for this server goes to this webhook instead of the panel webhook.'
-                        }
-                    />
-                </div>
+                {isOwner && (
+                    <div css={tw`mt-6`}>
+                        <Field
+                            id={'webhookUrl'}
+                            name={'webhookUrl'}
+                            label={'Discord Webhook URL'}
+                            type={'text'}
+                            description={
+                                'Optional. Activity for this server goes to this webhook instead of the panel webhook.'
+                            }
+                        />
+                    </div>
+                )}
                 <div css={tw`mt-6 text-right`}>
                     <Button type={'submit'}>Save</Button>
                 </div>
@@ -61,8 +64,15 @@ export default () => {
 
     const submit = ({ name, description, webhookUrl }: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes('settings');
-        renameServer(server.uuid, name, description, webhookUrl)
-            .then(() => setServer({ ...server, name, description, webhookUrl: webhookUrl || null }))
+        renameServer(server.uuid, name, description, server.isOwner ? webhookUrl : undefined)
+            .then(() =>
+                setServer({
+                    ...server,
+                    name,
+                    description,
+                    webhookUrl: server.isOwner ? webhookUrl || null : server.webhookUrl,
+                })
+            )
             .catch((error) => {
                 console.error(error);
                 addError({ key: 'settings', message: httpErrorToHuman(error) });
