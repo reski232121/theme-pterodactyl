@@ -66,6 +66,7 @@ return [
         'database' => [
             'create' => 'Membuat basis data baru :name',
             'rotate-password' => 'Mengganti kata sandi basis data :name',
+            'view-on-phpmyadmin' => 'Membuka basis data :name di phpMyAdmin',
             'delete' => 'Menghapus basis data :name',
         ],
         'file' => [

@@ -114,7 +114,13 @@ class DatabaseController extends ClientApiController
      */
     public function getToken(GetTokenDatabaseRequest $request, Server $server, Database $database): JsonResource
     {
-        if (!$request->user()->can(Permission::ACTION_DATABASE_VIEW_PASSWORD, $server)) {
+        $user = $request->user();
+
+        if (!$user->can(Permission::ACTION_DATABASE_READ, $server) || !$user->can(Permission::ACTION_DATABASE_UPDATE, $server)) {
+            throw new \Illuminate\Auth\Access\AuthorizationException('You do not have permission to read or update this database.');
+        }
+
+        if (!$user->can(Permission::ACTION_DATABASE_VIEW_PASSWORD, $server)) {
             throw new \Illuminate\Auth\Access\AuthorizationException('You do not have permission to view this database password.');
         }
 
@@ -143,6 +149,11 @@ class DatabaseController extends ClientApiController
             0,
             $automatic_pma->encryption_iv
         );
+
+        Activity::event('server:database.view-on-phpmyadmin')
+            ->subject($database)
+            ->property('name', $database->database)
+            ->log();
 
         return new JsonResource([
             'encryption' => $encryption,

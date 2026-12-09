@@ -86,3 +86,27 @@ cek ulang izin penjualnya.
 - `yarn tsc --noEmit`: lulus.
 - `eslint`: lulus untuk semua file TS/TSX yang berubah.
 - Uji visual di panel belum dilakukan.
+
+## Tambahan 2026-12-09
+
+### Audit log pada endpoint get-token
+
+`POST /api/client/servers/{server}/databases/{database}/get-token` sekarang:
+
+- Menolak request kalau user tidak punya `database.read` **atau** `database.update`.
+- Tetap menolak kalau tidak punya `database.view_password`.
+- Mencatat event `server:database.view-on-phpmyadmin` ke activity log dengan
+  subject database dan properti `name`.
+- Label log ditambahkan di `resources/lang/en/activity.php` dan
+  `resources/lang/id/activity.php`.
+
+### Panel Config Editor di halaman egg baru
+
+`resources/views/admin/eggs/new.blade.php` sekarang punya panel
+"Config Editor Files" yang sama dengan halaman view egg: baris path + tipe,
+tombol Add File dan hapus baris. Data dari form ini diproses oleh
+`EggController::store` yang sudah ada, jadi tidak ada perubahan backend.
+
+Pemeriksaan: `php -l` bersih, `php artisan view:cache` sukses, tes
+`ConfigFileTest` lulus, `php-cs-fixer` bersih, `phpstan` tanpa error baru.
+Tampilan panel baru belum dilihat langsung di browser.
