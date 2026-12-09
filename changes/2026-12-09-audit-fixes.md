@@ -71,3 +71,19 @@ kartu kosong bertema. Dipakai di `BackupContainer`, `DatabasesContainer`, dan
 - Panel live belum menerima file ini; panel harus memakai arsip rilis baru.
 - Sandi admin `admin` dan reCAPTCHA key bawaan adalah setelan server, bukan kode
   theme.
+
+## Build dan rilis
+
+- `yarn build:production` dijalankan lokal: "webpack 5.105.2 compiled successfully
+  in 31342 ms", "Done in 34.45s", tanpa error.
+- Tag `1.2.1` digeser dari `640f40572` ke `575e7b72` (commit perbaikan audit).
+  Workflow `Release` (`run 48385315939`, event push, `head_branch` `1.2.1`)
+  selesai `success` dalam kurang dari satu menit.
+- Aset baru: `panel.tar.gz` sha256
+  `8a53f5e82598c56e63122746cd6bd2d948d3fd0235eb4fef2163781fb82d9c3c`
+  (1.972.016 byte) dan `panel.zip` sha256
+  `7c69975b8314f0a5f88b68e8e8f9697e2cad8c3268db9281cc36b2a3ab75d5fe`
+  (2.557.515 byte).
+- `panel.tar.gz` diunduh dan dicek: 1.426 entri, `LocaleController.php` memakai
+  `preg_split('/[\s+]+/', ...)`, `EmptyState.tsx` ada, dan `theme.json` tetap
+  `1.2.1`.
