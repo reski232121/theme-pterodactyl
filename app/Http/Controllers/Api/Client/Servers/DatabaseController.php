@@ -129,6 +129,10 @@ class DatabaseController extends ClientApiController
             ->first()
             ?? AutomaticPhpMyAdmin::query()->whereNull('linked_database_host')->firstOrFail();
 
+        if (!$automatic_pma->isReadyForToken()) {
+            throw new DisplayException('This database cannot be opened in phpMyAdmin yet. Ask an administrator to complete the phpMyAdmin entry and use a strong encryption key and IV.');
+        }
+
         $serverId = $automatic_pma->phpmyadmin_server_id;
         if (!$automatic_pma->linked_database_host) {
             $hostIds = DatabaseHost::query()->pluck('id')->toArray();

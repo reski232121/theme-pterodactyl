@@ -3,10 +3,9 @@
 namespace Pterodactyl\Http\Requests\Admin\AktiCubeDevelopmentTeam;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Http\Requests\Admin\AdminFormRequest;
 use Pterodactyl\Models\AutomaticPhpMyAdmin;
 
-class UpdateAutomaticPhpMyAdminRequest extends AdminFormRequest
+class UpdateAutomaticPhpMyAdminRequest extends AutomaticPhpMyAdminFormRequest
 {
     public function rules(): array
     {

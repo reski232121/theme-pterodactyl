@@ -26,6 +26,22 @@ class AutomaticPhpMyAdmin extends Model
     public const RESOURCE_NAME = 'automaticphpmyadmin';
 
     /**
+     * AES-128-CTR needs a key and an IV of exactly 16 bytes.
+     */
+    public const SECRET_LENGTH = 16;
+
+    /**
+     * Values that must never be used as a key or IV.
+     */
+    public const WEAK_SECRETS = [
+        'supersecretencryptionkey',
+        'supersecretvector',
+        'changemechangeme',
+        '0000000000000000',
+        '1234567890123456',
+    ];
+
+    /**
      * The table associated with the model.
      *
      * @var string
@@ -72,11 +88,11 @@ class AutomaticPhpMyAdmin extends Model
     public static array $validationRules = [
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'url' => 'required|string',
-        'cookie_name' => 'required|string|max:10',
-        'cookie_domain' => 'required|string',
-        'encryption_key' => 'required|string',
-        'encryption_iv' => 'required|string',
+        'url' => 'required|url:https',
+        'cookie_name' => 'required|string|max:10|regex:/^[A-Za-z0-9_-]+$/',
+        'cookie_domain' => 'required|string|max:191|regex:/^\.?[A-Za-z0-9][A-Za-z0-9.-]*$/',
+        'encryption_key' => 'required|string|size:16',
+        'encryption_iv' => 'required|string|size:16',
         'one_click_admin_login_enabled' => 'required|boolean',
         'linked_database_host' => 'nullable|integer',
         'phpmyadmin_server_id' => 'required|integer',
@@ -88,5 +104,49 @@ class AutomaticPhpMyAdmin extends Model
     public function database_host()
     {
         return DatabaseHost::query()->where('id', $this->linked_database_host)->first();
+    }
+
+    /**
+     * A secret is strong when it has 16 bytes and uses at least three of the
+     * four character classes: lowercase, uppercase, digits and symbols.
+     */
+    public static function isStrongSecret(?string $value): bool
+    {
+        $value = (string) $value;
+
+        if (strlen($value) !== self::SECRET_LENGTH) {
+            return false;
+        }
+
+        if (in_array(strtolower($value), self::WEAK_SECRETS, true)) {
+            return false;
+        }
+
+        $classes = 0;
+        $classes += preg_match('/[a-z]/', $value) === 1 ? 1 : 0;
+        $classes += preg_match('/[A-Z]/', $value) === 1 ? 1 : 0;
+        $classes += preg_match('/[0-9]/', $value) === 1 ? 1 : 0;
+        $classes += preg_match('/[^A-Za-z0-9]/', $value) === 1 ? 1 : 0;
+
+        return $classes >= 3;
+    }
+
+    /**
+     * Returns true only when every value needed to build a login token is
+     * present and the key and IV are strong enough.
+     */
+    public function isReadyForToken(): bool
+    {
+        foreach ([$this->url, $this->cookie_name, $this->cookie_domain] as $value) {
+            if (trim((string) $value) === '') {
+                return false;
+            }
+        }
+
+        if (!filter_var($this->url, FILTER_VALIDATE_URL) || !str_starts_with(strtolower($this->url), 'https://')) {
+            return false;
+        }
+
+        return self::isStrongSecret($this->encryption_key) && self::isStrongSecret($this->encryption_iv);
     }
 }

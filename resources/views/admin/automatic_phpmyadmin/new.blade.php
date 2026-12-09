@@ -38,6 +38,7 @@
                             <div>
                                 <input type="text" autocomplete="off" name="url" class="form-control" value="{{ old('url') }}"/>
                             </div>
+                            <p class="text-muted small">Must start with <code>https://</code>, for example <code>https://phpmyadmin.example.com</code>.</p>
                         </div>
                         <div class="form-group">
                             <label for="ssh_key" class="control-label">Cookie Name <span class="field-required"></span></label>
@@ -56,12 +57,14 @@
                             <div>
                                 <input type="text" autocomplete="off" name="encryption_key" value="{{ old('encryption_key') }}" class="form-control"/>
                             </div>
+                            <p class="text-muted small">Exactly 16 characters with at least three of: lowercase, uppercase, numbers, symbols. Must match <code>$encryption_key</code> in <code>token.php</code>.</p>
                         </div>
                         <div class="form-group">
                             <label class="control-label">Encryption IV <span class="field-required"></span></label>
                             <div>
                                 <input type="text" autocomplete="off" name="encryption_iv" value="{{ old('encryption_iv') }}" class="form-control"/>
                             </div>
+                            <p class="text-muted small">Exactly 16 characters with at least three of: lowercase, uppercase, numbers, symbols. Must match <code>$encryption_iv</code> in <code>token.php</code>.</p>
                         </div>
                         <div class="form-group">
                             <label class="control-label">phpMyAdmin Server ID <span class="field-optional"></span></label>

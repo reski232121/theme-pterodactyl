@@ -110,3 +110,36 @@ tombol Add File dan hapus baris. Data dari form ini diproses oleh
 Pemeriksaan: `php -l` bersih, `php artisan view:cache` sukses, tes
 `ConfigFileTest` lulus, `php-cs-fixer` bersih, `phpstan` tanpa error baru.
 Tampilan panel baru belum dilihat langsung di browser.
+
+## Pengerasan endpoint get-token
+
+Endpoint ini mengembalikan sandi database dalam bentuk terenkripsi, jadi
+sekarang ada dua lapis pemeriksaan.
+
+### Saat menyimpan entri phpMyAdmin
+
+- `url` wajib URL valid dan wajib `https://`.
+- `cookie_name` maksimal 10 karakter, hanya huruf, angka, `_`, dan `-`.
+- `cookie_domain` harus domain valid (boleh diawali titik).
+- `encryption_key` dan `encryption_iv` wajib tepat 16 karakter, memakai minimal
+  tiga dari empat jenis karakter (huruf kecil, huruf besar, angka, simbol), dan
+  bukan nilai contoh seperti `supersecretencryptionkey`.
+- Aturan ini ada di model, request store, dan request update lewat
+  `AutomaticPhpMyAdminFormRequest`.
+
+### Saat token dibuat
+
+- Entri harus lengkap: `url`, `cookie_name`, `cookie_domain`, key, dan IV tidak
+  boleh kosong.
+- `AutomaticPhpMyAdmin::isReadyForToken()` menolak URL non-HTTPS dan key/IV
+  lemah.
+- Kalau tidak siap, endpoint mengembalikan pesan agar admin memperbaiki entri.
+- Halaman admin menampilkan aturan key/IV dan pengingat agar nilainya sama
+  dengan `token.php`.
+
+Catatan: `token.php` bawaan addon memakai contoh key 23 karakter. Ganti dengan
+key/IV 16 karakter yang sama dengan yang diisi di panel.
+
+Pemeriksaan: `php -l` bersih, 5 tes unit model lulus (24 assertion),
+`php-cs-fixer` bersih, `phpstan` tanpa error baru, `php artisan view:cache`
+sukses.
