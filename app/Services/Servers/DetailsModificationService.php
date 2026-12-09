@@ -29,15 +29,24 @@ class DetailsModificationService
         return $this->connection->transaction(function () use ($data, $server) {
             $original = $server->user;
 
-            $server->forceFill([
+            $attributes = [
                 'external_id' => Arr::get($data, 'external_id'),
                 'owner_id' => Arr::get($data, 'owner_id'),
                 'name' => Arr::get($data, 'name'),
                 'description' => Arr::get($data, 'description') ?? '',
                 'webhook_url' => Arr::get($data, 'webhook_url') ?: null,
-                'notes' => Arr::get($data, 'notes'),
-                'tags' => $this->tags(Arr::get($data, 'tags')),
-            ])->saveOrFail();
+            ];
+
+            // A caller that leaves these fields out must not clear the stored value.
+            if (array_key_exists('notes', $data)) {
+                $attributes['notes'] = Arr::get($data, 'notes');
+            }
+
+            if (array_key_exists('tags', $data)) {
+                $attributes['tags'] = $this->tags(Arr::get($data, 'tags'));
+            }
+
+            $server->forceFill($attributes)->saveOrFail();
 
             // If the owner_id value is changed we need to revoke any tokens that exist for the server
             // on the Wings instance so that the old owner no longer has any permission to access the

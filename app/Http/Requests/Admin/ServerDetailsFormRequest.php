@@ -27,6 +27,8 @@ class ServerDetailsFormRequest extends AdminFormRequest
         ])->toArray();
 
         $rules['description'][] = 'nullable';
+        // The form sends a comma separated string. The service turns it into an array.
+        $rules['tags'] = ['nullable', 'string', 'max:191'];
         $rules['webhook_url'] = ['nullable', 'string', 'max:500', new \Pterodactyl\Rules\ValidDiscordWebhookUrl()];
         $rules['subdomain'][] = 'regex:/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/';
 

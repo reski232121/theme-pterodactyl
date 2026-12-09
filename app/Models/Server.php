@@ -162,7 +162,9 @@ class Server extends Model implements Identifiable
         'description' => 'string',
         'webhook_url' => 'nullable|string|max:500',
         'notes' => 'nullable|string|max:2000',
-        'tags' => 'nullable|string|max:191',
+        // The column is JSON and the model casts it to an array. Admin forms send a
+        // comma separated string and turn it into an array before the model is saved.
+        'tags' => 'nullable|array',
         'subdomain' => 'sometimes|nullable|string|max:191',
         'status' => 'nullable|string',
         'memory' => 'required|numeric|min:0',

@@ -25,8 +25,19 @@ Type: security fix
 - The admin API and admin panel still read and write the URL, as before.
 - A subuser can still see that a webhook is set? No: the field is `null` for subusers, so the value of `webhook_url` gives no hint about it.
 
+## Details update fix
+
+A test for the details endpoint found a second bug: `DetailsModificationService` always wrote `tags` and `notes`, so a request that left `tags` out saved `[]` against a `nullable|string` model rule and returned 500. The service now writes `notes` and `tags` only when the request contains them. The `tags` model rule is now `nullable|array` to match the JSON column and the array cast; `ServerDetailsFormRequest` keeps the string rule for the admin form, and the service turns that string into an array.
+
+## Tests
+
+- `tests/Integration/Api/Client/Server/ServerWebhookVisibilityTest.php`: the owner receives the URL, a subuser receives `null` in the server view and in the server list.
+- `tests/Integration/Api/Application/Servers/ServerWebhookValidationTest.php`: create and details update reject a non-Discord URL with 422 and the `webhook_url` field, create stores a valid URL, and a details update without the field keeps the stored URL.
+
 ## Checks
 
 - `php -l` on the changed PHP files.
 - `php-cs-fixer` with the project config.
 - `tsc --noEmit` and `eslint` on the changed TypeScript files.
+- `SKIP_MIGRATIONS=1 phpunit` for the new tests: 5 tests, 19 assertions, no failure. The 5 "risky" notes are the existing handler warning in this test environment.
+- `SKIP_MIGRATIONS=1 phpunit` for `ClientControllerTest`, `SettingsControllerTest`, `ServerControllerTest` and `ServerManagementControllerTest`: 27 tests, no failure.
