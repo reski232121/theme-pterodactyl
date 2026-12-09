@@ -115,7 +115,7 @@
                 </div>
                 <div class="box-footer">
                     {{ csrf_field() }}
-                    <button type="submit" class="btn btn-success pull-right">Create Announcement</button>
+                    <button type="submit" class="btn btn-primary pull-right">Create Announcement</button>
                 </div>
             </form>
         </div>

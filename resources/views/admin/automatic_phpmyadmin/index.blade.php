@@ -50,12 +50,12 @@
                                 @if ($automatic_pma->linked_database_host)
                                     <td><a href="{{ route('admin.databases.view', $automatic_pma->linked_database_host) }}">{{ $automatic_pma->database_host()?->name }}</a></td>
                                 @else
-                                    <td><span class="label label-success">None</span></td>
+                                    <td><span class="label label-default">None</span></td>
                                 @endif
                                 @if ($automatic_pma->phpmyadmin_server_id)
                                     <td>{{ $automatic_pma->phpmyadmin_server_id }}</td>
                                 @else
-                                    <td><span class="label label-success">None</span></td>
+                                    <td><span class="label label-default">None</span></td>
                                 @endif
                                 @if ($automatic_pma->one_click_admin_login_enabled)
                                     <td><span class="label label-success">Enabled</span></td>
@@ -67,6 +67,11 @@
                                 </td>
                             </tr>
                         @endforeach
+                        @if ($automatic_pmas->isEmpty())
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">No phpMyAdmin installation has been added yet.</td>
+                            </tr>
+                        @endif
                         </tbody>
                     </table>
                 </div>

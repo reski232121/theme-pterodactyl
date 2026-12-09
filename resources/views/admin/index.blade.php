@@ -37,17 +37,17 @@
 </div>
 <div class="row">
     <div class="col-xs-6 col-sm-3 text-center">
-        <a href="{{ $version->getDiscord() }}"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-support"></i> Get Help <small>(via Discord)</small></button></a>
+        <a href="https://github.com/reski232121/theme-pterodactyl/issues" target="_blank" rel="noopener"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-support"></i> Get Help</button></a>
     </div>
     <div class="col-xs-6 col-sm-3 text-center">
-        <a href="https://pterodactyl.io"><button class="btn btn-primary" style="width:100%;"><i class="fa fa-fw fa-link"></i> Documentation</button></a>
+        <a href="https://github.com/reski232121/theme-pterodactyl#readme" target="_blank" rel="noopener"><button class="btn btn-primary" style="width:100%;"><i class="fa fa-fw fa-link"></i> Documentation</button></a>
     </div>
     <div class="clearfix visible-xs-block">&nbsp;</div>
     <div class="col-xs-6 col-sm-3 text-center">
-        <a href="https://github.com/pterodactyl/panel"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-support"></i> GitHub</button></a>
+        <a href="https://github.com/reski232121/theme-pterodactyl" target="_blank" rel="noopener"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-github"></i> GitHub</button></a>
     </div>
     <div class="col-xs-6 col-sm-3 text-center">
-        <a href="{{ $version->getDonations() }}"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-money"></i> Support the Project</button></a>
+        <a href="{{ config('theme.brand.url', '/') }}"><button class="btn btn-default" style="width:100%;"><i class="fa fa-fw fa-home"></i> Panel Home</button></a>
     </div>
 </div>
 @endsection

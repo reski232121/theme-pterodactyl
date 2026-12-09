@@ -26,10 +26,11 @@ class LocaleController extends Controller
 
         // The client asks for the active language and its fallbacks in a single
         // request ("id+en"), so answer with one entry per language instead of
-        // treating the joined value as a locale name.
+        // treating the joined value as a locale name. PHP reads the "+" in a
+        // query string as a space, so split on both separators.
         $response = [];
 
-        foreach (array_unique(explode('+', (string) $request->input('locale'))) as $locale) {
+        foreach (array_unique(preg_split('/[\s+]+/', (string) $request->input('locale'))) as $locale) {
             $response[$locale][$namespace] = $this->i18n($this->loader->load($locale, $namespace));
         }
 

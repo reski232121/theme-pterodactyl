@@ -95,7 +95,7 @@
                     </div>
                     <div class="box-footer">
                         {!! csrf_field() !!}
-                        <input type="submit" value="Create Installation" class="btn btn-success btn-sm">
+                        <input type="submit" value="Create Installation" class="btn btn-primary btn-sm">
                     </div>
                 </div>
             </div>
@@ -107,9 +107,9 @@
                 </div>
                 <div class="box-body">
                     <div class="form-group col-md-12">
-                        <h4 class="text-red">IMPORTANT !</h4>
-                        <p>If you need help for anything, please join our <a href="https://discord.gg/RJ2A8yYS2m" target="_blank">Discord</a>.</p>
-                        <p>Don't forget to read the <a href="https://git.ric-rac.org/ric-rac/addons-documentation/wiki/Installing-Automatic-phpMyAdmin-for-Pterodactyl#configuration" target="_blank">documentation</a> !</p>
+                        <h4>Before you start</h4>
+                        <p>The encryption key and IV must be exactly 16 characters and must match the values in <code>token.php</code> on the phpMyAdmin server.</p>
+                        <p>Upload <code>token.php</code> and <code>token-logout.php</code> to the phpMyAdmin folder, then fill this form with the same cookie name and cookie domain.</p>
                     </div>
                 </div>
             </div>

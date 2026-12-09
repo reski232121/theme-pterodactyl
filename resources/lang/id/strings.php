@@ -91,7 +91,7 @@ return [
     'enable' => 'Aktifkan',
     'disable' => 'Nonaktifkan',
     'save' => 'Simpan',
-    'copyright' => '&copy; 2015 - :year Pterodactyl Software',
+    'copyright' => '&copy; :year ZeroSix',
 
     /*
      * String antarmuka yang dirender oleh client React. Dikirim ke panel lewat

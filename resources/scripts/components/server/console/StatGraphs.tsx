@@ -82,10 +82,16 @@ export default () => {
                 legend={
                     <>
                         <Tooltip arrow content={t('client.console.inbound')}>
-                            <CloudDownloadIcon className={'mr-2 w-4 h-4 text-orange-400'} />
+                            <span className={'mr-3 flex items-center text-neutral-300'}>
+                                <CloudDownloadIcon className={'mr-1 w-4 h-4 text-orange-400'} />
+                                {t('client.console.inbound')}
+                            </span>
                         </Tooltip>
                         <Tooltip arrow content={t('client.console.outbound')}>
-                            <CloudUploadIcon className={'w-4 h-4 text-red-400'} />
+                            <span className={'flex items-center text-neutral-300'}>
+                                <CloudUploadIcon className={'mr-1 w-4 h-4 text-red-400'} />
+                                {t('client.console.outbound')}
+                            </span>
                         </Tooltip>
                     </>
                 }

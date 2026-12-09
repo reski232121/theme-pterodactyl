@@ -35,7 +35,10 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                         >
                             {themeManifest.brand.name}
                         </a>
-                        &nbsp;&copy; {themeManifest.brand.since} - {new Date().getFullYear()}
+                        &nbsp;&copy;{' '}
+                        {themeManifest.brand.since === new Date().getFullYear()
+                            ? new Date().getFullYear()
+                            : `${themeManifest.brand.since} - ${new Date().getFullYear()}`}
                     </p>
                 </ContentContainer>
             </>

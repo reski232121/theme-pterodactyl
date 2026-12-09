@@ -28,7 +28,7 @@
                         @if(!empty($filters['event']) || !empty($filters['actor']) || !empty($filters['from']) || !empty($filters['to']))
                             <a href="{{ route('admin.activity') }}" class="btn btn-sm btn-link">Clear</a>
                         @endif
-                        <a href="{{ route('admin.activity.export', array_filter(request()->only(['event', 'actor', 'from', 'to']))) }}" class="btn btn-sm btn-success"><i class="fa fa-download"></i> Export CSV</a>
+                        <a href="{{ route('admin.activity.export', array_filter(request()->only(['event', 'actor', 'from', 'to']))) }}" class="btn btn-sm btn-primary"><i class="fa fa-download"></i> Export CSV</a>
                     </form>
                 </div>
             </div>

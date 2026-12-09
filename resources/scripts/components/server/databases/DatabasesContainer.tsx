@@ -13,6 +13,8 @@ import Fade from '@/components/elements/Fade';
 import ServerContentBlock from '@/components/elements/ServerContentBlock';
 import { useDeepMemoize } from '@/plugins/useDeepMemoize';
 import { useTranslation } from 'react-i18next';
+import { faDatabase } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/elements/EmptyState';
 
 export default () => {
     const { t } = useTranslation('strings');
@@ -55,9 +57,10 @@ export default () => {
                                 />
                             ))
                         ) : (
-                            <p css={tw`text-center text-sm text-neutral-300`}>
-                                {t(databaseLimit > 0 ? 'client.databases.empty' : 'client.databases.disabled')}
-                            </p>
+                            <EmptyState
+                                icon={faDatabase}
+                                title={t(databaseLimit > 0 ? 'client.databases.empty' : 'client.databases.disabled')}
+                            />
                         )}
                         <Can action={'database.create'}>
                             <div css={tw`mt-6 flex items-center justify-end`}>

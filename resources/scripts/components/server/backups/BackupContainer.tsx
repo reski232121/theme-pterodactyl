@@ -12,6 +12,8 @@ import ServerContentBlock from '@/components/elements/ServerContentBlock';
 import Pagination from '@/components/elements/Pagination';
 import AutomaticBackups from '@/components/server/backups/automatic/AutomaticBackups';
 import { useTranslation } from 'react-i18next';
+import { faArchive } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/elements/EmptyState';
 
 const BackupContainer = () => {
     const { t } = useTranslation('strings');
@@ -44,9 +46,10 @@ const BackupContainer = () => {
                         // Don't show any error messages if the server has no backups and the user cannot
                         // create additional ones for the server.
                         !backupLimit ? null : (
-                            <p css={tw`text-center text-sm text-neutral-300`}>
-                                {t(page > 1 ? 'client.backups.empty_page' : 'client.backups.empty')}
-                            </p>
+                            <EmptyState
+                                icon={faArchive}
+                                title={t(page > 1 ? 'client.backups.empty_page' : 'client.backups.empty')}
+                            />
                         )
                     ) : (
                         items.map((backup, index) => (
@@ -55,9 +58,7 @@ const BackupContainer = () => {
                     )
                 }
             </Pagination>
-            {backupLimit === 0 && (
-                <p css={tw`text-center text-sm text-neutral-300`}>{t('client.backups.limit_zero')}</p>
-            )}
+            {backupLimit === 0 && <EmptyState icon={faArchive} title={t('client.backups.limit_zero')} />}
             <AutomaticBackups backups={backups.automaticBackups} />
             <Can action={'backup.create'}>
                 <div css={tw`mt-6 sm:flex items-center justify-end`}>

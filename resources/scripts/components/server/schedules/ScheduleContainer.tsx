@@ -14,6 +14,8 @@ import GreyRowBox from '@/components/elements/GreyRowBox';
 import { Button } from '@/components/elements/button/index';
 import ServerContentBlock from '@/components/elements/ServerContentBlock';
 import { useTranslation } from 'react-i18next';
+import { faClock } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/elements/EmptyState';
 
 export default () => {
     const { t } = useTranslation('strings');
@@ -47,7 +49,7 @@ export default () => {
             ) : (
                 <>
                     {schedules.length === 0 ? (
-                        <p css={tw`text-sm text-center text-neutral-300`}>{t('client.schedules.empty')}</p>
+                        <EmptyState icon={faClock} title={t('client.schedules.empty')} />
                     ) : (
                         schedules.map((schedule) => (
                             <GreyRowBox

@@ -589,4 +589,74 @@
     body.skin-blue .sweet-alert .sa-icon.sa-warning .sa-dot {
         background-color: {{ $state['warning'] }};
     }
+
+    /* AdminLTE small boxes and info boxes still used solid Bootstrap colours. */
+    body.skin-blue .small-box.bg-gray,
+    body.skin-blue .small-box.bg-blue,
+    body.skin-blue .small-box.bg-green,
+    body.skin-blue .small-box.bg-yellow,
+    body.skin-blue .small-box.bg-maroon,
+    body.skin-blue .small-box.bg-red {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 12px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .small-box.bg-gray .icon,
+    body.skin-blue .small-box.bg-blue .icon,
+    body.skin-blue .small-box.bg-green .icon,
+    body.skin-blue .small-box.bg-yellow .icon,
+    body.skin-blue .small-box.bg-maroon .icon,
+    body.skin-blue .small-box.bg-red .icon {
+        color: {{ $tint($color('primary.500', '#06b6d4'), 0.25) }};
+    }
+
+    body.skin-blue .small-box-footer {
+        background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.08) }};
+        color: {{ $color('text.muted', '#94a3b8') }};
+    }
+
+    body.skin-blue .info-box.bg-green,
+    body.skin-blue .info-box.bg-blue,
+    body.skin-blue .info-box.bg-yellow,
+    body.skin-blue .info-box.bg-red,
+    body.skin-blue .info-box.bg-aqua {
+        background-color: {{ $color('surface.800', '#151a20') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 12px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+    }
+
+    body.skin-blue .info-box.bg-green .info-box-icon,
+    body.skin-blue .info-box.bg-blue .info-box-icon,
+    body.skin-blue .info-box.bg-yellow .info-box-icon,
+    body.skin-blue .info-box.bg-red .info-box-icon,
+    body.skin-blue .info-box.bg-aqua .info-box-icon {
+        background-color: {{ $tint($color('primary.500', '#06b6d4'), 0.12) }};
+        color: {{ $color('primary.400', '#22d3ee') }};
+        border-radius: 10px;
+    }
+
+    body.skin-blue .field-required {
+        color: {{ $state['danger'] }};
+    }
+
+    body.skin-blue .field-optional {
+        color: {{ $color('text.muted', '#94a3b8') }};
+    }
+
+    /* The browser file picker ignored the dark palette. */
+    body.skin-blue input[type="file"] {
+        color: {{ $color('text.muted', '#94a3b8') }};
+    }
+
+    body.skin-blue input[type="file"]::file-selector-button {
+        background-color: {{ $color('surface.700', '#101418') }};
+        border: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+        border-radius: 6px;
+        color: {{ $color('text.main', '#e8f0f5') }};
+        padding: 4px 10px;
+        margin-right: 10px;
+    }
 </style>

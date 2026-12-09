@@ -129,7 +129,6 @@ export default ({ servers }: { servers: Server[] }) => {
                     label={t('client.summary.visible')}
                     value={String(summary.sampled)}
                     detail={t('client.summary.running', { online: summary.online, sampled: summary.sampled })}
-                    meter={percent(summary.online, summary.sampled)}
                 />
                 <Card
                     icon={faMicrochip}

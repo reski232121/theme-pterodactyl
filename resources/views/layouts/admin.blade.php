@@ -191,7 +191,7 @@
                     <strong><i class="fa fa-fw {{ $appIsGit ? 'fa-git-square' : 'fa-code-fork' }}"></i></strong> {{ $appVersion }}<br />
                     <strong><i class="fa fa-fw fa-clock-o"></i></strong> {{ round(microtime(true) - LARAVEL_START, 3) }}s
                 </div>
-                Copyright &copy; {{ config('theme.brand.since') ?: date('Y') }} - {{ date('Y') }} <a href="{{ config('theme.brand.url', '/') }}">{{ config('theme.brand.name') ?: config('app.name') }}</a>.
+                Copyright &copy; @if (config('theme.brand.since') && config('theme.brand.since') != date('Y')){{ config('theme.brand.since') }} - @endif{{ date('Y') }} <a href="{{ config('theme.brand.url', '/') }}">{{ config('theme.brand.name') ?: config('app.name') }}</a>.
             </footer>
         </div>
         @section('footer-scripts')

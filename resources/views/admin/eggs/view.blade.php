@@ -43,7 +43,7 @@
                         </div>
                         <div class="col-xs-4">
                             {!! csrf_field() !!}
-                            <button type="submit" name="_method" value="PUT" class="btn btn-sm btn-danger pull-right">Update Egg</button>
+                            <button type="submit" name="_method" value="PUT" class="btn btn-sm btn-primary pull-right">Update Egg</button>
                         </div>
                     </div>
                 </div>

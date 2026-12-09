@@ -49,6 +49,11 @@
                                     <td class="text-center">{{ $mount->servers_count }}</td>
                                 </tr>
                             @endforeach
+                            @if ($mounts->isEmpty())
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">No mounts have been created yet.</td>
+                                </tr>
+                            @endif
                         </tbody>
                     </table>
                 </div>

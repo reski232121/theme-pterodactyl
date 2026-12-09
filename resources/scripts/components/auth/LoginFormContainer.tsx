@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { Form } from 'formik';
 import styled from 'styled-components/macro';
-import { breakpoint } from '@/theme';
+import { breakpoint, themeManifest } from '@/theme';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import tw from 'twin.macro';
 
@@ -61,15 +61,18 @@ export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => 
             </div>
         </Form>
         <p css={tw`text-center text-neutral-500 text-xs mt-4`}>
-            &copy; 2015 - {new Date().getFullYear()}&nbsp;
             <a
                 rel={'noopener nofollow noreferrer'}
-                href={'https://pterodactyl.io'}
-                target={'_blank'}
+                href={themeManifest.brand.url}
+                target={themeManifest.brand.url.startsWith('http') ? '_blank' : undefined}
                 css={tw`no-underline text-neutral-500 hover:text-neutral-300`}
             >
-                Pterodactyl Software
+                {themeManifest.brand.name}
             </a>
+            &nbsp;&copy;{' '}
+            {themeManifest.brand.since === new Date().getFullYear()
+                ? new Date().getFullYear()
+                : `${themeManifest.brand.since} - ${new Date().getFullYear()}`}
         </p>
     </Container>
 ));

@@ -91,7 +91,7 @@ return [
     'enable' => 'Enable',
     'disable' => 'Disable',
     'save' => 'Save',
-    'copyright' => '&copy; 2015 - :year Pterodactyl Software',
+    'copyright' => '&copy; :year ZeroSix',
 
     /*
      * Interface strings rendered by the React client. They are served to the
