@@ -10,6 +10,7 @@ import getServerBackups, { Context as ServerBackupContext } from '@/api/swr/getS
 import { ServerContext } from '@/state/server';
 import ServerContentBlock from '@/components/elements/ServerContentBlock';
 import Pagination from '@/components/elements/Pagination';
+import AutomaticBackups from '@/components/server/backups/automatic/AutomaticBackups';
 import { useTranslation } from 'react-i18next';
 
 const BackupContainer = () => {
@@ -57,6 +58,7 @@ const BackupContainer = () => {
             {backupLimit === 0 && (
                 <p css={tw`text-center text-sm text-neutral-300`}>{t('client.backups.limit_zero')}</p>
             )}
+            <AutomaticBackups backups={backups.automaticBackups} />
             <Can action={'backup.create'}>
                 <div css={tw`mt-6 sm:flex items-center justify-end`}>
                     {backupLimit > 0 && backups.backupCount > 0 && (

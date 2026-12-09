@@ -86,6 +86,19 @@ Route::get('/activity', [Admin\ActivityLogController::class, 'index'])->name('ad
 
 /*
 |--------------------------------------------------------------------------
+| Automatic Backup Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/backup
+|
+*/
+Route::group(['prefix' => 'backup'], function () {
+    Route::get('/', [Admin\Backup\AutomaticBackupController::class, 'index'])->name('admin.backup');
+    Route::post('/', [Admin\Backup\AutomaticBackupController::class, 'update'])->name('admin.backup.update');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Settings Controller Routes
 |--------------------------------------------------------------------------
 |

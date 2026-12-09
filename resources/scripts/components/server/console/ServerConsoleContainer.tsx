@@ -42,6 +42,15 @@ const ServerConsoleContainer = () => {
                         }
                     >
                         {name}
+                        {isNodeUnderMaintenance && (
+                            <span
+                                className={
+                                    'rounded-full px-2 py-px text-xs ml-4 uppercase bg-red-600 text-red-100 align-middle'
+                                }
+                            >
+                                {t('client.status.maintenance')}
+                            </span>
+                        )}
                     </h1>
                     <p className={'text-sm line-clamp-2'}>{description}</p>
                 </div>

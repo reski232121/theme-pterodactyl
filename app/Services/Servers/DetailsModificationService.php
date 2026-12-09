@@ -34,6 +34,7 @@ class DetailsModificationService
                 'owner_id' => Arr::get($data, 'owner_id'),
                 'name' => Arr::get($data, 'name'),
                 'description' => Arr::get($data, 'description') ?? '',
+                'webhook_url' => Arr::get($data, 'webhook_url') ?: null,
                 'notes' => Arr::get($data, 'notes'),
                 'tags' => $this->tags(Arr::get($data, 'tags')),
             ])->saveOrFail();

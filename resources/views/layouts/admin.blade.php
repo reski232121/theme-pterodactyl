@@ -139,6 +139,11 @@
                                 <i class="fa fa-database"></i> <span>Automatic phpMyAdmin</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.backup') ?: 'active' }}">
+                            <a href="{{ route('admin.backup') }}">
+                                <i class="fa fa-folder-open"></i> <span>Auto Backup</span>
+                            </a>
+                        </li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
                             <a href="{{ route('admin.nests') }}">
                                 <i class="fa fa-th-large"></i> <span>Nests</span>

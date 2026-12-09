@@ -2,6 +2,7 @@
 
 namespace Pterodactyl\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Pterodactyl\Contracts\Models\Identifiable;
 use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $uuid
  * @property bool $is_successful
  * @property bool $is_locked
+ * @property bool $is_automatic
  * @property string $name
  * @property string[] $ignored_files
  * @property string $disk
@@ -48,6 +50,7 @@ class Backup extends Model implements Identifiable
         'id' => 'int',
         'is_successful' => 'bool',
         'is_locked' => 'bool',
+        'is_automatic' => 'bool',
         'ignored_files' => 'array',
         'bytes' => 'int',
         'completed_at' => 'datetime',
@@ -56,6 +59,7 @@ class Backup extends Model implements Identifiable
     protected $attributes = [
         'is_successful' => false,
         'is_locked' => false,
+        'is_automatic' => false,
         'checksum' => null,
         'bytes' => 0,
         'upload_id' => null,
@@ -68,6 +72,7 @@ class Backup extends Model implements Identifiable
         'uuid' => 'required|uuid',
         'is_successful' => 'boolean',
         'is_locked' => 'boolean',
+        'is_automatic' => 'boolean',
         'name' => 'required|string',
         'ignored_files' => 'array',
         'disk' => 'required|string',
@@ -75,6 +80,14 @@ class Backup extends Model implements Identifiable
         'bytes' => 'numeric',
         'upload_id' => 'nullable|string',
     ];
+
+    /**
+     * Returns only the backups that the automatic backup command created.
+     */
+    public function scopeAutomatic(Builder $builder): Builder
+    {
+        return $builder->where('is_automatic', true);
+    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Pterodactyl\Models\Server, $this>

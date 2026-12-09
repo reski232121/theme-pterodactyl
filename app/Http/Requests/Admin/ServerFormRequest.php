@@ -15,6 +15,7 @@ class ServerFormRequest extends AdminFormRequest
     {
         $rules = Server::getRules();
         $rules['description'][] = 'nullable';
+        $rules['webhook_url'] = ['nullable', 'string', 'max:500', new \Pterodactyl\Rules\ValidDiscordWebhookUrl()];
         $rules['custom_image'] = 'sometimes|nullable|string';
 
         return $rules;

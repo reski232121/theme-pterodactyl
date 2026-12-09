@@ -23,9 +23,11 @@ class ServerDetailsFormRequest extends AdminFormRequest
             'notes',
             'tags',
             'subdomain',
+            'webhook_url',
         ])->toArray();
 
         $rules['description'][] = 'nullable';
+        $rules['webhook_url'] = ['nullable', 'string', 'max:500', new \Pterodactyl\Rules\ValidDiscordWebhookUrl()];
         $rules['subdomain'][] = 'regex:/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/';
 
         return $rules;

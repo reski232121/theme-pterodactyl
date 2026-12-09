@@ -41,6 +41,17 @@ class SettingsServiceProvider extends ServiceProvider
         'subdomain:cloudflare_token',
         'subdomain:cloudflare_zone',
         'webhook:discord_url',
+        'webhook:discord_username',
+        'webhook:discord_author',
+        'webhook:discord_color',
+        'webhook:notify_admin',
+        'backup:auto:enabled',
+        'backup:auto:run',
+        'backup:auto:days',
+        'backup:auto:weeks',
+        'backup:auto:months',
+        'backup:auto:name',
+        'backup:auto:excluded_nodes',
     ];
 
     /**

@@ -50,6 +50,12 @@
                                 <label for="pStartOnCreation" class="strong">Start Server when Installed</label>
                             </div>
                         </div>
+
+                        <div class="form-group">
+                            <label for="pWebhookUrl" class="control-label">Discord Webhook URL</label>
+                            <input type="text" id="pWebhookUrl" name="webhook_url" class="form-control" value="{{ old('webhook_url') }}" placeholder="https://discord.com/api/webhooks/...">
+                            <p class="text-muted small">Optional. Activity for this server is posted to this webhook instead of the panel webhook.</p>
+                        </div>
                     </div>
                 </div>
             </div>

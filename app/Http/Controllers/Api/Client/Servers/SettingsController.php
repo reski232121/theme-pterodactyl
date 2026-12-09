@@ -36,9 +36,11 @@ class SettingsController extends ClientApiController
     {
         $name = $request->input('name');
         $description = $request->has('description') ? (string) $request->input('description') : $server->description;
+        $webhookUrl = $request->has('webhook_url') ? ($request->input('webhook_url') ?: null) : $server->webhook_url;
         $this->repository->update($server->id, [
             'name' => $name,
             'description' => $description,
+            'webhook_url' => $webhookUrl,
         ]);
 
         if ($server->name !== $name) {
@@ -50,6 +52,12 @@ class SettingsController extends ClientApiController
         if ($server->description !== $description) {
             Activity::event('server:settings.description')
                 ->property(['old' => $server->description, 'new' => $description])
+                ->log();
+        }
+
+        if ($server->webhook_url !== $webhookUrl) {
+            Activity::event('server:settings.webhook')
+                ->property(['old' => $server->webhook_url ? 'set' : 'empty', 'new' => $webhookUrl ? 'set' : 'empty'])
                 ->log();
         }
 

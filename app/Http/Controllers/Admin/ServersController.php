@@ -73,7 +73,7 @@ class ServersController extends Controller
     public function setDetails(ServerDetailsFormRequest $request, Server $server): RedirectResponse
     {
         $this->detailsModificationService->handle($server, $request->normalize([
-            'owner_id', 'external_id', 'name', 'description', 'notes', 'tags',
+            'owner_id', 'external_id', 'name', 'description', 'webhook_url', 'notes', 'tags',
         ]));
 
         $this->subdomainService->assign($server, $request->input('subdomain'));

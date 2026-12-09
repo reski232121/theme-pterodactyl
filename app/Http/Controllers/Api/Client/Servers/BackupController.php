@@ -49,10 +49,15 @@ class BackupController extends ClientApiController
 
         $limit = min($request->query('per_page') ?? 20, 50);
 
-        return $this->fractal->collection($server->backups()->paginate($limit))
+        $automatic = $this->fractal->collection(
+            $server->backups()->automatic()->orderByDesc('created_at')->get()
+        )->transformWith($this->getTransformer(BackupTransformer::class))->toArray()['data'];
+
+        return $this->fractal->collection($server->backups()->where('is_automatic', false)->paginate($limit))
             ->transformWith($this->getTransformer(BackupTransformer::class))
             ->addMeta([
                 'backup_count' => $this->repository->getNonFailedBackups($server)->count(),
+                'automatic_backups' => $automatic,
             ])
             ->toArray();
     }
@@ -107,6 +112,8 @@ class BackupController extends ClientApiController
             throw new AuthorizationException();
         }
 
+        $this->guardAgainstAutomatic($backup);
+
         $action = $backup->is_locked ? 'server:backup.unlock' : 'server:backup.lock';
 
         $backup->update(['is_locked' => !$backup->is_locked]);
@@ -146,6 +153,8 @@ class BackupController extends ClientApiController
             throw new AuthorizationException();
         }
 
+        $this->guardAgainstAutomatic($backup);
+
         $this->deleteBackupService->handle($backup);
 
         Activity::event('server:backup.delete')
@@ -154,6 +163,17 @@ class BackupController extends ClientApiController
             ->log();
 
         return new JsonResponse([], JsonResponse::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Automatic backups belong to the panel rule and are not changed by users.
+     * They can still be downloaded, and restoring one stays allowed.
+     */
+    private function guardAgainstAutomatic(Backup $backup, bool $blockRestore = true): void
+    {
+        if ($backup->is_automatic && $blockRestore) {
+            throw new BadRequestHttpException('This backup was created automatically and cannot be changed from the client.');
+        }
     }
 
     /**

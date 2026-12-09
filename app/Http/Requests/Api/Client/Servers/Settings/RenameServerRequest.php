@@ -27,6 +27,7 @@ class RenameServerRequest extends ClientApiRequest implements ClientPermissionsR
         return [
             'name' => Server::getRules()['name'],
             'description' => 'string|nullable',
+            'webhook_url' => ['nullable', 'string', 'max:500', new \Pterodactyl\Rules\ValidDiscordWebhookUrl()],
         ];
     }
 }

@@ -119,6 +119,7 @@ return [
         'settings' => [
             'rename' => 'Mengganti nama server dari :old menjadi :new',
             'description' => 'Mengubah deskripsi server dari :old menjadi :new',
+            'webhook' => 'Mengubah webhook Discord server',
         ],
         'startup' => [
             'edit' => 'Mengubah variabel :variable dari ":old" menjadi ":new"',

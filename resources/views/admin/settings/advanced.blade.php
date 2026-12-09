@@ -124,7 +124,31 @@
                             <div class="form-group col-md-12">
                                 <label class="control-label">Discord webhook URL</label>
                                 <input type="url" class="form-control" name="webhook:discord_url" value="{{ old('webhook:discord_url', config('webhook.discord_url')) }}" placeholder="https://discord.com/api/webhooks/...">
-                                <p class="text-muted small">When set, server activity events are posted to this channel as embeds. Leave empty to disable. Events containing passwords, tokens or secrets are never sent.</p>
+                                <p class="text-muted small">When set, server activity events are posted to this channel as embeds. Leave empty to disable. Only Discord webhook addresses are accepted. Events containing passwords, tokens or secrets are never sent.</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label">Bot username</label>
+                                <input type="text" class="form-control" name="webhook:discord_username" maxlength="80" value="{{ old('webhook:discord_username', config('webhook.discord_username')) }}">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label">Embed author</label>
+                                <input type="text" class="form-control" name="webhook:discord_author" maxlength="256" value="{{ old('webhook:discord_author', config('webhook.discord_author')) }}">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label">Embed color</label>
+                                <input type="text" class="form-control" name="webhook:discord_color" maxlength="7" value="{{ old('webhook:discord_color', config('webhook:discord_color')) }}" placeholder="#06B6D4">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label">Admin actions</label>
+                                <select class="form-control" name="webhook:notify_admin">
+                                    <option value="false" @if(!config('webhook.notify_admin')) selected @endif>Do not report</option>
+                                    <option value="true" @if(config('webhook.notify_admin')) selected @endif>Report successful admin changes</option>
+                                </select>
+                                <p class="text-muted small">Posts one embed for each successful create, update or delete in the admin area.</p>
                             </div>
                         </div>
                     </div>

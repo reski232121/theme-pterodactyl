@@ -18,6 +18,7 @@ import { Textarea } from '@/components/elements/Input';
 interface Values {
     name: string;
     description: string;
+    webhookUrl: string;
 }
 
 const RenameServerBox = () => {
@@ -34,6 +35,17 @@ const RenameServerBox = () => {
                         <FormikField as={Textarea} name={'description'} rows={3} />
                     </FormikFieldWrapper>
                 </div>
+                <div css={tw`mt-6`}>
+                    <Field
+                        id={'webhookUrl'}
+                        name={'webhookUrl'}
+                        label={'Discord Webhook URL'}
+                        type={'text'}
+                        description={
+                            'Optional. Activity for this server goes to this webhook instead of the panel webhook.'
+                        }
+                    />
+                </div>
                 <div css={tw`mt-6 text-right`}>
                     <Button type={'submit'}>Save</Button>
                 </div>
@@ -47,10 +59,10 @@ export default () => {
     const setServer = ServerContext.useStoreActions((actions) => actions.server.setServer);
     const { addError, clearFlashes } = useStoreActions((actions: Actions<ApplicationStore>) => actions.flashes);
 
-    const submit = ({ name, description }: Values, { setSubmitting }: FormikHelpers<Values>) => {
+    const submit = ({ name, description, webhookUrl }: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes('settings');
-        renameServer(server.uuid, name, description)
-            .then(() => setServer({ ...server, name, description }))
+        renameServer(server.uuid, name, description, webhookUrl)
+            .then(() => setServer({ ...server, name, description, webhookUrl: webhookUrl || null }))
             .catch((error) => {
                 console.error(error);
                 addError({ key: 'settings', message: httpErrorToHuman(error) });
@@ -64,10 +76,12 @@ export default () => {
             initialValues={{
                 name: server.name,
                 description: server.description,
+                webhookUrl: server.webhookUrl || '',
             }}
             validationSchema={object().shape({
                 name: string().required().min(1),
                 description: string().nullable(),
+                webhookUrl: string().nullable(),
             })}
         >
             <RenameServerBox />

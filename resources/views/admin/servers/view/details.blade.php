@@ -47,6 +47,11 @@
                         <p class="text-muted small">A brief description of this server.</p>
                     </div>
                     <div class="form-group">
+                        <label for="webhook_url" class="control-label">Discord Webhook URL</label>
+                        <input type="text" name="webhook_url" id="webhook_url" class="form-control" maxlength="500" value="{{ old('webhook_url', $server->webhook_url) }}" placeholder="https://discord.com/api/webhooks/...">
+                        <p class="text-muted small">Optional. Activity for this server is posted to this webhook instead of the panel webhook. Only Discord webhook addresses are accepted.</p>
+                    </div>
+                    <div class="form-group">
                         <label for="notes" class="control-label">Admin Notes</label>
                         <textarea name="notes" rows="3" class="form-control" maxlength="2000">{{ old('notes', $server->notes) }}</textarea>
                         <p class="text-muted small">Private notes for administrators. Not shown to the server owner.</p>

@@ -25,6 +25,7 @@ use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
  * @property int $node_id
  * @property string $name
  * @property string $description
+ * @property string|null $webhook_url
  * @property string|null $notes
  * @property array|null $tags
  * @property string|null $subdomain
@@ -159,6 +160,7 @@ class Server extends Model implements Identifiable
         'name' => 'required|string|min:1|max:191',
         'node_id' => 'required|exists:nodes,id',
         'description' => 'string',
+        'webhook_url' => 'nullable|string|max:500',
         'notes' => 'nullable|string|max:2000',
         'tags' => 'nullable|string|max:191',
         'subdomain' => 'sometimes|nullable|string|max:191',

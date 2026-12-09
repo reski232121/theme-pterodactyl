@@ -20,6 +20,8 @@ class InitiateBackupService
 
     private bool $isLocked = false;
 
+    private bool $isAutomatic = false;
+
     /**
      * InitiateBackupService constructor.
      */
@@ -39,6 +41,18 @@ class InitiateBackupService
     public function setIsLocked(bool $isLocked): self
     {
         $this->isLocked = $isLocked;
+
+        return $this;
+    }
+
+    /**
+     * Mark this backup as created by the automatic backup command. Automatic
+     * backups are not shown in the normal client backup list and cannot be
+     * changed by users.
+     */
+    public function setAutomatic(bool $automatic): self
+    {
+        $this->isAutomatic = $automatic;
 
         return $this;
     }
@@ -115,6 +129,7 @@ class InitiateBackupService
                 'ignored_files' => array_values($this->ignoredFiles),
                 'disk' => $this->backupManager->getDefaultAdapter(),
                 'is_locked' => $this->isLocked,
+                'is_automatic' => $this->isAutomatic,
             ], true, true);
 
             $this->daemonBackupRepository->setServer($server)

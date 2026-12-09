@@ -1,28 +1,40 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Trusted Proxies
+|--------------------------------------------------------------------------
+|
+| When the panel runs behind a reverse proxy (nginx, Traefik, Docker, a load
+| balancer or Cloudflare) the request address is the proxy address, not the
+| visitor address. The proxies listed here are trusted to report the real
+| client address in the X-Forwarded-* headers.
+|
+| Set TRUSTED_PROXIES in the .env file to a comma separated list of proxy IP
+| addresses or CIDR ranges. Use "*" to trust any proxy that connects directly
+| to the panel, or "**" to also trust the proxies in front of it.
+|
+| When the variable is empty, loopback and private network ranges are trusted.
+| This covers the common case of a reverse proxy on the same host or network.
+| Never trust a public range you do not control, because a visitor can then
+| forge the address that the activity log records.
+|
+*/
+
+$proxies = env('TRUSTED_PROXIES');
+
+$defaults = [
+    '127.0.0.1',
+    '::1',
+    '10.0.0.0/8',
+    '172.16.0.0/12',
+    '192.168.0.0/16',
+];
+
 return [
-    /*
-     * Set trusted proxy IP addresses.
-     *
-     * Both IPv4 and IPv6 addresses are
-     * supported, along with CIDR notation.
-     *
-     * The "*" character is syntactic sugar
-     * within TrustedProxy to trust any proxy
-     * that connects directly to your server,
-     * a requirement when you cannot know the address
-     * of your proxy (e.g. if using Rackspace balancers).
-     *
-     * The "**" character is syntactic sugar within
-     * TrustedProxy to trust not just any proxy that
-     * connects directly to your server, but also
-     * proxies that connect to those proxies, and all
-     * the way back until you reach the original source
-     * IP. It will mean that $request->getClientIp()
-     * always gets the originating client IP, no matter
-     * how many proxies that client's request has
-     * subsequently passed through.
-     */
-    'proxies' => in_array(env('TRUSTED_PROXIES', []), ['*', '**']) ?
-        env('TRUSTED_PROXIES') : explode(',', env('TRUSTED_PROXIES') ?? ''),
+    'proxies' => match (true) {
+        in_array($proxies, ['*', '**'], true) => $proxies,
+        is_null($proxies) || trim((string) $proxies) === '' => $defaults,
+        default => array_values(array_filter(array_map('trim', explode(',', (string) $proxies)))),
+    },
 ];
