@@ -11,6 +11,7 @@ use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Pterodactyl\Services\Telemetry\TelemetryCollectionService;
 use Pterodactyl\Console\Commands\Backups\AutomaticBackupCommand;
 use Pterodactyl\Console\Commands\Schedule\ProcessRunnableCommand;
+use Pterodactyl\Console\Commands\Backups\AutomaticDatabaseBackupCommand;
 use Pterodactyl\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
 use Pterodactyl\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
 
@@ -42,6 +43,13 @@ class Kernel extends ConsoleKernel
             ->dailyAt(config('backup.auto.run', '02:00'))
             ->withoutOverlapping()
             ->when(fn () => (bool) config('backup.auto.enabled', false));
+
+        // Automatic SQL dumps of every server database. The same admin page
+        // stores the run time, the name and the retention window.
+        $schedule->command(AutomaticDatabaseBackupCommand::class)
+            ->dailyAt(config('backup.database.auto.run', '03:00'))
+            ->withoutOverlapping()
+            ->when(fn () => (bool) config('backup.database.auto.enabled', false));
 
         if (config('backups.prune_age')) {
             // Every 30 minutes, run the backup pruning command so that any abandoned backups can be deleted.

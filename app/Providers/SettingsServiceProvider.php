@@ -45,6 +45,8 @@ class SettingsServiceProvider extends ServiceProvider
         'webhook:discord_author',
         'webhook:discord_color',
         'webhook:notify_admin',
+        'webhook:activity_title',
+        'webhook:admin_title',
         'backup:auto:enabled',
         'backup:auto:run',
         'backup:auto:days',
@@ -52,6 +54,13 @@ class SettingsServiceProvider extends ServiceProvider
         'backup:auto:months',
         'backup:auto:name',
         'backup:auto:excluded_nodes',
+        'backup:database:auto:enabled',
+        'backup:database:auto:run',
+        'backup:database:auto:days',
+        'backup:database:auto:weeks',
+        'backup:database:auto:months',
+        'backup:database:auto:name',
+        'backup:database:auto:excluded_hosts',
     ];
 
     /**

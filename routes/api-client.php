@@ -76,6 +76,8 @@ Route::group([
 
     Route::group(['prefix' => '/databases'], function () {
         Route::get('/', [Client\Servers\DatabaseController::class, 'index']);
+        Route::get('/backups', [Client\Servers\DatabaseBackupController::class, 'index']);
+        Route::get('/backups/{backup}/download', [Client\Servers\DatabaseBackupController::class, 'download']);
         Route::middleware([ResourceLimit::Database->middleware()])
             ->post('/', [Client\Servers\DatabaseController::class, 'store']);
         Route::post('/{database}/rotate-password', [Client\Servers\DatabaseController::class, 'rotatePassword']);

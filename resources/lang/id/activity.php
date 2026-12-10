@@ -68,6 +68,9 @@ return [
             'rotate-password' => 'Mengganti kata sandi basis data :name',
             'view-on-phpmyadmin' => 'Membuka basis data :name di phpMyAdmin',
             'delete' => 'Menghapus basis data :name',
+            'backup' => [
+                'download' => 'Mengunduh cadangan basis data :name',
+            ],
         ],
         'file' => [
             'compress_one' => 'Mengompres :directory:files.0',

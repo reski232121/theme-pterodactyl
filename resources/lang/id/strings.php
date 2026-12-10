@@ -238,6 +238,10 @@ return [
             'password' => 'Kata Sandi',
             'jdbc' => 'String Koneksi JDBC',
             'rotate_password' => 'Ganti Kata Sandi',
+            'backups_title' => 'Cadangan Basis Data Otomatis',
+            'backups_help' => 'Panel membuat cadangan ini. Satu cadangan memuat seluruh isi basis data. Hubungi administrator bila perlu memulihkannya.',
+            'backup_created' => 'Dibuat',
+            'backup_download' => 'Unduh',
         ],
         'network' => [
             'title' => 'Jaringan',

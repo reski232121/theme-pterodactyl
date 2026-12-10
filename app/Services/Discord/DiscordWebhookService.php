@@ -20,6 +20,10 @@ use Pterodactyl\Extensions\ActivityLog\ActivityDescription;
  */
 class DiscordWebhookService
 {
+    public function __construct(private DiscordEmbedText $text)
+    {
+    }
+
     private const SENSITIVE_EVENT = '/password|token|api-key|secret|email-changed|reset-password|webhook/i';
 
     private const SENSITIVE_FIELD = '/password|passwd|token|secret|api[-_]?key|authorization|cookie|_token|webhook/i';
@@ -61,6 +65,12 @@ class DiscordWebhookService
         }
 
         $actor = $log->actor instanceof User ? $log->actor->email : 'System';
+        $text = $this->text->forEvent(
+            $log->event,
+            ['server' => $server?->name ?? '-', 'actor' => $actor],
+            ActivityDescription::forLog($log)
+        );
+
         $fields = [
             $this->field('Event', $log->event),
             $this->field('Actor', $actor),
@@ -70,7 +80,7 @@ class DiscordWebhookService
             $fields[] = $this->field('Server', $server->name);
         }
 
-        $this->send($url, 'ZeroSix activity', ActivityDescription::forLog($log), $fields);
+        $this->send($url, $text['title'], $text['description'], $fields);
     }
 
     /**
@@ -102,7 +112,9 @@ class DiscordWebhookService
             $fields[] = $this->field($key, $value);
         }
 
-        $this->send((string) config('webhook.discord_url'), 'ZeroSix admin action', (string) $name, $fields);
+        $text = $this->text->forAdminAction((string) $name, ['actor' => $actor]);
+
+        $this->send((string) config('webhook.discord_url'), $text['title'], $text['description'], $fields);
     }
 
     /**

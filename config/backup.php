@@ -24,4 +24,28 @@ return [
         'name' => 'Automatic Backup [DATE]',
         'excluded_nodes' => [],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Automatic database backup defaults
+    |--------------------------------------------------------------------------
+    |
+    | The defaults below control the daily SQL dump of every server database.
+    | The dump needs the mysqldump program on the panel host.
+    |
+    */
+
+    'database' => [
+        'mysqldump' => env('ZEROSIX_MYSQLDUMP', 'mysqldump'),
+        'timeout' => (int) env('ZEROSIX_MYSQLDUMP_TIMEOUT', 900),
+        'auto' => [
+            'enabled' => false,
+            'run' => '03:00',
+            'days' => 7,
+            'weeks' => 4,
+            'months' => 11,
+            'name' => 'Automatic Database Backup [DATE]',
+            'excluded_hosts' => [],
+        ],
+    ],
 ];

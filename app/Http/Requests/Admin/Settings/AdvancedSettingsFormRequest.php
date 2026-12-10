@@ -31,11 +31,6 @@ class AdvancedSettingsFormRequest extends AdminFormRequest
                 'between:1024,65535',
                 'gt:pterodactyl:client_features:allocations:range_start',
             ],
-            'webhook:discord_url' => ['nullable', 'string', 'max:500', new \Pterodactyl\Rules\ValidDiscordWebhookUrl()],
-            'webhook:discord_username' => 'nullable|string|max:80',
-            'webhook:discord_author' => 'nullable|string|max:256',
-            'webhook:discord_color' => ['nullable', 'string', 'regex:/^#?[0-9a-fA-F]{6}$/'],
-            'webhook:notify_admin' => 'required|in:true,false',
         ];
     }
 
@@ -50,11 +45,6 @@ class AdvancedSettingsFormRequest extends AdminFormRequest
             'pterodactyl:client_features:allocations:enabled' => 'Auto Create Allocations Enabled',
             'pterodactyl:client_features:allocations:range_start' => 'Starting Port',
             'pterodactyl:client_features:allocations:range_end' => 'Ending Port',
-            'webhook:discord_url' => 'Discord webhook URL',
-            'webhook:discord_username' => 'Discord username',
-            'webhook:discord_author' => 'Discord embed author',
-            'webhook:discord_color' => 'Discord embed color',
-            'webhook:notify_admin' => 'Report admin actions',
         ];
     }
 }

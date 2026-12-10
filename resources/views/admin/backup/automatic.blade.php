@@ -5,7 +5,7 @@
 @endsection
 
 @section('content-header')
-    <h1>Auto Backup<small>Create one file backup per day for every server.</small></h1>
+    <h1>Auto Backup<small>Create one file backup and one database dump per day for every server.</small></h1>
     <ol class="breadcrumb">
         <li><a href="{{ route('admin.index') }}">Admin</a></li>
         <li class="active">Auto Backup</li>
@@ -90,6 +90,8 @@
         </div>
     </div>
 </div>
+
+@include('admin.backup.database')
 @endsection
 
 @section('footer-scripts')
@@ -97,6 +99,9 @@
     <script>
         $('#excluded_nodes').select2({
             placeholder: '- Select Excluded Node(s) -',
+        });
+        $('#excluded_hosts').select2({
+            placeholder: '- Select Excluded Database Host(s) -',
         });
     </script>
 @endsection

@@ -282,3 +282,21 @@ Catatan poin diskusi dan keputusan, dari yang paling awal.
 78. **Perbaikan semua temuan audit**: akar bug bahasa ternyata PHP membaca `+` pada query `locale=id+en` sebagai spasi, jadi `LocaleRequest` dan `LocaleController` sekarang menerima/memecah `+` maupun spasi. Footer login, footer client, dan footer admin memakai brand theme serta tidak lagi menampilkan tahun dobel; key `copyright` di locale `en`/`id` menjadi `© :year ZeroSix`. Sisa UI bawaan dibereskan: `.small-box` dan `.info-box` AdminLTE, `.field-required`, input file browser, tombol "Update Egg" dan aksi utama lain ke `btn-primary`, tombol bantuan admin ke repo theme, kotak IMPORTANT phpMyAdmin diganti catatan `token.php`, pesan tabel kosong Mounts dan phpMyAdmin, placeholder SFTP alias, ilustrasi 404/error baru, atribut `lang`, label Inbound/Outbound pada grafik Network, dan meter merah pada kartu "Visible" dihapus. Empty state client baru (`EmptyState.tsx`) dipakai di Backups, Databases, dan Schedules. Versi tetap `1.2.1`. Pemeriksaan: `php -l`, `view:cache`, `tsc --noEmit`, `eslint` lulus; phpunit butuh MySQL dan tidak dijalankan. Detail di `changes/2026-12-09-audit-fixes.md`.
 
 79. **Build frontend dan rilis ulang 1.2.1**: `yarn build:production` lulus (webpack compiled successfully, 34,45 detik, tanpa error). Tag `1.2.1` digeser dari `640f40572` ke `575e7b72` (commit perbaikan audit); workflow `Release` (`run 48385315939`, event push, `head_branch` `1.2.1`) selesai `success`. Aset baru: `panel.tar.gz` sha256 `8a53f5e82598c56e63122746cd6bd2d948d3fd0235eb4fef2163781fb82d9c3c` (1.972.016 byte) dan `panel.zip` sha256 `7c69975b8314f0a5f88b68e8e8f9697e2cad8c3268db9281cc36b2a3ab75d5fe` (2.557.515 byte). Isi `panel.tar.gz` sudah dicek: 1.426 entri, `LocaleController` memakai `preg_split('/[\s+]+/')`, `EmptyState.tsx` ada, `theme.json` tetap `1.2.1`.
+
+80. **Lengkapi dua bagian addon yang belum masuk**: (a) backup database otomatis
+    dibuat sebagai fitur ZeroSix sendiri karena addon aslinya bergantung pada
+    tabel/service backup database yang tidak ada di panel — tabel
+    `database_backups`, `DatabaseBackupService` (mysqldump di host panel,
+    kredensial lewat file opsi sementara `0600`, file dump `0640`),
+    `AutomaticDatabaseBackupService` (satu dump per database per hari dengan
+    retensi hari/minggu/bulan), command `p:dbbackups:auto`, pengaturan kedua di
+    `/admin/backup`, serta daftar dan unduhan di halaman Databases client
+    (unduh butuh `database.view_password`); (b) teks embed Discord kini bisa
+    diatur di `Settings -> Discord`: template judul activity dan aksi admin plus
+    tabel `discord_embed_messages` untuk teks per event dengan placeholder
+    `:event`, `:server`, `:actor`, `:description`, `:action`. Kotak Discord di
+    halaman Advanced dipindah ke halaman baru. Versi tetap `1.2.1`; tag dan
+    arsip rilis belum diubah. Pemeriksaan: `php -l`, `view:cache`, `route:list`,
+    `tsc`, `eslint`, dan `yarn build:production` lulus; panel live dan
+    `mysqldump` sungguhan belum diuji. Detail di
+    `changes/2026-12-10-database-backup-and-discord-embed-text.md`.

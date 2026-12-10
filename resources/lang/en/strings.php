@@ -238,6 +238,10 @@ return [
             'password' => 'Password',
             'jdbc' => 'JDBC Connection String',
             'rotate_password' => 'Rotate Password',
+            'backups_title' => 'Automatic Database Backup(s)',
+            'backups_help' => 'The panel creates these dumps. A dump contains the full database content. Ask an administrator for help if you need to restore one.',
+            'backup_created' => 'Created',
+            'backup_download' => 'Download',
         ],
         'network' => [
             'title' => 'Network',

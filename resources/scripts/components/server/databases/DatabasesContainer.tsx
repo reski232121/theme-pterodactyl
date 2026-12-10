@@ -15,6 +15,7 @@ import { useDeepMemoize } from '@/plugins/useDeepMemoize';
 import { useTranslation } from 'react-i18next';
 import { faDatabase } from '@fortawesome/free-solid-svg-icons';
 import EmptyState from '@/components/elements/EmptyState';
+import DatabaseBackups from '@/components/server/databases/DatabaseBackups';
 
 export default () => {
     const { t } = useTranslation('strings');
@@ -80,6 +81,7 @@ export default () => {
                     </>
                 </Fade>
             )}
+            <DatabaseBackups />
         </ServerContentBlock>
     );
 };

@@ -70,6 +70,9 @@ return [
             'rotate-password' => 'Password rotated for database :name',
             'view-on-phpmyadmin' => 'Opened database :name in phpMyAdmin',
             'delete' => 'Deleted database :name',
+            'backup' => [
+                'download' => 'Downloaded database backup :name',
+            ],
         ],
         'file' => [
             'compress_one' => 'Compressed :directory:files.0',

@@ -4,10 +4,12 @@ namespace Pterodactyl\Http\Controllers\Admin\Backup;
 
 use Illuminate\View\View;
 use Pterodactyl\Models\Node;
+use Pterodactyl\Models\DatabaseHost;
 use Illuminate\Http\RedirectResponse;
 use Prologue\Alerts\AlertsMessageBag;
 use Pterodactyl\Http\Controllers\Controller;
 use Pterodactyl\Services\Backups\AutomaticBackupSettings;
+use Pterodactyl\Services\Databases\AutomaticDatabaseBackupSettings;
 use Pterodactyl\Http\Requests\Admin\Backup\AutomaticBackupFormRequest;
 
 class AutomaticBackupController extends Controller
@@ -15,6 +17,7 @@ class AutomaticBackupController extends Controller
     public function __construct(
         private AlertsMessageBag $alert,
         private AutomaticBackupSettings $settings,
+        private AutomaticDatabaseBackupSettings $databaseSettings,
     ) {
     }
 
@@ -29,6 +32,14 @@ class AutomaticBackupController extends Controller
             'name' => $this->settings->name(),
             'excludedNodes' => $this->settings->excludedNodeIds(),
             'nodes' => Node::query()->orderBy('name')->get(['id', 'name']),
+            'databaseEnabled' => $this->databaseSettings->enabled(),
+            'databaseRunAt' => $this->databaseSettings->runAt(),
+            'databaseDays' => $this->databaseSettings->days(),
+            'databaseWeeks' => $this->databaseSettings->weeks(),
+            'databaseMonths' => $this->databaseSettings->months(),
+            'databaseName' => $this->databaseSettings->name(),
+            'excludedHosts' => $this->databaseSettings->excludedHostIds(),
+            'databaseHosts' => DatabaseHost::query()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 

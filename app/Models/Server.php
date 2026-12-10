@@ -385,6 +385,15 @@ class Server extends Model implements Identifiable
     }
 
     /**
+     * Returns the SQL dumps that the panel wrote for the databases of this
+     * server.
+     */
+    public function databaseBackups(): HasMany
+    {
+        return $this->hasMany(DatabaseBackup::class);
+    }
+
+    /**
      * Returns all mounts that have this server has mounted.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\Pterodactyl\Models\Mount, \Pterodactyl\Models\MountServer, $this>

@@ -95,6 +95,7 @@ Route::get('/activity', [Admin\ActivityLogController::class, 'index'])->name('ad
 Route::group(['prefix' => 'backup'], function () {
     Route::get('/', [Admin\Backup\AutomaticBackupController::class, 'index'])->name('admin.backup');
     Route::post('/', [Admin\Backup\AutomaticBackupController::class, 'update'])->name('admin.backup.update');
+    Route::post('/database', [Admin\Backup\AutomaticDatabaseBackupController::class, 'update'])->name('admin.backup.database.update');
 });
 
 /*
@@ -109,6 +110,7 @@ Route::group(['prefix' => 'settings'], function () {
     Route::get('/', [Admin\Settings\IndexController::class, 'index'])->name('admin.settings');
     Route::get('/mail', [Admin\Settings\MailController::class, 'index'])->name('admin.settings.mail');
     Route::get('/advanced', [Admin\Settings\AdvancedController::class, 'index'])->name('admin.settings.advanced');
+    Route::get('/discord', [Admin\Settings\DiscordController::class, 'index'])->name('admin.settings.discord');
     Route::get('/theme', [Admin\Settings\ThemeController::class, 'index'])->name('admin.settings.theme');
     Route::get('/subdomains', [Admin\Settings\SubdomainController::class, 'index'])->name('admin.settings.subdomains');
 
@@ -117,6 +119,7 @@ Route::group(['prefix' => 'settings'], function () {
     Route::patch('/', [Admin\Settings\IndexController::class, 'update']);
     Route::patch('/mail', [Admin\Settings\MailController::class, 'update']);
     Route::patch('/advanced', [Admin\Settings\AdvancedController::class, 'update']);
+    Route::patch('/discord', [Admin\Settings\DiscordController::class, 'update']);
     Route::patch('/theme', [Admin\Settings\ThemeController::class, 'update']);
     Route::patch('/subdomains', [Admin\Settings\SubdomainController::class, 'update']);
 });
